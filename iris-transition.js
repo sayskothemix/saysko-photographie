@@ -8,9 +8,10 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.iris-page{position:fixed;inset:0;z-index:10001;background:transparent;opacity:1}' +
+    '.iris-page{position:fixed;inset:0;z-index:10001;background:transparent;opacity:1;pointer-events:none}' +
     '.iris-page.is-fading{opacity:0;transition:opacity .18s ease}' +
-    '.iris-page svg{display:block;width:100%;height:100%}';
+    '.iris-page svg{display:block;width:100%;height:100%}' +
+    '.iris-page #ip-blades,.iris-page #ip-pivots{opacity:0}';
   document.head.appendChild(css);
 
   var wrap = document.createElement('div');
