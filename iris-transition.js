@@ -181,7 +181,7 @@
     return new Promise(function (resolve) {
       function frame(now) {
         var p = Math.min(1, (now - start) / duration);
-        var eased = 1 - Math.pow(1 - p, 3);
+        var eased = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         render(from + (1 - from) * eased);
         if (p < 1) requestAnimationFrame(frame);
         else resolve();
@@ -192,8 +192,10 @@
   setTimeout(function () {
     mirror();
     render(0);
-    openIris(0, 630).then(function () {
-      finish();
+    openIris(0, 720).then(function () {
+      // Le voile ne part qu'une fois l'iris totalement ouvert.
+      wrap.classList.add('is-fading');
+      setTimeout(finish, 180);
     });
   }, 0);
   // Filet de sécurité : le voile ne doit jamais rester bloqué.
