@@ -375,6 +375,8 @@
     /* ---------- Glisser-déposer avec inertie (rotation de l'anneau) ---------- */
     viewport.addEventListener('pointerdown', function (e) {
       if (e.button !== 0) return;
+      // Ne pas lancer de glisser depuis les boutons préc./suiv. ou les points
+      if (e.target.closest && e.target.closest('button')) return;
       dragActive = true; dragStartX = e.clientX; dragStartIndex = carIndex;
       dragVel = 0;
       if (inertiaRaf) { cancelAnimationFrame(inertiaRaf); inertiaRaf = null; }
