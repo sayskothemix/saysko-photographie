@@ -1058,9 +1058,14 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
       Promise.all([mirrorBack, animateIris(0, 1, 1100)]).catch(function () {}).then(function () {
         overlay.classList.remove('is-active', 'is-closed', 'is-fading');
         document.documentElement.classList.remove('site-awakening');
+        // On baisse la musique de fond le temps de la voix-off.
+        var bg = document.getElementById('bgMusic');
+        var oldVol = bg ? bg.volume : 0;
+        if (bg) bg.volume = Math.min(oldVol, 0.12);
         var welcome = new Audio('bienvenue-saysko.wav');
-        welcome.volume = 0.9;
+        welcome.volume = 1;
         welcome.play().catch(function () {});
+        welcome.onended = function () { if (bg) bg.volume = oldVol; };
         // La musique entre en fondu sous la voix-off.
         var musique = new Audio('musique-saysko.mp3');
         musique.volume = 0;
