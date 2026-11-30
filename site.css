@@ -45,6 +45,14 @@
     .hero-concept { color: var(--accent-2); font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; margin: -6px 0 10px; }
     .step-label { color: var(--accent); font-size: .66rem; letter-spacing: 3px; text-transform: uppercase; opacity: .9; margin-bottom: 6px; }
     .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    section[id] { scroll-margin-top: 88px; }
+    .seance-test .container { padding-top: 84px; }
+    .seance-text { text-align: center; }
+    .seance-img img { width: 100%; max-width: 420px; display: block; margin: 22px auto 0; }
+    .seance-link { display: block; margin-top: 12px; color: #d8c49b; font-size: .75rem; text-decoration: underline; }
+    @media (min-width: 781px) {
+      .seance-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+    }
 
     /* Reveal au scroll — entrée vive et punchy */
     .reveal { opacity: 0; transform: translateY(32px) scale(0.98); transition: opacity 0.6s cubic-bezier(.2,.8,.2,1), transform 0.6s cubic-bezier(.2,.8,.2,1); }
