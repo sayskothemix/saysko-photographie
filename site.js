@@ -353,9 +353,15 @@
     });
   });
 
-  // Le glisser 3D peut faire dériver le pointerup hors du bouton : on agit au pointerdown.
-  if (document.getElementById('carPrev')) document.getElementById('carPrev').addEventListener('pointerdown', function (e) { if (e.button === 0) { e.stopPropagation(); goTo(carIndex - 1); } });
-  if (document.getElementById('carNext')) document.getElementById('carNext').addEventListener('pointerdown', function (e) { if (e.button === 0) { e.stopPropagation(); goTo(carIndex + 1); } });
+  // Le glisser 3D peut faire dériver le pointerup hors du bouton : on agit au pointerdown,
+  // en phase capture sur le viewport pour être sûr de l'attraper avant tout glisser.
+  if (viewport) viewport.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || !e.target.closest) return;
+    var trigger = e.target.closest('.car-trigger');
+    if (!trigger) return;
+    e.stopPropagation();
+    goTo(carIndex + (trigger.id === 'carNext' ? 1 : -1));
+  }, true);
   /* ---------- Inclinaison 3D et reflet suivant le curseur ---------- */
   if (viewport && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     viewport.addEventListener('pointermove', function (e) {
