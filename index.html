@@ -1046,12 +1046,15 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
       visiting = true;
 
       // L'iris apparaît déjà fermé, puis s'ouvre pour révéler le site
-      // progressivement à l'intérieur, avec le son du miroir qui revient.
+      // progressivement à l'intérieur, avec le son du miroir et la voix-off.
       renderIris(0);
       overlay.classList.add('is-active', 'is-closed');
       var mirrorBack = playShutter(audioState, 0.35).catch(function (error) {
         console.error('The reflex mirror return sound could not be played.', error);
       });
+      var welcome = new Audio('bienvenue-saysko.wav');
+      welcome.volume = 0.9;
+      welcome.play().catch(function () {});
       overlay.classList.add('is-fading');
       Promise.all([mirrorBack, animateIris(0, 1, 1100)]).then(function () {
         overlay.classList.remove('is-active', 'is-closed', 'is-fading');
