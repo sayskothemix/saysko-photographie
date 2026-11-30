@@ -153,6 +153,7 @@
     { title: 'Portrait Studio', src: 'signees/galerie-portrait_nette.jpg', desc: 'Portrait · Strobisme' },
     { title: 'Shooting Couple', src: 'signees/galerie-AB9A7956.jpg', desc: 'Portrait · Studio' },
     { title: 'Denim', src: 'signees/galerie-AB9A7830.jpg', desc: 'Portrait · Studio' },
+    { title: 'Denim & Lumière', src: 'signees/galerie-denim-assise.png', desc: 'Portrait · Studio' },
     { title: 'Shooting Extérieur', src: 'signees/shooting-exterieur.jpg', desc: 'Lifestyle · Nature' }
   ];
   var photos = FALLBACK.slice();
