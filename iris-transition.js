@@ -8,7 +8,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.iris-page{position:fixed;inset:0;z-index:10001;background:#000;opacity:1;transition:opacity .28s ease}' +
+    '.iris-page{position:fixed;inset:0;z-index:10001;background:#000;opacity:1;transition:opacity .3s ease}' +
     '.iris-page.is-fading{opacity:0}' +
     '.iris-page svg{display:block;width:100%;height:100%}' +
     '.iris-page .blades{opacity:1;transition:opacity .55s ease}' +
@@ -178,10 +178,11 @@
     }, 300);
   }
   // Ouverture animée en CSS, synchronisée avec le son du miroir qui revient.
+  // Le noir s'efface en même temps que l'iris s'ouvre : pas d'écran noir figé.
   setTimeout(function () {
     mirror();
-    wrap.classList.add('is-opening');
-    setTimeout(finish, 850);
+    wrap.classList.add('is-opening', 'is-fading');
+    setTimeout(finish, 640);
   }, 0);
   // Filet de sécurité : le voile ne doit jamais rester bloqué.
   setTimeout(function () {
