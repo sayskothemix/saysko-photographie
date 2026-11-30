@@ -1055,7 +1055,7 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
         console.error('The reflex mirror return sound could not be played.', error);
       });
       overlay.classList.add('is-fading');
-      Promise.all([mirrorBack, animateIris(0, 1, 1100)]).then(function () {
+      Promise.all([mirrorBack, animateIris(0, 1, 1100)]).catch(function () {}).then(function () {
         overlay.classList.remove('is-active', 'is-closed', 'is-fading');
         document.documentElement.classList.remove('site-awakening');
         var welcome = new Audio('bienvenue-saysko.wav');
