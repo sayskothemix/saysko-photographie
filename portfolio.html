@@ -9,6 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=30">
 <style>
+/* Galerie : un seul titre, carrousel visible sans scroller */
+.page-hero { padding: 34px 0 18px; }
+.page-hero p { color: #e8d9bc; }
+.page-main { padding-top: 8px; }
 /* Menu mobile (pages séparées) */
 .menu-toggle {
   display: none; width: 42px; height: 42px; border: 1px solid rgba(201,165,106,0.4);
@@ -152,11 +156,6 @@
   <main class="page-main container">
 <section id="portfolio">
     <div class="container">
-      <div class="section-header reveal">
-        <h2>Entrez dans <span>mon univers</span></h2>
-        <div class="line"></div>
-      </div>
-
       <div class="view-modes reveal" id="viewModes">
         <button class="view-mode active" data-mode="carousel" title="Diaporama">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 9h20"/></svg> Carrousel
@@ -208,7 +207,7 @@
         <p class="bot-intro">Bonjour 👋 Choisis une question, je te réponds tout de suite.</p>
         <div class="bot-accordion">
           <button class="bot-q" type="button">Quels services proposes-tu ?</button>
-          <div class="bot-a">Portrait, mariage, événementiel, produit et lifestyle — en studio ou en extérieur, avec une lumière travaillée au flash.</div>
+          <div class="bot-a">Portrait en studio, lumière au flash. Séances test disponibles, détails sur la page d'accueil.</div>
         </div>
         <div class="bot-accordion">
           <button class="bot-q" type="button">Comment réserver une séance ?</button>

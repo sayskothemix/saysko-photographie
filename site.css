@@ -37,6 +37,15 @@
 
     .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
+    /* Petits textes et légendes : meilleur contraste sur fond sombre */
+    .nav-count, .car-count, .player-sub, .photo-credit, .bot-foot, .seance-badge { color: #d8c49b; opacity: 1; }
+    .univers-intro, .player-info small, .msg { color: #c9b99e; }
+
+    /* Concept « de la prise de vue à l'export » */
+    .hero-concept { color: var(--accent-2); font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; margin: -6px 0 10px; }
+    .step-label { color: var(--accent); font-size: .66rem; letter-spacing: 3px; text-transform: uppercase; opacity: .9; margin-bottom: 6px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: center; }
+
     /* Reveal au scroll — entrée vive et punchy */
     .reveal { opacity: 0; transform: translateY(32px) scale(0.98); transition: opacity 0.6s cubic-bezier(.2,.8,.2,1), transform 0.6s cubic-bezier(.2,.8,.2,1); }
     .reveal.visible { opacity: 1; transform: none; }
