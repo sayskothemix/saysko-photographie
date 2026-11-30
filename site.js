@@ -355,13 +355,17 @@
 
   // Le glisser 3D peut faire dériver le pointerup hors du bouton : on agit au pointerdown,
   // en phase capture sur le viewport pour être sûr de l'attraper avant tout glisser.
-  if (viewport) viewport.addEventListener('pointerdown', function (e) {
-    if (e.button !== 0 || !e.target.closest) return;
+  function triggerNav(e) {
+    if (!e.target.closest) return;
     var trigger = e.target.closest('.car-trigger');
     if (!trigger) return;
     e.stopPropagation();
     goTo(carIndex + (trigger.id === 'carNext' ? 1 : -1));
-  }, true);
+  }
+  if (viewport) {
+    viewport.addEventListener('pointerdown', function (e) { if (e.button === 0) triggerNav(e); }, true);
+    viewport.addEventListener('click', triggerNav, true);
+  }
   /* ---------- Inclinaison 3D et reflet suivant le curseur ---------- */
   if (viewport && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     viewport.addEventListener('pointermove', function (e) {
