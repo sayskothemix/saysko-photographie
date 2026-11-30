@@ -1045,22 +1045,15 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
       event.preventDefault();
       visiting = true;
 
-      // Fermeture puis réouverture de l'iris sur l'accueil lui-même :
-      // le son, l'iris et le retour du miroir restent synchronisés.
-      overlay.classList.add('is-active');
-      var shutter = playShutter(audioState).catch(function (error) {
-        console.error('The reflex shutter sound could not be played.', error);
+      // L'iris apparaît déjà fermé, puis s'ouvre pour révéler le site
+      // progressivement à l'intérieur, avec le son du miroir qui revient.
+      renderIris(0);
+      overlay.classList.add('is-active', 'is-closed');
+      var mirrorBack = playShutter(audioState, 0.35).catch(function (error) {
+        console.error('The reflex mirror return sound could not be played.', error);
       });
-      Promise.all([shutter, animateIris(1, 0, 640)]).then(function () {
-        // À l'ouverture, le fond noir s'efface pendant que l'iris se rouvre,
-        // pour révéler la page d'accueil elle-même (pas un écran noir figé).
-        overlay.classList.add('is-closed');
-        var mirrorBack = playShutter(audioState, 0.35).catch(function (error) {
-          console.error('The reflex mirror return sound could not be played.', error);
-        });
-        overlay.classList.add('is-fading');
-        return Promise.all([mirrorBack, animateIris(0, 1, 1100)]);
-      }).then(function () {
+      overlay.classList.add('is-fading');
+      Promise.all([mirrorBack, animateIris(0, 1, 1100)]).then(function () {
         overlay.classList.remove('is-active', 'is-closed', 'is-fading');
         visiting = false;
       });
