@@ -381,7 +381,6 @@
       dragVel = 0;
       if (inertiaRaf) { cancelAnimationFrame(inertiaRaf); inertiaRaf = null; }
       clearTimeout(autoTimer);
-      viewport.setPointerCapture && viewport.setPointerCapture(e.pointerId);
       viewport.classList.add('is-dragging');
     });
     viewport.addEventListener('pointermove', function (e) {
