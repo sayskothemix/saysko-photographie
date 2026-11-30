@@ -353,8 +353,8 @@
     });
   });
 
-  if (document.getElementById('carPrev')) document.getElementById('carPrev').addEventListener('click', function () { goTo(carIndex - 1); });
-  if (document.getElementById('carNext')) document.getElementById('carNext').addEventListener('click', function () { goTo(carIndex + 1); });
+  if (document.getElementById('carPrev')) document.getElementById('carPrev').addEventListener('click', function (e) { e.stopPropagation(); goTo(carIndex - 1); });
+  if (document.getElementById('carNext')) document.getElementById('carNext').addEventListener('click', function (e) { e.stopPropagation(); goTo(carIndex + 1); });
   /* ---------- Inclinaison 3D et reflet suivant le curseur ---------- */
   if (viewport && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     viewport.addEventListener('pointermove', function (e) {
@@ -376,7 +376,7 @@
     viewport.addEventListener('pointerdown', function (e) {
       if (e.button !== 0) return;
       // Ne pas lancer de glisser depuis les boutons préc./suiv. ou les points
-      if (e.target.closest && e.target.closest('button')) return;
+      if (e.target.closest && e.target.closest('button')) { dragActive = false; return; }
       dragActive = true; dragStartX = e.clientX; dragStartIndex = carIndex;
       dragVel = 0;
       if (inertiaRaf) { cancelAnimationFrame(inertiaRaf); inertiaRaf = null; }
