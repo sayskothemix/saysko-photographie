@@ -1046,18 +1046,26 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
       visiting = true;
 
       // L'iris apparaît déjà fermé, puis s'ouvre pour révéler le site
-      // progressivement à l'intérieur, avec le son du miroir et la voix-off.
+      // progressivement à l'intérieur, avec le son du miroir. La voix-off
+      // arrive juste après, une fois le site entièrement visible.
       renderIris(0);
       overlay.classList.add('is-active', 'is-closed');
+      document.documentElement.classList.add('site-awakening');
       var mirrorBack = playShutter(audioState, 0.35).catch(function (error) {
         console.error('The reflex mirror return sound could not be played.', error);
       });
-      var welcome = new Audio('bienvenue-saysko.wav');
-      welcome.volume = 0.9;
-      welcome.play().catch(function () {});
       overlay.classList.add('is-fading');
       Promise.all([mirrorBack, animateIris(0, 1, 1100)]).then(function () {
         overlay.classList.remove('is-active', 'is-closed', 'is-fading');
+        document.documentElement.classList.remove('site-awakening');
+        var welcome = new Audio('bienvenue-saysko.wav');
+        welcome.volume = 0.9;
+        welcome.play().catch(function () {});
+        // Le site s'anime après la voix : sections et cartes reprennent vie.
+        document.querySelectorAll('.reveal:not(.visible)').forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight + 200 && r.bottom > -200) el.classList.add('visible');
+        });
         visiting = false;
       });
     });

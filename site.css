@@ -40,6 +40,12 @@
     /* Reveal au scroll — entrée vive et punchy */
     .reveal { opacity: 0; transform: translateY(32px) scale(0.98); transition: opacity 0.6s cubic-bezier(.2,.8,.2,1), transform 0.6s cubic-bezier(.2,.8,.2,1); }
     .reveal.visible { opacity: 1; transform: none; }
+    /* Réveil du site pendant l'ouverture de l'iris : la vie revient progressivement */
+    @keyframes siteWake { 0% { filter: brightness(.2) saturate(.4); } 60% { filter: brightness(1.25) saturate(1.15); } 100% { filter: none; } }
+    html.site-awakening body > *:not(.iris-transition) { animation: siteWake 1.6s ease-out both; }
+    html.site-awakening body > *:not(.iris-transition):nth-child(2) { animation-delay: .12s; }
+    html.site-awakening body > *:not(.iris-transition):nth-child(3) { animation-delay: .24s; }
+    html.site-awakening .iris-transition ~ * { animation: none; }
     /* Cartes qui respirent au scroll (décalage en cascade) */
     .base-grid .base-card:nth-child(even) { animation: floatY 5s ease-in-out infinite; }
     .base-grid .base-card:nth-child(odd) { animation: floatY 6.5s ease-in-out infinite reverse; }

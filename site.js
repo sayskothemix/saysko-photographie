@@ -12,6 +12,23 @@
     if (e.target && e.target.tagName === 'IMG') e.preventDefault();
   });
 
+  /* ---------- Clic obturateur : la photo "clique" comme un appareil ---------- */
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var shutter = null;
+    function clic() {
+      if (!shutter) shutter = new Audio('reflex-shutter.mp3');
+      shutter.volume = 0.55;
+      shutter.currentTime = 0;
+      shutter.play().catch(function () {});
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.closest('.slide, .grid-item, .story-item, .photo-card, .lightbox img')) clic();
+    });
+  })();
+
   /* ---------- Retour à la version mobile ---------- */
   (function () {
     var fromMobile = false;
