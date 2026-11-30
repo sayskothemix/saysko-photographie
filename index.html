@@ -1052,14 +1052,14 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
         console.error('The reflex shutter sound could not be played.', error);
       });
       Promise.all([shutter, animateIris(1, 0, 640)]).then(function () {
+        // À l'ouverture, le fond noir s'efface pendant que l'iris se rouvre,
+        // pour révéler la page d'accueil elle-même (pas un écran noir figé).
         overlay.classList.add('is-closed');
         var mirrorBack = playShutter(audioState, 0.35).catch(function (error) {
           console.error('The reflex mirror return sound could not be played.', error);
         });
-        return Promise.all([mirrorBack, animateIris(0, 1, 1500)]);
-      }).then(function () {
         overlay.classList.add('is-fading');
-        return new Promise(function (resolve) { setTimeout(resolve, 420); });
+        return Promise.all([mirrorBack, animateIris(0, 1, 1100)]);
       }).then(function () {
         overlay.classList.remove('is-active', 'is-closed', 'is-fading');
         visiting = false;
