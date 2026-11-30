@@ -353,8 +353,9 @@
     });
   });
 
-  if (document.getElementById('carPrev')) document.getElementById('carPrev').addEventListener('click', function (e) { e.stopPropagation(); goTo(carIndex - 1); });
-  if (document.getElementById('carNext')) document.getElementById('carNext').addEventListener('click', function (e) { e.stopPropagation(); goTo(carIndex + 1); });
+  // Le glisser 3D peut faire dériver le pointerup hors du bouton : on agit au pointerdown.
+  if (document.getElementById('carPrev')) document.getElementById('carPrev').addEventListener('pointerdown', function (e) { if (e.button === 0) { e.stopPropagation(); goTo(carIndex - 1); } });
+  if (document.getElementById('carNext')) document.getElementById('carNext').addEventListener('pointerdown', function (e) { if (e.button === 0) { e.stopPropagation(); goTo(carIndex + 1); } });
   /* ---------- Inclinaison 3D et reflet suivant le curseur ---------- */
   if (viewport && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     viewport.addEventListener('pointermove', function (e) {
