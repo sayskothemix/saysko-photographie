@@ -13,7 +13,7 @@
     '.iris-page svg{display:block;width:100%;height:100%}' +
     '.iris-page .blades{opacity:1;transition:opacity .55s ease}' +
     '.iris-page.is-opening .blades{opacity:0}' +
-    '.iris-page .iris-anim{transition:transform .85s cubic-bezier(.76,0,.24,1),opacity .7s ease}' +
+    '.iris-page .iris-anim{transition:transform .63s cubic-bezier(.76,0,.24,1),opacity .63s ease}' +
     '.iris-page.is-opening .iris-anim{transform:scale(2.4);opacity:0}';
   document.head.appendChild(css);
 
@@ -177,12 +177,12 @@
       if (css.parentNode) css.parentNode.removeChild(css);
     }, 300);
   }
-  // Ouverture animée en CSS, puis retrait garanti du voile.
+  // Ouverture animée en CSS, synchronisée avec le son du miroir qui revient.
   setTimeout(function () {
     mirror();
     wrap.classList.add('is-opening');
-    setTimeout(finish, 900);
-  }, 80);
+    setTimeout(finish, 850);
+  }, 0);
   // Filet de sécurité : le voile ne doit jamais rester bloqué.
   setTimeout(function () {
     if (wrap.parentNode) finish();

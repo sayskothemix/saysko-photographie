@@ -1045,15 +1045,15 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
       event.preventDefault();
       visiting = true;
 
-      // Un seul iris : il se ferme ici, la page de destination le réouvre.
-      playShutter(audioState).catch(function (error) {
+      // Un seul iris : le clic sonne, l'iris se ferme en rythme, puis la page
+      // de destination le rouvre immédiatement avec le même son (miroir).
+      overlay.classList.add('is-active');
+      var shutter = playShutter(audioState).catch(function (error) {
         console.error('The reflex shutter sound could not be played.', error);
       });
-      overlay.classList.add('is-active');
-      animateIris(1, 0, 800).then(function () {
+      Promise.all([shutter, animateIris(1, 0, 640)]).then(function () {
         overlay.classList.add('is-closed');
         window.location.href = visitBtn.getAttribute('href');
-        return new Promise(function (resolve) { setTimeout(resolve, 500); });
       });
     });
   })();
