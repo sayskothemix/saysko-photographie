@@ -1061,6 +1061,14 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
         var welcome = new Audio('bienvenue-saysko.wav');
         welcome.volume = 0.9;
         welcome.play().catch(function () {});
+        // La musique entre en fondu sous la voix-off.
+        var musique = new Audio('musique-saysko.mp3');
+        musique.volume = 0;
+        musique.play().catch(function () {});
+        var fadeIn = setInterval(function () {
+          if (musique.volume < 0.32) musique.volume = Math.min(0.32, musique.volume + 0.02);
+          else clearInterval(fadeIn);
+        }, 120);
         // Le site s'anime après la voix : sections et cartes reprennent vie.
         document.querySelectorAll('.reveal:not(.visible)').forEach(function (el) {
           var r = el.getBoundingClientRect();
