@@ -8,13 +8,9 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.iris-page{position:fixed;inset:0;z-index:10001;background:#000;opacity:1;transition:opacity .3s ease}' +
-    '.iris-page.is-fading{opacity:0}' +
-    '.iris-page svg{display:block;width:100%;height:100%}' +
-    '.iris-page .blades{opacity:1;transition:opacity .55s ease}' +
-    '.iris-page.is-opening .blades{opacity:0}' +
-    '.iris-page .iris-anim{transition:transform .63s cubic-bezier(.76,0,.24,1),opacity .63s ease}' +
-    '.iris-page.is-opening .iris-anim{transform:scale(2.4);opacity:0}';
+    '.iris-page{position:fixed;inset:0;z-index:10001;background:transparent;opacity:1}' +
+    '.iris-page.is-fading{opacity:0;transition:opacity .18s ease}' +
+    '.iris-page svg{display:block;width:100%;height:100%}';
   document.head.appendChild(css);
 
   var wrap = document.createElement('div');
@@ -177,12 +173,27 @@
       if (css.parentNode) css.parentNode.removeChild(css);
     }, 300);
   }
-  // Ouverture animée en CSS, synchronisée avec le son du miroir qui revient.
-  // Le noir s'efface en même temps que l'iris s'ouvre : pas d'écran noir figé.
+  // Ouverture mécanique : le trou de l'iris s'agrandit et révèle la page.
+  // Le voile noir n'est découpé que par ce trou ; il n'y a pas de fondu global.
+  function openIris(from, duration) {
+    var start = performance.now();
+    return new Promise(function (resolve) {
+      function frame(now) {
+        var p = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - p, 3);
+        render(from + (1 - from) * eased);
+        if (p < 1) requestAnimationFrame(frame);
+        else resolve();
+      }
+      requestAnimationFrame(frame);
+    });
+  }
   setTimeout(function () {
     mirror();
-    wrap.classList.add('is-opening', 'is-fading');
-    setTimeout(finish, 640);
+    render(0);
+    openIris(0, 630).then(function () {
+      finish();
+    });
   }, 0);
   // Filet de sécurité : le voile ne doit jamais rester bloqué.
   setTimeout(function () {
