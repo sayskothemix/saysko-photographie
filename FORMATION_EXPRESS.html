@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SAYSKO ACADEMY — Formation express photo : import, retouche et export en 10 minutes sur Lightroom Classic, Capture One et Photoshop.">
+<title>SAYSKO ACADEMY — Formation Express Photo</title>
+<style>
+:root{
+  --bg:#070a12; --surface:#0d1420; --surface2:#111a29;
+  --text:#f5f7fb; --dim:#9eacc0; --gold:#c9a56a; --gold2:#e8c98f;
+  --line:rgba(201,165,106,.22); --line2:rgba(201,165,106,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text); min-height:100vh;
+  font-family:"Segoe UI",system-ui,sans-serif; line-height:1.6;
+  background-image:radial-gradient(circle at 15% 0%,rgba(201,165,106,.07),transparent 45%),radial-gradient(circle at 85% 20%,rgba(80,120,190,.07),transparent 45%);
+}
+h1,h2,h3,.titre{font-family:"Cormorant Garamond",Georgia,serif}
+.hero{padding:80px 24px 60px;text-align:center;border-bottom:1px solid var(--line)}
+.kicker{display:inline-block;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+h1{font-size:clamp(2.6rem,6vw,5rem);font-weight:600;line-height:1.05;background:linear-gradient(100deg,var(--text),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:680px;margin:22px auto 0;color:var(--dim);font-size:1.06rem}
+.hero .meta{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pill{padding:8px 16px;border:1px solid var(--line2);border-radius:30px;font-size:.82rem;color:var(--gold2);background:rgba(201,165,106,.05)}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 24px 90px}
+.barre{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:28px}
+button{background:transparent;color:var(--text);border:1px solid var(--line2);border-radius:8px;padding:11px 18px;font:inherit;font-size:.9rem;cursor:pointer;transition:all .25s ease}
+button:hover{border-color:var(--gold);background:rgba(201,165,106,.1);transform:translateY(-1px)}
+button.actif{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+.progress{flex:1;min-width:200px;display:flex;align-items:center;gap:12px;color:var(--dim);font-size:.85rem}
+.progress .rail{height:6px;flex:1;background:var(--surface2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.progress .rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s ease}
+.onglets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px}
+.onglets button{text-align:left;padding:18px;background:var(--surface);border-radius:12px}
+.onglets b{display:block;font-size:1.05rem;margin-bottom:4px}
+.onglets small{color:var(--dim);font-size:.78rem}
+.chapitres{display:flex;flex-direction:column;gap:14px}
+.chapitre{background:linear-gradient(145deg,var(--surface),rgba(13,20,32,.6));border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .3s,transform .3s}
+.chapitre:hover{border-color:var(--line2);transform:translateY(-2px)}
+.chapitre .tete{width:100%;display:flex;align-items:center;gap:16px;padding:20px 22px;border:0;border-radius:0;text-align:left;background:transparent}
+.num{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);color:var(--gold);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.2rem}
+.tete h3{font-size:1.22rem;font-weight:600;flex:1}
+.tete .duree{font-size:.76rem;color:var(--gold2);letter-spacing:.08em}
+.chevron{color:var(--gold);transition:transform .3s}
+.chapitre.ouvert .chevron{transform:rotate(90deg)}
+.corps{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.chapitre.ouvert .corps{max-height:1600px}
+.interne{padding:0 22px 24px;border-top:1px solid var(--line)}
+.interne ol,.interne ul{margin:18px 0 18px 22px;color:var(--dim)}
+.interne li{margin:9px 0}
+.interne strong{color:var(--text)}
+code{background:var(--surface2);border:1px solid var(--line);padding:2px 7px;border-radius:5px;color:var(--gold2);font-size:.86em}
+.astuce{margin-top:16px;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(201,165,106,.05);color:var(--dim);font-size:.92rem;border-radius:0 8px 8px 0}
+.astuce b{color:var(--gold2)}
+.module{margin-top:44px;padding:28px;background:linear-gradient(145deg,var(--surface),rgba(13,20,32,.6));border:1px solid var(--line2);border-radius:16px}
+.module-titre{font-size:1.8rem;color:var(--gold2);margin-bottom:6px}
+.module-intro{color:var(--dim);max-width:760px;margin-bottom:20px}
+.portrait-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.portrait-tabs button{padding:9px 16px;font-size:.86rem}
+.panneau{display:none;color:var(--dim)}
+.panneau.actif{display:block;animation:fondu .3s ease}
+.panneau ol{margin-left:22px}
+.panneau li{margin:9px 0}
+.panneau strong{color:var(--text)}
+@keyframes fondu{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.simu{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.simu h3{font-size:1.3rem;color:var(--gold2);margin-bottom:4px}
+.simu>p{color:var(--dim);font-size:.92rem}
+.simu-preview{position:relative;width:150px;height:180px;margin:22px auto;border-radius:50% 50% 46% 46%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2a3a55,#101827 70%);border:1px solid var(--line2)}
+.visage{position:absolute;inset:18% 22% 14%;border-radius:48%;background:linear-gradient(160deg,#d9b392,#a87a5c);box-shadow:inset 0 -10px 22px rgba(0,0,0,.18)}
+.yeux{position:absolute;top:38%;left:24%;width:14%;height:6%;border-radius:50%;background:#2b211c;box-shadow:36px 0 0 #2b211c}
+.bouche{position:absolute;top:66%;left:40%;width:22%;height:4%;border-radius:50%;background:#8a4f4a}
+.voile,.eclat{position:absolute;inset:0;pointer-events:none;transition:opacity .2s}
+.voile{background:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 65%)}
+.eclat{background:radial-gradient(circle at 50% 45%,rgba(255,240,220,.9),transparent 55%)}
+.simu-controls{display:grid;gap:12px;max-width:440px;margin:0 auto;color:var(--dim);font-size:.88rem}
+.simu-controls label{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.simu-controls input{accent-color:var(--gold);width:230px}
+.simu-note{text-align:center;color:var(--gold2)!important;margin-top:16px;font-size:.9rem!important}
+.snap-etapes{margin:18px 0 0 22px;color:var(--dim)}
+.snap-etapes li{margin:9px 0}
+.snap-etapes strong{color:var(--text)}
+.snap-ouverture{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
+.snap-ouverture h3{font-size:1.25rem;color:var(--gold2);margin-bottom:4px}
+.snap-ouverture p{color:var(--dim);font-size:.9rem;margin-bottom:14px}
+.snap-ouverture a{display:inline-block;margin:6px;padding:11px 18px;border:1px solid var(--line2);border-radius:30px;color:var(--gold2);text-decoration:none;font-size:.88rem;transition:all .25s}
+.snap-ouverture a:hover{background:rgba(201,165,106,.1);border-color:var(--gold)}
+.quiz{margin-top:24px;padding:22px;background:var(--surface2);border:1px solid var(--line2);border-radius:14px}
+.quiz h3{font-size:1.3rem;margin-bottom:6px;color:var(--gold2)}
+.quiz .question{margin:16px 0 12px;font-weight:600}
+.reponses{display:grid;gap:8px}
+.reponses button{text-align:left;background:rgba(255,255,255,.02)}
+.reponses button.bon{border-color:#7fd6a0;color:#7fd6a0}
+.reponses button.mauvais{border-color:#e08383;color:#e08383}
+.score{margin-top:14px;color:var(--gold2);font-weight:600}
+.chrono{text-align:center;padding:26px;border:1px solid var(--line2);border-radius:14px;background:var(--surface);margin-top:26px}
+.chrono .temps{font-family:"Cormorant Garamond",Georgia,serif;font-size:3.4rem;color:var(--gold2);line-height:1}
+.chrono p{color:var(--dim);margin-top:8px;font-size:.9rem}
+footer{text-align:center;padding:28px;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface2);border:1px solid var(--line2);color:var(--gold2);padding:12px 20px;border-radius:30px;opacity:0;transition:all .3s;pointer-events:none;z-index:50}
+.toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:760px){.onglets{grid-template-columns:1fr}.tete .duree{display:none}.hero{padding:54px 18px 40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="kicker">Saysko Photographie · SAYSKO ACADEMY</span>
+  <h1>Formation Express</h1>
+  <p>De l'import à l'export en 10 minutes. Une méthode simple, trois logiciels, un seul réflexe : aller à l'essentiel sans perdre la qualité.</p>
+  <div class="meta">
+    <span class="pill">10 minutes</span>
+    <span class="pill">3 logiciels</span>
+    <span class="pill">6 étapes</span>
+    <span class="pill">Niveau débutant</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="barre">
+    <button id="toutOuvrir">Tout ouvrir</button>
+    <button id="toutFermer">Tout fermer</button>
+    <div class="progress"><span>Progression</span><div class="rail"><i id="rail"></i></div><b id="txtProg">0 / 6</b></div>
+  </div>
+
+  <div class="onglets">
+    <button class="actif" data-log="lr"><b>Lightroom Classic</b><small>Import · catalogue · export rapide</small></button>
+    <button data-log="co"><b>Capture One</b><small>Session · RAW Canon · styles</small></button>
+    <button data-log="ps"><b>Photoshop</b><small>Ouverture · retouche · enregistrement</small></button>
+  </div>
+
+  <div class="chapitres" id="chapitres"></div>
+
+  <section class="module" id="portrait">
+    <h2 class="module-titre">Module portrait — retouche express & dégradés</h2>
+    <p class="module-intro">Une méthode courte pour un portrait réussi : peau nette, lumière douce, regard accrocheur. Choisis ton logiciel, puis applique le même ordre partout.</p>
+    <div class="portrait-tabs">
+      <button class="actif" data-p="lr">Portrait · Lightroom Classic</button>
+      <button data-p="co">Portrait · Capture One</button>
+      <button data-p="ps">Portrait · Photoshop</button>
+    </div>
+    <div class="portrait-panneaux">
+      <div class="panneau actif" data-p="lr">
+        <ol>
+          <li><strong>Masque de visage</strong> : clique l'icône visage dans « Masques » → Lightroom détecte automatiquement peau, yeux, sourcils et lèvres.</li>
+          <li><strong>Peau</strong> : baisse légèrement la texture (-15) et les micro-contrastes (-10). Garde les détails : une peau trop lisse fait plastique.</li>
+          <li><strong>Yeux</strong> : +10 d'exposition et +15 de clarté sur le masque « Iris » ; ajoute un peu de netteté sur les pupilles.</li>
+          <li><strong>Dégradé radial (à privilégier)</strong> : Filtre radial centré sur le visage, ajuste la taille au-delà des joues, puis +0,20 à +0,40 d'exposition et un peu de clarté. C'est l'outil portrait par excellence : il éclaire le sujet sans toucher au fond.</li>
+          <li><strong>Dégradé linéaire (en appoint)</strong> : trace du haut vers le bas à -0,20 à -0,30 d'exposition pour assombrir légèrement le fond et détacher le visage. Reste discret pour ne pas virer au vignettage grossier.</li>
+        </ol>
+      </div>
+      <div class="panneau" data-p="co">
+        <ol>
+          <li><strong>Couche locale</strong> : Ajouter une couche → « Visage » ; Capture One isole peau, yeux et cheveux.</li>
+          <li><strong>Peau</strong> : sur la couche peau, baisse « Granulation » et « Clarté » de 10 à 20, sans toucher à la netteté.</li>
+          <li><strong>Yeux</strong> : sélectionne la zone des yeux et monte légèrement l'exposition et la saturation des iris.</li>
+          <li><strong>Dégradé radial (à privilégier)</strong> : outil « Dégradé radial » → centre sur le visage, étends la zone jusqu'aux tempes, puis monte l'exposition de +0,20 à +0,40. Parfait pour un portrait : la lumière vient du centre et le fond reste naturel.</li>
+          <li><strong>Dégradé linéaire (en appoint)</strong> : outil « Dégradé linéaire » trace du haut vers le bas avec une légère baisse d'exposition pour foncer l'arrière-plan et séparer le sujet du fond.</li>
+        </ol>
+      </div>
+      <div class="panneau" data-p="ps">
+        <ol>
+          <li><strong>Camera Raw</strong> : ouvre le RAW, applique les réglages de base puis « Ajuster » → pinceau sur le visage.</li>
+          <li><strong>Peau</strong> : duplique le calque, Filtre → Flou gaussian léger, puis ajoute un masque de calque inversé et peins uniquement la peau à 20 % d'opacité.</li>
+          <li><strong>Yeux</strong> : nouveau calque, mélange « Superposition », pinceau doux blanc à 10 % sur les iris.</li>
+          <li><strong>Dégradé radial (à privilégier)</strong> : nouveau calque, outil Dégradé en mode radial, centre sur le visage, blanc à 15-25 % d'opacité, adoucis le contour au pinceau. C'est la méthode la plus naturelle pour éclairer un portrait.</li>
+          <li><strong>Dégradé linéaire (en appoint)</strong> : nouveau calque, Dégradé linéaire du haut vers le bas en noir à 20-30 % pour assombrir le fond, puis masque pour protéger le visage. Aplatissement et export JPG.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="simu">
+      <h3>Simulateur de dégradé</h3>
+      <p>Le <strong>dégradé radial</strong> éclaire le visage au centre ; le <strong>dégradé linéaire</strong> assombrit le fond. Règle les curseurs et vois l'effet sur le portrait.</p>
+      <div class="simu-preview">
+        <div class="visage"><span class="yeux"></span><span class="bouche"></span></div>
+        <div class="voile" id="voileFond"></div>
+        <div class="eclat" id="voileVisage"></div>
+      </div>
+      <div class="simu-controls">
+        <label>Fond assombri (linéaire) <input type="range" id="rFond" min="0" max="80" value="30"></label>
+        <label>Lumière visage (radial) <input type="range" id="rVisage" min="0" max="80" value="20"></label>
+        <label>Douceur peau <input type="range" id="rPeau" min="0" max="100" value="30"></label>
+      </div>
+      <p class="simu-note" id="simuNote">Dégradé équilibré : fond discret, visage lumineux.</p>
+    </div>
+  </section>
+
+  <section class="module" id="snapseed">
+    <h2 class="module-titre">Module smartphone — Snapseed</h2>
+    <p class="module-intro">Retouche express directement sur ton Huawei P30 ou Redmi Note 15 Pro 5G. Snapseed est gratuit, sans publicité et travaille en non destructif : tes modifications restent réversibles.</p>
+    <ol class="snap-etapes">
+      <li><strong>Importer</strong> : ouvre Snapseed → <code>+</code> → choisis la photo dans ta galerie. L'image s'ouvre avec le filtre « Originel » actif.</li>
+      <li><strong>Ajuster</strong> : outil « Ajuster » → exposition, contraste, ombres, hautes lumières et balance des blancs. Glisse le doigt horizontalement pour choisir un réglage, verticalement pour la valeur.</li>
+      <li><strong>Portrait</strong> : outil « Visage » → lisse la peau et affine le visage avec modération ; « Yeux » pour agrandir le regard, « Sourire » très léger.</li>
+      <li><strong>Dégradé radial</strong> : outil « Dégradé » → pince sur l'écran et choisis « Radial » en bas. Place-le sur le visage, étends la zone, puis augmente l'exposition et la luminosité : c'est l'équivalent du radial de Lightroom/Capture One.</li>
+      <li><strong>Dégradé linéaire</strong> : même outil, choisis « Linéaire », trace du haut vers le bas et baisse légèrement l'exposition pour assombrir le fond.</li>
+      <li><strong>Sélectif</strong> : outil « Sélectif » → pose un point sur le visage, pince pour étendre la zone, puis ajuste luminosité et saturation. Parfait pour une retouche locale sans affecter le reste.</li>
+      <li><strong>Enregistrer</strong> : « Exporter » → JPG qualité 90, ou « Enregistrer une copie » pour garder l'original intact dans la galerie.</li>
+    </ol>
+    <div class="astuce"><b>Astuce smartphone :</b> travaille toujours sur une copie et pince à deux doigts pour zoomer avant les retouches fines. Sur le Redmi Note 15 Pro 5G, le grand écran rend le dégradé radial plus précis.</div>
+    <div class="snap-ouverture">
+      <h3>Ouvrir Snapseed</h3>
+      <p>L'application est gratuite sur Android et iOS.</p>
+      <a href="https://play.google.com/store/apps/details?id=com.niksoftware.snapseed" target="_blank" rel="noopener">Snapseed sur Google Play</a>
+      <a href="https://apps.apple.com/fr/app/snapseed/id439438619" target="_blank" rel="noopener">Snapseed sur l'App Store</a>
+    </div>
+  </section>
+
+  <div class="quiz" id="quiz">
+    <h3>Quiz éclair — 3 questions</h3>
+    <div class="question" id="qTitle"></div>
+    <div class="reponses" id="qReponses"></div>
+    <div class="score" id="qScore"></div>
+  </div>
+
+  <div class="chrono">
+    <div class="temps" id="temps">10:00</div>
+    <p>Défi chrono : applique la méthode sur une photo en 10 minutes.</p>
+    <button id="chronoBtn" style="margin-top:14px">Démarrer le chrono</button>
+  </div>
+</div>
+
+<footer>Saysko Photographie · SAYSKO ACADEMY · Formation express · Fait pour Rodri</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const parcours = [
+  { titre:"1. Préparer (1 min)", duree:"1 MIN", points:[
+    "Détermine le but de la photo : réseaux, impression ou portfolio.",
+    "Crée un dossier <code>EXPRESS</code> sur ton disque de travail.",
+    "Garde tes RAW d'origine intactes : on ne travaille jamais dessus directement."
+  ], astuce:"Une photo mal exposée de 2 stops se rattrape ; un sujet flou ne se rattrape pas." },
+  { titre:"2. Importer (2 min)", duree:"2 MIN", points:[
+    "<strong>Lightroom Classic</strong> : Bibliothèque → Importer → sélectionne le dossier → « Ajouter » (pas « Copier » pour aller vite).",
+    "<strong>Capture One</strong> : Fichier → Nouvelle session → dossier source = <code>EXPRESS</code>.",
+    "<strong>Photoshop</strong> : Fichier → Ouvrir → le JPG ou le RAW via Camera Raw."
+  ], astuce:"N'importe pas tout ton disque : sélectionne uniquement les photos du jour." },
+  { titre:"3. Réglages de base (3 min)", duree:"3 MIN", points:[
+    "Réglage le plus rapide : <strong>Exposition</strong> jusqu'à ce que le sujet soit bien lumineux.",
+    "Ensuite <strong>Contraste</strong> et <strong>Balance des blancs</strong> (pipette sur une zone grise ou blanche).",
+    "Remets <strong>Ombres / Hautes lumières</strong> pour récupérer les détails.",
+    "Un seul réglage à la fois, puis regarde le résultat avant de continuer."
+  ], astuce:"Si la photo paraît grise, corrige d'abord la balance des blancs, pas la saturation." },
+  { titre:"4. Retouche locale (2 min)", duree:"2 MIN", points:[
+    "Claircis le ou les yeux / le visage avec un pinceau doux et une faible opacité.",
+    "Assombris légèrement les bords pour guider le regard (vignettage subtil).",
+    "Corrige une tache avec l'outil de suppression ; reste léger."
+  ], astuce:"Le raccourci le plus utile : <code>Espace</code> pour comparer avant/après en maintenant." },
+  { titre:"5. Cadrage et finition (1 min)", duree:"1 MIN", points:[
+    "Recadre selon la règle des tiers, sans couper les articulations ni les regards.",
+    "Redresse l'horizon si besoin (un degré suffit souvent).",
+    "Ajoute une pointe de <strong>Netteté</strong> et très peu de <strong>granulation</strong> si tu veux un rendu film."
+  ], astuce:"Recadre en dernier : les réglages de base faits avant évitent de recadrer deux fois." },
+  { titre:"6. Export (1 min)", duree:"1 MIN", points:[
+    "<strong>Lightroom</strong> : Export → JPG, qualité 85–90, 2048 px pour le web, dossier <code>EXPORT</code>.",
+    "<strong>Capture One</strong> : Exporter → JPG, qualité 90, même taille.",
+    "<strong>Photoshop</strong> : Fichier → Enregistrer pour le web (JPG, qualité 80–90).",
+    "Vérifie le fichier exporté une fois, puis range le dossier <code>EXPRESS</code>."
+  ], astuce:"Exporte toujours une copie : le RAW reste ta source, même après une retouche réussie." }
+];
+
+const quiz = [
+  { q:"Quel réglage corriger en premier si la photo paraît grise ?", r:["La saturation","La balance des blancs","Le flou"], b:1 },
+  { q:"Quel format garder comme source intacte ?", r:["Le JPG exporté","Le RAW d'origine","Le PNG"], b:1 },
+  { q:"Quelle largeur pour un export web rapide ?", r:["2048 px","8000 px","100 px"], b:0 }
+];
+
+const chap = document.getElementById("chapitres");
+parcours.forEach((p,i)=>{
+  const d=document.createElement("div"); d.className="chapitre"; d.dataset.i=i;
+  d.innerHTML=`<button class="tete"><span class="num">${i+1}</span><h3>${p.titre.replace(/^\d+\. /,"")}</h3><span class="duree">${p.duree}</span><span class="chevron">›</span></button><div class="corps"><div class="interne"><ul>${p.points.map(x=>`<li>${x}</li>`).join("")}</ul><div class="astuce"><b>Astuce :</b> ${p.astuce}</div></div></div>`;
+  d.querySelector(".tete").onclick=()=>{ d.classList.toggle("ouvert"); maj(); };
+  chap.appendChild(d);
+});
+
+const valides=new Set(JSON.parse(localStorage.getItem("express_saysko")||"[]"));
+function maj(){
+  document.querySelectorAll(".chapitre").forEach(c=>{
+    if(c.classList.contains("ouvert")) valides.add(+c.dataset.i);
+  });
+  localStorage.setItem("express_saysko",JSON.stringify([...valides]));
+  document.getElementById("rail").style.width=(valides.size/parcours.length*100)+"%";
+  document.getElementById("txtProg").textContent=valides.size+" / "+parcours.length;
+}
+document.getElementById("toutOuvrir").onclick=()=>{document.querySelectorAll(".chapitre").forEach(c=>c.classList.add("ouvert"));maj();};
+document.getElementById("toutFermer").onclick=()=>{document.querySelectorAll(".chapitre").forEach(c=>c.classList.remove("ouvert"));maj();};
+maj();
+
+document.querySelectorAll(".portrait-tabs button").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".portrait-tabs button").forEach(b=>b.classList.remove("actif"));
+    document.querySelectorAll(".panneau").forEach(p=>p.classList.remove("actif"));
+    btn.classList.add("actif");
+    document.querySelector(".panneau[data-p='"+btn.dataset.p+"']").classList.add("actif");
+  };
+});
+const rFond=document.getElementById("rFond"),rVisage=document.getElementById("rVisage"),rPeau=document.getElementById("rPeau");
+function simu(){
+  document.getElementById("voileFond").style.opacity=rFond.value/100;
+  document.getElementById("voileVisage").style.opacity=rVisage.value/100;
+  document.querySelector(".visage").style.filter="blur("+(rPeau.value/100*1.6).toFixed(1)+"px)";
+  const n=rFond.value>50?"Fond trop sombre : réduis-le.":rVisage.value>55?"Visage trop lumineux : réduis.":rPeau.value>70?"Peau trop lisse : attention au rendu plastique.":"Dégradé équilibré : fond discret, visage lumineux.";
+  document.getElementById("simuNote").textContent=n;
+}
+[rFond,rVisage,rPeau].forEach(r=>r.oninput=simu);simu();
+
+let qi=0,score=0;
+function afficheQ(){
+  const q=quiz[qi];
+  document.getElementById("qTitle").textContent=`Question ${qi+1} / ${quiz.length} — ${q.q}`;
+  const box=document.getElementById("qReponses"); box.innerHTML="";
+  q.r.forEach((r,i)=>{const b=document.createElement("button");b.textContent=r;b.onclick=()=>{
+    if(i===q.b){b.classList.add("bon");score++;toast("Bonne réponse");}
+    else{b.classList.add("mauvais");toast("Pas tout à fait");}
+    [...box.children].forEach(x=>x.disabled=true);
+    setTimeout(()=>{qi++;if(qi<quiz.length)afficheQ();else document.getElementById("qScore").textContent=`Score : ${score} / ${quiz.length}`;},700);
+  };box.appendChild(b);});
+}
+afficheQ();
+
+let secondes=600,timer=null;
+document.getElementById("chronoBtn").onclick=function(){
+  if(timer){clearInterval(timer);timer=null;this.textContent="Démarrer le chrono";return;}
+  this.textContent="Arrêter";
+  timer=setInterval(()=>{secondes--;const m=String(Math.floor(secondes/60)).padStart(2,"0"),s=String(secondes%60).padStart(2,"0");document.getElementById("temps").textContent=m+":"+s;
+    if(secondes<=0){clearInterval(timer);timer=null;this.textContent="Démarrer le chrono";toast("Temps écoulé !");}},1000);
+};
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("visible");setTimeout(()=>el.classList.remove("visible"),1800);}
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SAYSKO ACADEMY — Formation Snapseed sur mobile : retouche express sur Android et iOS, gratuite, en 10 étapes.">
+<title>SAYSKO ACADEMY — Formation Snapseed Mobile</title>
+<style>
+:root{
+  --bg:#070a12; --surface:#0d1420; --surface2:#111a29;
+  --text:#f5f7fb; --dim:#9eacc0; --gold:#c9a56a; --gold2:#e8c98f;
+  --line:rgba(201,165,106,.22); --line2:rgba(201,165,106,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text); min-height:100vh;
+  font-family:"Segoe UI",system-ui,sans-serif; line-height:1.6;
+  background-image:radial-gradient(circle at 15% 0%,rgba(201,165,106,.07),transparent 45%),radial-gradient(circle at 85% 20%,rgba(80,120,190,.07),transparent 45%);
+}
+h1,h2,h3,.titre{font-family:"Cormorant Garamond",Georgia,serif}
+.hero{padding:80px 24px 60px;text-align:center;border-bottom:1px solid var(--line)}
+.kicker{display:inline-block;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+h1{font-size:clamp(2.6rem,6vw,5rem);font-weight:600;line-height:1.05;background:linear-gradient(100deg,var(--text),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:680px;margin:22px auto 0;color:var(--dim);font-size:1.06rem}
+.hero .meta{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pill{padding:8px 16px;border:1px solid var(--line2);border-radius:30px;font-size:.82rem;color:var(--gold2);background:rgba(201,165,106,.05)}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 24px 90px}
+.barre{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:28px}
+button{background:transparent;color:var(--text);border:1px solid var(--line2);border-radius:8px;padding:11px 18px;font:inherit;font-size:.9rem;cursor:pointer;transition:all .25s ease}
+button:hover{border-color:var(--gold);background:rgba(201,165,106,.1);transform:translateY(-1px)}
+button.actif{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+.progress{flex:1;min-width:200px;display:flex;align-items:center;gap:12px;color:var(--dim);font-size:.85rem}
+.progress .rail{height:6px;flex:1;background:var(--surface2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.progress .rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s ease}
+.telecharger{margin-bottom:20px;padding:22px;background:linear-gradient(145deg,var(--surface),rgba(13,20,32,.6));border:1px solid var(--line2);border-radius:14px}
+.dl-boutons{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.dl{display:inline-block;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.92rem;transition:transform .25s,filter .25s}
+.dl:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.dl.android{background:#3dbe7c;color:#08130d;border:1px solid #3dbe7c}
+.dl.ios{background:var(--gold);color:#111;border:1px solid var(--gold)}
+.plateformes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:34px}
+.plateformes a{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;transition:all .25s}
+.plateformes a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.plateformes b{display:block;font-size:1.05rem;margin-bottom:4px;color:var(--gold2)}
+.plateformes small{color:var(--dim);font-size:.8rem}
+.chapitres{display:flex;flex-direction:column;gap:14px}
+.chapitre{background:linear-gradient(145deg,var(--surface),rgba(13,20,32,.6));border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .3s,transform .3s}
+.chapitre:hover{border-color:var(--line2);transform:translateY(-2px)}
+.chapitre .tete{width:100%;display:flex;align-items:center;gap:16px;padding:20px 22px;border:0;border-radius:0;text-align:left;background:transparent}
+.num{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);color:var(--gold);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.2rem}
+.tete h3{font-size:1.22rem;font-weight:600;flex:1}
+.tete .duree{font-size:.76rem;color:var(--gold2);letter-spacing:.08em}
+.chevron{color:var(--gold);transition:transform .3s}
+.chapitre.ouvert .chevron{transform:rotate(90deg)}
+.corps{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.chapitre.ouvert .corps{max-height:1600px}
+.interne{padding:0 22px 24px;border-top:1px solid var(--line)}
+.interne ol,.interne ul{margin:18px 0 18px 22px;color:var(--dim)}
+.interne li{margin:9px 0}
+.interne strong{color:var(--text)}
+code{background:var(--surface2);border:1px solid var(--line);padding:2px 7px;border-radius:5px;color:var(--gold2);font-size:.86em}
+.astuce{margin-top:16px;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(201,165,106,.05);color:var(--dim);font-size:.92rem;border-radius:0 8px 8px 0}
+.astuce b{color:var(--gold2)}
+.module{margin-top:44px;padding:28px;background:linear-gradient(145deg,var(--surface),rgba(13,20,32,.6));border:1px solid var(--line2);border-radius:16px}
+.module-titre{font-size:1.8rem;color:var(--gold2);margin-bottom:6px}
+.module-intro{color:var(--dim);max-width:760px;margin-bottom:20px}
+.snap-etapes{margin:18px 0 0 22px;color:var(--dim)}
+.snap-etapes li{margin:9px 0}
+.snap-etapes strong{color:var(--text)}
+.snap-ouverture{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
+.snap-ouverture h3{font-size:1.25rem;color:var(--gold2);margin-bottom:4px}
+.snap-ouverture p{color:var(--dim);font-size:.9rem;margin-bottom:14px}
+.snap-ouverture a{display:inline-block;margin:6px;padding:11px 18px;border:1px solid var(--line2);border-radius:30px;color:var(--gold2);text-decoration:none;font-size:.88rem;transition:all .25s}
+.snap-ouverture a:hover{background:rgba(201,165,106,.1);border-color:var(--gold)}
+.quiz{margin-top:24px;padding:22px;background:var(--surface2);border:1px solid var(--line2);border-radius:14px}
+.quiz h3{font-size:1.3rem;margin-bottom:6px;color:var(--gold2)}
+.quiz .question{margin:16px 0 12px;font-weight:600}
+.reponses{display:grid;gap:8px}
+.reponses button{text-align:left;background:rgba(255,255,255,.02)}
+.reponses button.bon{border-color:#7fd6a0;color:#7fd6a0}
+.reponses button.mauvais{border-color:#e08383;color:#e08383}
+.score{margin-top:14px;color:var(--gold2);font-weight:600}
+footer{text-align:center;padding:28px;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface2);border:1px solid var(--line2);color:var(--gold2);padding:12px 20px;border-radius:30px;opacity:0;transition:all .3s;pointer-events:none;z-index:50}
+.toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:760px){.plateformes{grid-template-columns:1fr}.tete .duree{display:none}.hero{padding:54px 18px 40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="kicker">Saysko Photographie · SAYSKO ACADEMY</span>
+  <h1>Snapseed Mobile</h1>
+  <p>Retoucher tes photos directement sur ton téléphone. Gratuit, rapide, sans ordinateur — la méthode essentielle pour Android et iOS, du même esprit que la Formation Express.</p>
+  <div class="meta">
+    <span class="pill">Gratuit</span>
+    <span class="pill">Android &amp; iOS</span>
+    <span class="pill">10 étapes</span>
+    <span class="pill">Niveau débutant</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="barre">
+    <button id="toutOuvrir">Tout ouvrir</button>
+    <button id="toutFermer">Tout fermer</button>
+    <div class="progress"><span>Progression</span><div class="rail"><i id="rail"></i></div><b id="txtProg">0 / 10</b></div>
+  </div>
+
+  <section class="telecharger" id="telecharger">
+    <h2 class="module-titre">Télécharger Snapseed</h2>
+    <p class="module-intro">Choisis ton téléphone. Les deux applications sont gratuites et éditées par Google.</p>
+    <div class="dl-boutons">
+      <a class="dl android" href="https://play.google.com/store/apps/details?id=com.niksoftware.snapseed" target="_blank" rel="noopener">▶ Android — Google Play</a>
+      <a class="dl ios" href="https://apps.apple.com/fr/app/snapseed-photo-editor/id439438619" target="_blank" rel="noopener">iOS — App Store</a>
+    </div>
+    <div class="astuce"><b>Remarque :</b> sur iPhone et iPad, Snapseed fonctionne aussi très bien. Un lien s'ouvre dans un nouvel onglet ; si rien ne se passe, copie l'adresse affichée sous le bouton.</div>
+  </section>
+
+  <div class="plateformes">
+    <a href="https://play.google.com/store/apps/details?id=com.niksoftware.snapseed" target="_blank" rel="noopener">
+      <b>Android — Google Play</b>
+      <small>Application gratuite de Google (Nik Software). cherche « Snapseed » dans le Play Store.</small>
+    </a>
+    <a href="https://apps.apple.com/fr/app/snapseed-photo-editor/id439438619" target="_blank" rel="noopener">
+      <b>iOS — App Store</b>
+      <small>Oui, Snapseed existe aussi sur iPhone et iPad. Gratuit sur l'App Store (id 439438619).</small>
+    </a>
+  </div>
+
+  <div class="chapitres" id="chapitres"></div>
+
+  <section class="module" id="recette">
+    <h2 class="module-titre">Recette express — 5 gestes pour n'importe quelle photo</h2>
+    <p class="module-intro">Une routine simple à appliquer sur tes photos, dans cet ordre précis : du paysage au portrait.</p>
+    <ol class="snap-etapes">
+      <li><strong>Ouvre</strong> la photo, duplique-la (icône « + ») pour garder l'original.</li>
+      <li><strong>Ajuster</strong> : travaille surtout la luminosité, le contraste et la saturation.</li>
+      <li><strong>Brosse</strong> : expose 20–30 sur le seul ciel, puis densité sur les ombres.</li>
+      <li><strong>Cadrage</strong> : applique la règle des tiers, recadre sans étirer.</li>
+      <li><strong>Exporter</strong> : enregistre une copie en JPG haute qualité.</li>
+    </ol>
+    <div class="astuce"><b>Astuce :</b> touche longuement l'image avant/après pour comparer. Si tu ajoutes <strong>Détails</strong> (Structure / Netteté), reste léger (10 à 25) — trop de structure donne un effet plastique, surtout sur un portrait.</div>
+  </section>
+
+  <section class="quiz" id="quiz">
+    <h3>Petit quiz — dans quel ordre ?</h3>
+    <p class="question">Quelle est la bonne première étape avant de retoucher une photo dans Snapseed ?</p>
+    <div class="reponses">
+      <button data-ok="0">Appliquer un filtre</button>
+      <button data-ok="1">Dupliquer la photo pour garder l'original</button>
+      <button data-ok="0">Monter la netteté à 100</button>
+    </div>
+    <div class="score" id="score"></div>
+  </section>
+</div>
+
+<footer>SAYSKO ACADEMY · Formation Snapseed Mobile · Contenu original, non affilié à Google. Rien n'est publié sur le site sans accord.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const chapitres = [
+ {t:"Installer l'application",d:"2 min",c:`<ol><li>Sur <strong>Android</strong> : ouvre le Play Store, cherche <code>Snapseed</code>, installe l'app de Google (Nik Software).</li><li>Sur <strong>iOS</strong> : ouvre l'App Store, cherche <code>Snapseed</code> (id 439438619), installe-la.</li><li>L'application est <strong>gratuite</strong> et fonctionne hors ligne pour retoucher.</li></ol><div class="astuce"><b>À savoir :</b> Snapseed est édité par Google. La version 4.0 (2026) ajoute le traitement par lot, une caméra intégrée et le masquage en un geste.</div>`},
+ {t:"Ouvrir et garder l'original",d:"1 min",c:`<ol><li>Ouvre Snapseed, touche <strong>Ouvrir</strong> et choisis une photo.</li><li>Touche l'icône <strong>+</strong> en bas pour <strong>dupliquer</strong> : tu travailles ainsi sur une copie.</li></ol><div class="astuce"><b>Réflexe :</b> ne modifie jamais l'original. Travailler sur une copie permet de revenir en arrière à tout moment.</div>`},
+ {t:"Les outils essentiels",d:"3 min",c:`<p>L'onglet <strong>Outils</strong> contient tout le nécessaire. Les plus utiles :</p><ul><li><strong>Ajuster</strong> : exposition, contraste, saturation, ombres, hautes lumières.</li><li><strong>Brosse</strong> : retouche locale (Expose, Densité, Température, Saturation).</li><li><strong>Cadrage</strong> : recadrage et redressement, avec grille des tiers.</li><li><strong>Détails</strong> : structure et netteté.</li></ul><div class="astuce"><b>Ordre conseillé :</b> Ajuster → Brosse → Cadrage → Détails. Touche longuement l'image pour voir l'avant/après.</div>`},
+ {t:"Ajuster l'ensemble",d:"2 min",c:`<ol><li>Ouvre <strong>Ajuster</strong>. Augmente légèrement le <strong>contraste</strong> (+10 à +25).</li><li>Remonte les <strong>ombres</strong> pour révéler les détails, baisse un peu les <strong>hautes lumières</strong> si le ciel est brûlé.</li><li>Monte la <strong>saturation</strong> de +5 à +15, pas plus.</li><li>Balaye avec le doigt de gauche à droite sur l'outil pour ajuster l'intensité d'un geste.</li></ol><div class="astuce"><b>Modération :</b> mieux vaut trois retouches légères qu'une seule excessive. Une photo « trop retravaillée » se repère tout de suite.</div>`},
+ {t:"La brosse (retouche locale)",d:"3 min",c:`<ol><li>Ouvre <strong>Brosse</strong>, choisis <strong>Expose</strong> et passe sur le ciel en augmentant la valeur (+20 à +40).</li><li>Change pour <strong>Densité</strong> et assombris les bords pour attirer l'œil au centre.</li><li>Pince à deux doigts pour changer la taille du pinceau. Utilise le mode <strong>Masquer</strong> (œil) pour révéler l'original et corriger un débordement.</li><li>Touche l'icône en forme de flèche pour inverser le geste (effacer la retouche).</li></ol><div class="astuce"><b>Précision :</b> travaille par petits gestes successifs plutôt qu'en frottant fort. Le masque rose montre exactement où tu touches.</div>`},
+ {t:"Cadrage et perspective",d:"2 min",c:`<ol><li>Ouvre <strong>Cadrage</strong> et active la <strong>grille des tiers</strong>.</li><li>Place le sujet sur une ligne ou à une intersection.</li><li>Utilise <strong>Redresser</strong> pour remettre l'horizon droit (les lignes d'eau ou de bâtiment)</li><li>Valide avec la coche.</li></ol><div class="astuce"><b>Conseil :</b> un horizon penché de 1 ou 2 degrés suffit à gâcher une photo. Vérifie toujours avant d'exporter.</div>`},
+ {t:"Filtres et look",d:"2 min",c:`<ol><li>Ouvre <strong>Filtres</strong> et essaie <strong>ROM, B&W ou Ambiance</strong> selon le rendu voulu.</li><li>Règle l'intensité avec le doigt sur l'image.</li><li>Pour un noir et blanc réussi, ajuste le <strong>Noir &amp; Blanc</strong> plutôt que d'appliquer un filtre aveuglément.</li></ol><div class="astuce"><b>Goût :</b> un filtre doit servir ton intention, pas masquer une exposition ratée. Corrige d'abord, stylise ensuite.</div>`},
+ {t:"Détails et netteté",d:"2 min",c:`<ol><li>Ouvre <strong>Détails</strong>. Monte <strong>Structure</strong> de +10 à +25 pour donner du relief aux textures (pierres, tissus, cheveux).</li><li>Ajoute un peu de <strong>Netteté</strong> (+10 à +30).</li><li>Évite d'en mettre sur un ciel lisse ou sur la peau : ça crée du bruit.</li></ol><div class="astuce"><b>À éviter :</b> trop de structure sur un portrait donne un effet « plastique ». Reste léger.</div>`},
+ {t:"Historique et annulation",d:"1 min",c:`<ol><li>Touche l'icône <strong>Historique</strong> (horloge) en bas.</li><li>La liste montre chaque étape dans l'ordre. Touche une étape pour revenir à ce stade.</li><li>Une retouche appliquée après cette étape sera supprimée — c'est normal.</li></ol><div class="astuce"><b>Sécurité :</b> l'historique disparait quand tu quittes l'image. Exporte une copie avant de fermer Snapseed.</div>`},
+ {t:"Exporter la photo",d:"2 min",c:`<ol><li>Touche <strong>Exporter</strong>.</li><li>Choisis <strong>Enregistrer une copie</strong> pour ne pas écraser l'original.</li><li>Règle la <strong>qualité JPG</strong> au maximum (90–100) et réduis la taille seulement si besoin.</li><li>La copie est enregistrée dans l'album Photos du téléphone.</li></ol><div class="astuce"><b>Dernière vérification :</b> regarde le résultat à 100 % sur l'écran avant de publier. Une retouche réussie doit paraître naturelle.</div>`}
+];
+
+const cont = document.getElementById("chapitres");
+chapitres.forEach((c,i)=>{
+  const el=document.createElement("div"); el.className="chapitre";
+  el.innerHTML=`<button class="tete"><span class="num">${i+1}</span><h3>${c.t}</h3><span class="duree">${c.d}</span><span class="chevron">›</span></button><div class="corps"><div class="interne">${c.c}</div></div>`;
+  el.querySelector(".tete").addEventListener("click",()=>{el.classList.toggle("ouvert");maj();});
+  cont.appendChild(el);
+});
+function maj(){const n=cont.querySelectorAll(".ouvert").length;document.getElementById("txtProg").textContent=n+" / "+chapitres.length;document.getElementById("rail").style.width=(n/chapitres.length*100)+"%";}
+document.getElementById("toutOuvrir").onclick=()=>{cont.querySelectorAll(".chapitre").forEach(c=>c.classList.add("ouvert"));maj();};
+document.getElementById("toutFermer").onclick=()=>{cont.querySelectorAll(".chapitre").forEach(c=>c.classList.remove("ouvert"));maj();};
+document.querySelectorAll(".reponses button").forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.ok==="1";
+  document.querySelectorAll(".reponses button").forEach(x=>x.className="");
+  b.className=ok?"bon":"mauvais";
+  document.getElementById("score").textContent=ok?"Bravo ! Touche le « + » pour dupliquer et garder l'original intact.":"Non — la première étape est de dupliquer la photo pour ne jamais abîmer l'original.";
+});
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("visible");setTimeout(()=>el.classList.remove("visible"),1800);}
+</script>
+</body>
+</html>
