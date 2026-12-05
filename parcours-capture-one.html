@@ -46,7 +46,7 @@ nav.sommaire h2{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;col
 .fleche{color:var(--or);transition:transform .3s}
 .chapitre.ouvert .fleche{transform:rotate(90deg)}
 .contenu{max-height:0;overflow:hidden;transition:max-height .5s ease;padding:0 20px}
-.chapitre.ouvert .contenu{max-height:2000px;padding-bottom:20px}
+.chapitre.ouvert .contenu{max-height:none;padding-bottom:20px}
 .contenu ol,.contenu ul{padding-left:20px;margin:8px 0}
 .contenu li{margin:6px 0;color:var(--txt)}
 .contenu li::marker{color:var(--or)}
@@ -313,7 +313,7 @@ const liste=document.getElementById('listeChapitres');
 chapitres.forEach((c,i)=>{
   const b=document.createElement('button');b.className='etape';
   b.innerHTML='<span class="puce">'+(i<10?'0':'')+i+'</span><span>'+c.dataset.titre+'</span>';
-  b.onclick=()=>{c.classList.add('ouvert');c.scrollIntoView({behavior:'smooth',block:'start'});maj()};
+  b.onclick=()=>{definirOuvert(c,true);c.scrollIntoView({behavior:'smooth',block:'start'});maj()};
   liste.appendChild(b);
 });
 function maj(){
@@ -325,9 +325,30 @@ function maj(){
   });
   document.getElementById('avancement').style.width=(chapitres.filter(c=>c.classList.contains('ouvert')).length/chapitres.length*100)+'%';
 }
-function basculer(b){b.parentElement.classList.toggle('ouvert');maj()}
-function toutOuvrir(){chapitres.forEach(c=>c.classList.add('ouvert'));maj();toast('Toutes les étapes sont ouvertes')}
-function toutFermer(){chapitres.forEach(c=>c.classList.remove('ouvert'));maj()}
+function definirOuvert(c,ouvert){
+  const contenu=c.querySelector('.contenu');
+  if(ouvert){
+    if(c.classList.contains('ouvert')&&contenu.style.maxHeight==='none')return;
+    c.classList.add('ouvert');
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){contenu.style.maxHeight='none';return}
+    contenu.style.maxHeight=contenu.scrollHeight+'px';
+    const terminer=e=>{
+      if(e.target!==contenu||e.propertyName!=='max-height')return;
+      contenu.removeEventListener('transitionend',terminer);
+      if(c.classList.contains('ouvert'))contenu.style.maxHeight='none';
+    };
+    contenu.addEventListener('transitionend',terminer);
+    return;
+  }
+  if(!c.classList.contains('ouvert'))return;
+  contenu.style.maxHeight=contenu.scrollHeight+'px';
+  void contenu.offsetHeight;
+  c.classList.remove('ouvert');
+  contenu.style.maxHeight='0px';
+}
+function basculer(b){definirOuvert(b.parentElement,!b.parentElement.classList.contains('ouvert'));maj()}
+function toutOuvrir(){chapitres.forEach(c=>definirOuvert(c,true));maj();toast('Toutes les étapes sont ouvertes')}
+function toutFermer(){chapitres.forEach(c=>definirOuvert(c,false));maj()}
 let secondes=600,chronoActif=false,intervalle=null;
 function afficherChrono(){document.getElementById('chrono').textContent=Math.floor(secondes/60)+':'+String(secondes%60).padStart(2,'0')}
 function basculerChrono(){
@@ -347,7 +368,7 @@ function basculerChrono(){
 function etapeSuivante(){
   const i=chapitres.findIndex(c=>!c.classList.contains('ouvert'));
   if(i<0){toutFermer();toast('Parcours terminé — bravo !');return}
-  chapitres[i].classList.add('ouvert');chapitres[i].scrollIntoView({behavior:'smooth',block:'start'});maj();
+  definirOuvert(chapitres[i],true);chapitres[i].scrollIntoView({behavior:'smooth',block:'start'});maj();
 }
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('visible');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('visible'),2600)}
 function repondre(b,bon){
@@ -460,7 +481,7 @@ function repondreQ(b,i,j){
   if(ex){ex.textContent=(ok?'':'La bonne réponse : « '+q.rep[q.bon]+' » — ')+q.exp;ex.style.display='block'}
   toast(ok?'Bonne réponse !':'Mauvaise réponse — lis l\'explication ci-dessous');
 }
-chapitres[0].classList.add('ouvert');maj();simuler();afficherChrono();demarrerJeu();rendreQuizC1();
+definirOuvert(chapitres[0],true);maj();simuler();afficherChrono();demarrerJeu();rendreQuizC1();
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT')return;
   if(e.key==='ArrowRight'&&e.altKey){e.preventDefault();etapeSuivante()}
