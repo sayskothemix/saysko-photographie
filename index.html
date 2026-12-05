@@ -1146,7 +1146,8 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
           var r = el.getBoundingClientRect();
           if (r.top < window.innerHeight + 200 && r.bottom > -200) el.classList.add('visible');
         });
-        visiting = false;
+        // On atteint enfin le portfolio : le clic ne doit pas rester sans effet.
+        window.location.href = visitBtn.getAttribute('href');
       });
     });
   })();
