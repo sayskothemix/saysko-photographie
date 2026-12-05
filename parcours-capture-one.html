@@ -158,7 +158,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.06e
     </div>
     <div class="encadrer" id="defi" style="display:none">
       <h3>Défi 10 minutes — en condition réelle</h3>
-      <p style="margin:0;font-size:.9rem">Ouvre un RAW de <code>Photo Saysko</code> et suis les étapes 01 à 07 sans t'arrêter. Le chrono tourne pendant que tu travailles dans Capture One. À la fin, compare ton export avec la fiche mémo (étape 08).</p>
+      <p style="margin:0;font-size:.9rem">Ouvre un RAW dans le dossier où tu conserves tes photos et suis les étapes 01 à 07 sans t'arrêter. Le chrono tourne pendant que tu travailles dans Capture One. À la fin, compare ton export avec la fiche mémo (étape 08).</p>
     </div>
 
     <section class="chapitre" data-titre="Préparation">
@@ -245,7 +245,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.06e
       <div class="contenu"><ol>
         <li>Sélectionne la photo dans la bibliothèque.</li>
         <li>Menu <strong>Fichier → Exporter</strong> (ou <code>Ctrl+Maj+E</code>).</li>
-        <li>Dans la fenêtre : <strong>Format JPEG</strong> qualité 85–95 (web / Discord), ou <strong>TIFF/PSD</strong> si tu continues dans Photoshop ; <strong>Destination</strong> <code>G:\STOKAGE IMAGES\_EN_COURS</code> puis <code>foto terminer</code> une fois finie ; <strong>Nom</strong> d'origine ou suffixe <code>_retouche</code> ; coche <strong>Inclure les métadonnées</strong> pour garder l'EXIF.</li>
+        <li>Dans la fenêtre : <strong>Format JPEG</strong> qualité 85–95 (web / Discord), ou <strong>TIFF/PSD</strong> si tu continues dans Photoshop ; choisis une <strong>destination</strong> adaptée à ton organisation ; <strong>Nom</strong> d'origine ou suffixe <code>_retouche</code> ; coche <strong>Inclure les métadonnées</strong> pour garder l'EXIF.</li>
         <li>Clique sur <strong>Exporter</strong>.</li>
       </ol>
       <div class="quiz"><p style="font-size:.85rem;color:var(--dim)">Mini-check : qualité JPEG recommandée pour Discord / web ?</p>
@@ -257,7 +257,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.06e
     <section class="chapitre" data-titre="Rangement">
       <button class="titre" onclick="basculer(this)"><span><span class="num">07</span>Rangement</span><span class="fleche">▶</span></button>
       <div class="contenu"><ul>
-        <li>Déplace le JPG fini de <code>_EN_COURS</code> vers <code>foto terminer</code> (sans <code>?</code> dans le nom), et garde le RAW intact dans <code>Photo Saysko</code>.</li>
+        <li>Déplace le JPG fini vers ton dossier de photos traitées (sans <code>?</code> dans le nom), et garde le RAW intact dans son dossier d'origine.</li>
         <li>N'utilise jamais de <code>?</code> ni <code>*</code> dans un nom de dossier Windows : ce sont des jokers et ont déjà causé une suppression accidentelle par le passé.</li>
       </ul></div>
     </section>
@@ -381,19 +381,20 @@ const manches=[
   {titre:"Vibrance",question:"Quel rendu boosted les couleurs sans abîmer la peau ?",a:{txt:"Peau orange, saturation excessive",bg:"linear-gradient(160deg,#e89a4a,#c25a20)",filtre:""},b:{txt:"Couleurs douces et naturelles",bg:"linear-gradient(160deg,#e8c2a0,#6b8fa8)",filtre:""},bon:1,explication:"La Vibrance agit sur les couleurs douces sans rendre la peau orange, contrairement à une Saturation trop forte."},
   {titre:"Cadrage",question:"Quel cadrage respecte la règle des tiers ?",a:{txt:"Sujet au centre, horizon coupé",bg:"linear-gradient(160deg,#c9b89a,#6d7a5c)",filtre:"grayscale(1)"},b:{txt:"Sujet sur un tiers",bg:"linear-gradient(160deg,#d9c2a0,#425f7a)",filtre:""},bon:1,explication:"Le sujet placé sur une ligne de tiers et un horizon droit rendent l'image plus dynamique."}
 ];
-let manche=0,score=0,vies=3,combo=0,indiceUtilise=false;
+let manche=0,scoreJeu=0,viesRestantes=3,comboActuel=0,indiceUtilise=false;
 function dessinerJeu(){
   const m=manches[manche];
   etatJeu.textContent='Manche '+(manche+1)+' sur '+manches.length+' · '+m.titre;
-  score.textContent='Score : '+score+' / '+manches.length;
-  vies.textContent='•'.repeat(vies)+'·'.repeat(3-vies);
-  combo.textContent=combo>=2?'Combo x'+combo:'';
+  score.textContent='Score : '+scoreJeu+' / '+manches.length;
+  vies.textContent='•'.repeat(viesRestantes)+'·'.repeat(3-viesRestantes);
+  combo.textContent=comboActuel>=2?'Combo x'+comboActuel:'';
   debrief.textContent=m.question;
   rejouer.style.display='none';indiceUtilise=false;
   duel.innerHTML='';
   [0,1].forEach(i=>{
+    const rendu=i===0?m.a:m.b;
     const d=document.createElement('div');d.className='vignette';
-    d.innerHTML='<div class="cadre" style="background:'+m[i].bg+';filter:'+m[i].filtre+'">'+m[i].txt+'</div><div class="legende">Rendu '+(i===0?'A':'B')+'</div>';
+    d.innerHTML='<div class="cadre" style="background:'+rendu.bg+';filter:'+rendu.filtre+'">'+rendu.txt+'</div><div class="legende">Rendu '+(i===0?'A':'B')+'</div>';
     d.onclick=()=>choisir(i,d);duel.appendChild(d);
   });
   afficherBadges();
@@ -407,9 +408,9 @@ function donnerIndice(){
 function afficherBadges(){
   const liste=[
     ['-premier','Premier essai',manche>0],
-    ['sansfaute','Sans faute',score===manche+1&&vies===3],
-    ['combo','Combo x3',combo>=3],
-    ['expert','Expert Capture One',score===manches.length],
+    ['sansfaute','Sans faute',scoreJeu===manche+1&&viesRestantes===3],
+    ['combo','Combo x3',comboActuel>=3],
+    ['expert','Expert Capture One',scoreJeu===manches.length],
     ['indice','Curieux',indiceUtilise]
   ];
   badges.innerHTML=liste.map(([cle,texte,ok])=>'<span class="'+(ok?'badge-obtenu':'badge-verrouille')+'">'+texte+'</span>').join('');
@@ -418,18 +419,18 @@ function choisir(i,el){
   const m=manches[manche],bon=i===m.bon;
   [...duel.children].forEach((v,j)=>{v.style.pointerEvents='none';if(j===m.bon)v.classList.add('revelee');});
   el.classList.add(bon?'choisie-bonne':'choisie-mauvaise');
-  if(bon){score++;combo++;toast('Correct — combo x'+combo)}
-  else{vies--;combo=0;toast('Incorrect — '+(vies>0?'il te reste '+vies+' vie(s)':'plus de vies'))}
-  score.textContent='Score : '+score+' / '+manches.length;
+  if(bon){scoreJeu++;comboActuel++;toast('Correct — combo x'+comboActuel)}
+  else{viesRestantes--;comboActuel=0;toast('Incorrect — '+(viesRestantes>0?'il te reste '+viesRestantes+' vie(s)':'plus de vies'))}
+  score.textContent='Score : '+scoreJeu+' / '+manches.length;
   debrief.textContent=(bon?'✓ Correct — ':'✗ Pas tout à fait — ')+m.explication;
   afficherBadges();
   manche++;
-  if(vies<=0){etatJeu.textContent='Partie terminée — plus de vies';rejouer.style.display='inline-block';return}
+  if(viesRestantes<=0){etatJeu.textContent='Partie terminée — plus de vies';rejouer.style.display='inline-block';return}
   if(manche<manches.length)setTimeout(dessinerJeu,1600);
   else{etatJeu.textContent='Partie terminée';rejouer.style.display='inline-block';
-    toast(score===manches.length?'Score parfait — Expert Capture One !':'Score : '+score+' / '+manches.length);}
+    toast(scoreJeu===manches.length?'Score parfait — Expert Capture One !':'Score : '+scoreJeu+' / '+manches.length);}
 }
-function demarrerJeu(){manche=0;score=0;vies=3;combo=0;indiceUtilise=false;dessinerJeu()}
+function demarrerJeu(){manche=0;scoreJeu=0;viesRestantes=3;comboActuel=0;indiceUtilise=false;dessinerJeu()}
 const QUIZ_C1=[
 {q:"Pour un essai rapide sans toucher ton catalogue principal, tu crées…",rep:["Un catalogue","Une session","Un album","Un instantané"],bon:1,exp:"Une session est un fichier temporaire léger : parfaite pour tester ou pour un petit job, tu la convertis en catalogue si le travail devient important."},
 {q:"Référencer plutôt que Copier évite…",rep:["Les doublons de RAW sur le disque","Les exports plus lents","Les calques de retouche"],bon:0,exp:"Référencer pointe vers le fichier existant : un seul exemplaire du RAW, catalogue plus léger, sauvegarde simplifiée."},
