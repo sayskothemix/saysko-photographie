@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saysko Photographie — Studio &amp; Strobisme</title>
+<style>
+  :root{
+    --nuit:#070a12; --surface:#0d1420; --papier:#f4f1e9; --encre:#1a2130;
+    --or:#c9a56a; --or2:#9b7740; --bord:#223049;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;font-family:Georgia,"Times New Roman",serif;
+    background:radial-gradient(1200px 700px at 50% -10%,#13203a 0%,var(--nuit) 60%);
+    color:var(--papier);display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow-x:hidden;
+  }
+  header{width:100%;text-align:center;padding:14px 12px 4px}
+  header .kicker{color:var(--or);letter-spacing:3px;font-size:11px;text-transform:uppercase;font-weight:700;font-family:"Segoe UI",sans-serif}
+  header h1{margin:5px 0 0;font-size:clamp(18px,3.2vw,28px);font-family:"Segoe UI",sans-serif}
+  header h1 span{color:var(--or2)}
+  header .sous{color:#9aa7bb;font-size:12px;margin-top:3px;font-family:"Segoe UI",sans-serif}
+
+  .etal{position:relative;width:min(1040px,96vw);height:min(620px,64vh);margin:14px 0 6px;
+        perspective:1500px;perspective-origin:50% 42%;flex:1;display:flex;align-items:center;justify-content:center}
+  .livre{position:relative;width:100%;height:100%;transform-style:preserve-3d;
+         transform:rotateX(14deg) rotateY(-16deg);
+         filter:drop-shadow(26px 34px 34px rgba(0,0,0,.72))}
+  /* tranche et dos du livre : existent dans la profondeur */
+  .dos{position:absolute;inset:0;border-radius:4px;z-index:0;transform:translateZ(-16px);
+       background:linear-gradient(90deg,#d8d0bd 0%,#f6f3ec 6%,#f6f3ec 94%,#d8d0bd 100%);
+       box-shadow:0 0 0 1px rgba(201,165,106,.35)}
+  .tranche-droite{position:absolute;right:-38px;top:4px;bottom:4px;width:38px;z-index:0;
+       transform:rotateY(90deg);transform-origin:left center;
+       background:repeating-linear-gradient(0deg,#d9d2bf 0 2px,#efe9da 2px 4px);
+       box-shadow:4px 0 12px rgba(0,0,0,.5)}
+  .tranche-basse{position:absolute;left:4px;right:4px;bottom:-38px;height:38px;z-index:0;
+       transform:rotateX(-90deg);transform-origin:center top;
+       background:repeating-linear-gradient(90deg,#d9d2bf 0 2px,#efe9da 2px 4px)}
+
+  .feuillet{
+    position:absolute;top:0;width:50%;height:100%;
+    transform-style:preserve-3d;
+    transition:transform .85s cubic-bezier(.66,.02,.3,1);
+  }
+  .feuillet.droit{right:0;transform-origin:left center;z-index:2}
+  .feuillet.gauche{left:0;transform-origin:right center;z-index:1}
+  .feuillet.tourne{transform:rotateY(-180deg)}
+  .feuillet.gauche.tourne{transform:rotateY(180deg)}
+
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;
+    background:linear-gradient(160deg,#fbf9f4,var(--papier));color:var(--encre);
+    border:1px solid #d9d2c2;padding:clamp(16px,2.6vw,34px);overflow:auto;
+    box-shadow:inset 0 0 40px rgba(120,100,60,.06);
+  }
+  .face.verso{transform:rotateY(180deg)}
+  .feuillet.droit .face.recto{border-radius:0 12px 12px 0;box-shadow:12px 14px 38px rgba(0,0,0,.62),inset -22px 0 34px rgba(0,0,0,.12)}
+  .feuillet.gauche .face.recto{border-radius:12px 0 0 12px;box-shadow:-12px 14px 38px rgba(0,0,0,.62),inset 22px 0 34px rgba(0,0,0,.12)}
+  .face::-webkit-scrollbar{width:7px}
+  .face::-webkit-scrollbar-thumb{background:#c9bfa8;border-radius:7px}
+
+  /* page de garde fixe à gauche : couverture au départ */
+  .page-gauche{position:absolute;left:0;top:0;width:50%;height:100%;z-index:1;transform-style:preserve-3d}
+  .page-gauche .face{width:100%;height:100%;border-radius:12px 0 0 12px;
+                     box-shadow:-8px 10px 34px rgba(0,0,0,.5)}
+  .page-gauche.masquee{visibility:hidden}
+  .dos{position:absolute;inset:0;border-radius:12px;overflow:hidden;z-index:0;
+       background:linear-gradient(90deg,#d8d0bd 0%,#f6f3ec 6%,#f6f3ec 94%,#d8d0bd 100%);
+       box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 1px rgba(201,165,106,.25)}
+  /* tranche du livre : dos, couture centrale et coins */
+  .dos::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;
+       background:linear-gradient(90deg,#1a2130,#9b7740 55%,#e9e4d8);
+       box-shadow:inset -3px 0 8px rgba(0,0,0,.35)}
+  .dos::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);
+       background:linear-gradient(90deg,transparent,rgba(27,33,48,.16) 45%,rgba(27,33,48,.22) 50%,rgba(27,33,48,.16) 55%,transparent)}
+  /* gouttière entre les deux pages */
+  .etal::after{content:"";position:absolute;left:50%;top:2%;bottom:2%;width:34px;transform:translateX(-50%);
+       background:linear-gradient(90deg,transparent,rgba(10,14,22,.20) 48%,rgba(10,14,22,.28) 50%,rgba(10,14,22,.20) 52%,transparent);
+       pointer-events:none;z-index:500}
+  /* coin de page repliable */
+  .coin{position:absolute;right:0;bottom:0;width:46px;height:46px;cursor:pointer;z-index:600;
+       background:linear-gradient(135deg,transparent 49%,#d9c9a6 50%,#c9a56a 100%);
+       clip-path:polygon(100% 0,100% 100%,0 100%);
+       box-shadow:-2px -2px 6px rgba(0,0,0,.25);transition:filter .2s}
+  .coin:hover{filter:brightness(1.12)}
+
+  .face h2{margin:0 0 6px;color:var(--or2);font-size:clamp(18px,2.5vw,25px)}
+  .face h3{margin:12px 0 4px;color:var(--or2);font-size:14px}
+  .face h4{margin:9px 0 2px;font-size:12px;letter-spacing:.3px}
+  .face p,.face li{line-height:1.55;font-size:12px;margin:4px 0}
+  .face ul{padding-left:17px;margin:4px 0}
+  .face strong{color:var(--or2)}
+  .regle{height:1px;background:linear-gradient(90deg,transparent,var(--or),transparent);margin:9px 0}
+  .tag{display:inline-block;background:#ece4d2;color:var(--or2);border:1px solid #d9c9a6;
+       padding:3px 9px;border-radius:20px;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;font-family:"Segoe UI",sans-serif}
+  .encadré{background:#efe9dc;border-left:4px solid var(--or);border-radius:5px;padding:7px 11px;margin:9px 0;font-size:11px}
+  .encadré .t{color:var(--or2);font-weight:700;display:block;margin-bottom:2px}
+  .recit{background:#eef1f6;border-left:4px solid #5a7ba8;border-radius:5px;padding:7px 11px;margin:8px 0;font-size:11px}
+  .recit .t{color:#3f5f88;font-weight:700;display:block;margin-bottom:2px}
+  table{width:100%;border-collapse:collapse;font-size:10px;margin:7px 0}
+  th,td{border:1px solid #d6ccb8;padding:4px 6px;text-align:left;vertical-align:top}
+  th{background:#eae2d0;color:var(--or2)}
+  pre{background:#1a2130;color:#dce7ff;border-radius:5px;padding:7px;overflow:auto;font-size:9px;line-height:1.35}
+  .schema-note{font-size:9px;color:#6b6558;font-style:italic;margin-top:2px}
+  .illus{width:100%;max-height:150px;object-fit:cover;border-radius:5px;border:1px solid #d9c9a6;
+         box-shadow:0 3px 10px rgba(0,0,0,.15);display:block;margin:4px 0 2px}
+  .illus.portrait{object-position:center 30%}
+  .legende{font-size:9px;color:#6b6558;font-style:italic;margin:0 0 5px}
+
+  .couverture{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;height:100%;
+              padding:22px !important;color:#f5f7fb;overflow:hidden;
+              background:#0b1018 url('livre_01_plateau.webp') center center / cover no-repeat}
+  .couverture::before{content:"";position:absolute;inset:0;
+              background:linear-gradient(180deg,rgba(7,10,18,.45) 0%,rgba(7,10,18,.15) 32%,rgba(7,10,18,.72) 70%,rgba(7,10,18,.94) 100%)}
+  .couverture>*{position:relative;z-index:1}
+  .couverture .logo{border:2px solid var(--or);border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:var(--or);font-weight:800;font-size:16px;font-family:"Segoe UI",sans-serif;background:rgba(7,10,18,.55)}
+  .couverture .kicker{color:var(--or);letter-spacing:3px;font-size:9px;text-transform:uppercase;font-weight:700;font-family:"Segoe UI",sans-serif}
+  .couverture .grand{font-size:clamp(24px,4vw,40px);font-weight:800;line-height:1.02;margin:6px 0;font-family:"Segoe UI",sans-serif;
+                     text-shadow:0 3px 18px rgba(0,0,0,.7)}
+  .couverture .grand span{color:var(--or)}
+  .couverture .soustitre{color:#e5e9f0;max-width:400px;font-size:11px;line-height:1.5;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+  .couverture .soustitre.accroche{color:var(--or);font-style:italic}
+  .couverture .pied{margin-top:12px;border-top:1px solid rgba(201,165,106,.6);padding-top:8px;width:80%;color:var(--or);font-size:9px;letter-spacing:2px;font-family:"Segoe UI",sans-serif}
+  .numero{position:absolute;bottom:12px;font-size:11px;color:#8d8574;font-family:"Segoe UI",sans-serif}
+  .numero.g{right:22px}.numero.d{left:22px}
+  .couverture .numero.d{color:rgba(245,247,251,.7);z-index:1}
+
+  .controles{display:flex;align-items:center;gap:12px;padding:8px 12px 16px;flex-wrap:wrap;justify-content:center;font-family:"Segoe UI",sans-serif}
+  button{font:inherit;cursor:pointer;border:1px solid var(--or);background:#13203a;color:var(--or);
+         padding:9px 18px;border-radius:8px;font-weight:700;font-size:14px;transition:.15s}
+  button:hover:not(:disabled){background:var(--or);color:#0b1018}
+  button:disabled{opacity:.35;cursor:not-allowed;border-color:var(--bord);color:#9aa7bb;background:#0d1420}
+  button.primary{background:var(--or);color:#0b1018}
+  button.primary:hover:not(:disabled){background:#e3c68b}
+  .compteur{color:#9aa7bb;font-size:13px;min-width:80px;text-align:center}
+  .compteur b{color:var(--or)}
+  .aide{color:#7f8ca0;font-size:11px;text-align:center;padding-bottom:14px;font-family:"Segoe UI",sans-serif}
+  @media(max-width:640px){.etal{height:72vh}.face{padding:12px}button{padding:8px 12px;font-size:13px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Saysko Photographie</div>
+  <h1>Studio &amp; <span>Strobisme</span></h1>
+  <div class="sous">Guide pratique d'éclairage — vrai livre à pages tournées</div>
+</header>
+
+<div class="etal">
+  <div class="livre" id="livre">
+    <div class="dos"></div>
+    <div class="tranche-droite"></div>
+    <div class="tranche-basse"></div>
+    <!-- page de gauche fixe : recto de couverture au départ, puis pages déjà tournées -->
+    <div class="page-gauche" id="pageGauche">
+      <div class="face recto couverture page-garde">
+        <div class="logo">SP</div>
+        <div class="kicker">Saysko Photographie · Manuel technique</div>
+        <div class="grand">Studio &amp;<br><span>Strobisme</span></div>
+        <div class="soustitre accroche">Guide pratique d'éclairage — du plateau à la rue</div>
+        <div class="soustitre">Inventaire réel, compatibilités strictes, mesure au Sekonic L-308X, 8 schémas et carnets de séance.</div>
+        <div class="pied">ÉDITION COMPLÈTE · 24 PAGES · MATÉRIEL RÉEL</div>
+        <div class="numero g">1</div>
+      </div>
+    </div>
+
+    <!-- FEUILLET 1 : couverture (recto) / sommaire (verso) -->
+    <div class="feuillet droit" data-f="0">
+      <div class="face recto couverture">
+        <div class="logo">SP</div>
+        <div class="kicker">Saysko Photographie · Manuel technique</div>
+        <div class="grand">Studio &amp;<br><span>Strobisme</span></div>
+        <div class="soustitre accroche">Guide pratique d'éclairage — du plateau à la rue</div>
+        <div class="soustitre">Inventaire réel, compatibilités strictes, mesure au Sekonic L-308X, 8 schémas et carnets de séance.</div>
+        <div class="pied">ÉDITION COMPLÈTE · 24 PAGES · MATÉRIEL RÉEL</div>
+        <div class="numero d">1</div>
+      </div>
+      <div class="face verso sommaire">
+        <span class="tag">Sommaire</span><h2>Table des matières</h2><div class="regle"></div>
+        <p>Configuration réelle : 5D Mark IV + grip BG-E20 · 600D · 2 × SK400II-V · 2 × YN685 · 580EX II · Sekonic L-308X.</p>
+        <h3>Chapitre 1 — Parc matériel &amp; règles absolues</h3>
+        <p>EF vs EF-S · sources Godox et cobras · modeleurs · 4 règles d'or</p>
+        <h3>Chapitre 2 — Exposition &amp; mesure</h3>
+        <p>Double exposition · protocole Sekonic L-308X · ratios 1:1 à 8:1</p>
+        <h3>Chapitre 3 — Studio : espace 3,90 m porte → fenêtre</h3>
+        <p>Focales · XPro-C + S1 · lumière continue · récit de séance</p>
+        <h3>Chapitre 4 — Strobisme &amp; HSS</h3>
+        <p>YN622C-TX · soleil et ville · snoot/gélatines · récit de séance</p>
+        <h3>Chapitre 5 — Direction de modèle &amp; finition</h3>
+        <p>Lecture de la lumière · workflow · check-list · dépannage</p>
+        <h3>Illustrations &amp; modules terrain</h3>
+        <p>8 schémas · balance des blancs · piles · vent · lestage · post-traitement · modèle</p>
+        <h3>Mise à jour — fonds, canapé &amp; boucle</h3>
+        <p>4 fonds tissu · canapé · anatomie de l'éclairage boucle · 4 schémas de portrait · inventaire exhaustif</p>
+        <h3>Post-production — 3 logiciels</h3>
+        <p>Lightroom Classic (tri, RAW, masques IA, TSL, exports) · Capture One Pro (Session, tethering, Teint de peau, calques) · Photoshop (séparation de fréquences, Dodge &amp; Burn)</p>
+        <div class="encadré"><span class="t">À propos</span>Contenu original basé sur le matériel réel de l'auteur. Aucun passage repris d'un livre tiers.</div>
+        <div class="numero g">2</div>
+      </div>
+    </div>
+
+    <!-- FEUILLET 2 : ch1 recto / ch1-bis verso -->
+    <div class="feuillet droit" data-f="2">
+      <div class="face recto">
+        <span class="tag">Chapitre 1 · 1/2</span><h2>Parc matériel réel</h2><div class="regle"></div>
+        <img class="illus" src="livre_canon_5d4.webp" alt="Canon EOS 5D Mark IV avec grip BG-E20 et objectif 17-40 f/4L, pare-soleil monté">
+        <p class="legende">Le 5D Mark IV du parc : grip BG-E20, optique EF 17-40 f/4L et pare-soleil.</p>
+        <h3>Boîtiers et optiques (EF vs EF-S)</h3>
+        <p><strong>5D Mark IV + grip DSTE BG-E20</strong> (plein format, 2 LP-E6) : optiques <strong>EF uniquement</strong> — 17-40 f/4L (35–40 mm sur visages), 50 f/1.4 USM, 85 f/1.8 USM, 35-80 f/4-5.6 (re-mesurer au L-308X), Sigma 70-300 (1/200 s mini ou HSS).</p>
+        <p><strong>600D</strong> (APS-C ×1,6) : EF + <strong>EF-S 24 mm f/2.8 pancake</strong> (~38 mm eq.) et <strong>EF-S 18-55 mm f/3.5-5.6 IS II</strong> (~29–88 mm eq.) — réservés à ce boîtier.</p>
+        <h3>Sources &amp; radio</h3>
+        <p><strong>2 × Godox SK400II-V</strong> (400 Ws, Bowens, pilote LED 10 W) au <strong>XPro-C</strong> ; ancien SK400II en erreur E3 écarté. Cobras : <strong>2 × YN685</strong> + <strong>580EX II</strong> sur YN-622C, pilotés par <strong>YN622C-TX</strong> en rue ou en <strong>S1</strong> en studio.</p>
+        <p>Continu : lampe 135 W Bowens, 2 panneaux LED, 1 tube LED.</p>
+        <div class="numero d">3</div>
+      </div>
+      <div class="face verso">
+        <span class="tag">Chapitre 1 · 2/2</span><h2>Modeleurs &amp; règles d'or</h2><div class="regle"></div>
+        <h3>Diffusion douce</h3>
+        <p>2 × octobox 90 cm (SK400II-V et cobras) · 1 × octobox 110 cm (cobras seulement) · softbox 60×90, 2 × 60×60, 50×60 · diffuseur 40 · parapluies blanc/argenté/102 cm.</p>
+        <h3>Sculpture &amp; maintien</h3>
+        <p>2 stripbox 30×120 · bol beauté 30 · bols 7&quot; avec nid d'abeille et coupe-flux · snoot optique Bowens (gobos, gélatines) + snoot conique · Selens 5-en-1 80 cm triangulaire et 107 cm rond · C-Stand Ambitful · pied 183 cm · bras Tarion · rotule SmallRig · câble PC/jack 3,5 · sacs de sable.</p>
+        <div class="encadré"><span class="t">Double rim light</span>Les 2 stripbox peuvent travailler en contour symétrique en arrière-gauche et arrière-droit (3/4 arrière), orientées vers nuque et épaules. Garde-les hors de l'axe de l'objectif (pare-soleil ou drapeau) et calibre-les au L-308X pour un liseré gauche/droite équilibré.</div>
+        <div class="encadré"><span class="t">4 règles absolues</span>1. Un seul émetteur sur la griffe (jamais XPro-C + YN622C-TX empilés). 2. Octobox 110 = cobras seulement. 3. EF-S jamais sur le 5D. 4. Seuls les 2 SK400II-V actifs en studio.</div>
+        <div class="numero g">4</div>
+      </div>
+    </div>
+
+    <!-- FEUILLET 3 : ch2 recto / ch2-bis verso -->
+    <div class="feuillet droit" data-f="2">
+      <div class="face recto">
+        <span class="tag">Chapitre 2 · 1/2</span><h2>Double exposition &amp; Sekonic</h2><div class="regle"></div>
+        <h3>Les deux expositions superposées</h3>
+        <p>L'<strong>ouverture</strong> agit sur le flash <em>et</em> l'ambiant ; la <strong>vitesse</strong> sur l'ambiant seul (tant que l'éclair est plus bref que le rideau) ; les <strong>ISO</strong> sur les deux.</p>
+        <p>Base 5D Mark IV : <strong>M · 100 ISO · 1/160 s</strong> (marge sous la synchro native 1/200 s) · <strong>5500 K</strong> verrouillé.</p>
+        <img class="illus portrait" src="livre_02_sekonic.webp" alt="Sekonic L-308X, dôme blanc sorti sous le menton du modèle, octobox 90 en clé">
+        <p class="legende">Dôme du L-308X sous le menton, orienté vers l'axe optique.</p>
+        <h3>Protocole L-308X</h3>
+        <p>Régler 100 ISO, 1/160 s, mode <strong>Cordless Flash</strong> (ou Cord via jack 3,5 mm en secours). Dôme blanc sorti <strong>sous le menton</strong>, orienté vers l'axe optique.</p>
+        <p>Ordre : A (clé) seule → <strong>f/8</strong> ; B (fill) seule → <strong>f/5.6</strong> (-1 IL) ; C/S1 (rim) dôme vers l'arrière → <strong>f/5.6 à f/8</strong> ; report <strong>f/8</strong> sur le boîtier et contrôle de l'histogramme.</p>
+        <div class="encadré"><span class="t">Mode Cord (secours)</span>Brancher le câble synchro du port PC du L-308X sur la prise jack 3,5 mm d'un SK400II-V, passer en « Flash avec cordon » : une pression sur le bouton du posemètre déclenche le flash câblé. Idéal si la pile du XPro-C faiblit.</div>
+        <div class="numero d">5</div>
+      </div>
+      <div class="face verso">
+        <span class="tag">Chapitre 2 · 2/2</span><h2>Tableau des ratios</h2><div class="regle"></div>
+        <table><tr><th>Ratio</th><th>Écart</th><th>Clé / Fill</th><th>Rendu</th><th>Setup parc Saysko</th></tr>
+          <tr><td>1 : 1</td><td>0 IL</td><td>f/8 / f/8</td><td>Très doux, sans ombre</td><td>Octobox 90 + Selens 107 blanc proche</td></tr>
+          <tr><td>2 : 1</td><td>1 IL</td><td>f/8 / f/5.6</td><td>Modelé naturel</td><td>Octobox 90 + 2e SK400II-V (60×90) à -1 IL</td></tr>
+          <tr><td>4 : 1</td><td>2 IL</td><td>f/8 / f/4</td><td>Relief marqué</td><td>Bol beauté 30 ou 60×60 + Selens éloigné</td></tr>
+          <tr><td>8 : 1</td><td>3 IL</td><td>f/8 / f/2.8</td><td>Clair-obscur</td><td>Bol 7&quot; + nid d'abeille ou snoot, sans fill</td></tr></table>
+        <div class="encadré"><span class="t">Vue test</span>1/160 s · f/8 · 100 ISO : si l'image est noire, tes SK400II-V maîtrisent toute la lumière — l'ambiant est bien éteint.</div>
+        <div class="numero g">6</div>
+      </div>
+    </div>
+
+    <!-- FEUILLET 4 : ch3 recto / ch3-bis verso -->
+    <div class="feuillet droit" data-f="3">
+      <div class="face recto">
+        <span class="tag">Chapitre 3 · 1/2</span><h2>Studio : 3,90 m porte → fenêtre</h2><div class="regle"></div>
+        <p>Espace d'environ <strong>3,90 m de la porte à la fenêtre</strong> : fond côté fenêtre, photographe côté porte. Sujet décollé de <strong>1,20 à 1,80 m du fond</strong> ; <strong>0,80 à 1 m</strong> de dégagement derrière toi. C'est cette distance disponible — pas une distance mesurée depuis le sujet — qui commande la focale.</p>
+        <ul>
+          <li><strong>85 mm</strong> : 1,20–1,60 m serré · 1,60–2,20 m buste · 2,20–2,80 m taille.</li>
+          <li><strong>50 mm</strong> : 2,20–2,80 m plan américain · <strong>17-40</strong> à 35–40 mm plan large.</li>
+          <li><strong>35-80 / 70-300</strong> : cadrages évolutifs, re-mesure au L-308X si l'ouverture varie.</li>
+          <li><strong>17-40</strong> : plan large et architecture, f/8 pour garder les bords nets — prudence sur les portraits serrés (déformation).</li>
+          <li><strong>24 mm pancake / 18-55</strong> (600D seulement) : rue discrète (~38 mm eq.) et zoom d'appoint (~29–88 mm eq.).</li>
+        </ul>
+        <img class="illus" src="schema_01_studio_7m.webp" alt="Plan du plateau : fond côté fenêtre à gauche, canapé en haut à gauche, table en haut à droite, porte à droite, pas de porte (accès bureau) en bas à gauche, 4 m en bas">
+        <p class="legende">Plan du plateau : fond derrière la fenêtre à gauche, 4 m jusqu'à la porte à droite, clé octobox 90 cm à 45°, contour stripbox 30×120 cm à 135°.</p>
+        <div class="encadré"><span class="t">Repère plateau</span>Table de salle à manger au centre du plateau, fond côté fenêtre, photographe côté porte : sur 3,90 m utiles, la table sert de repère pour placer le sujet et garder 0,80–1 m de dégagement derrière soi.</div>
+        <h3>XPro-C + cobras en S1</h3>
+        <p>Le XPro-C reste seul sur la griffe (groupes A et B). Cobra ajouté = <strong>M + S1</strong> (pas S2 : pas de pré-éclair TTL des monoblocs).</p>
+        <h3>Lumière continue</h3>
+        <p>135 W Bowens (octobox 90 ou snoot à gobo) : f/2.8–f/4, 400–1600 ISO, ou appoint couleur avec les LED.</p>
+        <div class="numero d">7</div>
+      </div>
+      <div class="face verso">
+        <span class="tag">Chapitre 3 · 2/2</span><h2>Récit — portrait au 85 mm</h2><div class="regle"></div>
+        <div class="recit"><span class="t">Exemple pédagogique · configuration réelle</span>Portrait buste masculin sur fond sombre, 5D Mark IV + 85 mm f/1.8, sujet à 2,00 m du fond.</div>
+        <p><strong>Installation :</strong> SK400II-V #1 (A) octobox 90 à 45° gauche au-dessus du regard ; SK400II-V #2 (B) stripbox 30×120 à 135° arrière-droit ; Selens 107 cm face blanche sous le buste.</p>
+        <p><strong>Mesure :</strong> 1/160 s, 100 ISO — clé calée à f/8, stripbox à f/8 pour un contour net sur l'épaule et la joue droite.</p>
+        <div class="recit"><span class="t">Incident</span>Voile grisâtre à gauche du cadre, joue droite trop brillante.</div>
+        <p><strong>Correction :</strong> la stripbox entrait dans l'objectif et son angle était trop fermé. Pivot de 15° vers le fond, pare-soleil sur le 85 mm, Groupe B à f/6.3 (-0,5 IL) sur le XPro-C. Voile parti, contour net sans brûler la peau.</p>
+        <div class="numero g">8</div>
+      </div>
+    </div>
+
+    <!-- FEUILLET 5 : ch4 recto / ch4-bis verso -->
+    <div class="feuillet droit" data-f="4">
+      <div class="face recto">
+        <span class="tag">Chapitre 4 · 1/2</span><h2>Strobisme &amp; HSS</h2><div class="regle"></div>
+        <p>En rue : <strong>seul le YN622C-TX</strong> sur la griffe. A = YN685 #1, B = YN685 #2, C = 580EX II sur YN-622C.</p>
+        <table><tr><th>Situation</th><th>Boîtier</th><th>Cobras</th><th>Synchro</th></tr>
+          <tr><td>Ruelle / fin de journée</td><td>1/200 · f/4 · 100</td><td>1/8–1/4</td><td>X-Sync</td></tr>
+          <tr><td>Plein soleil f/2.8</td><td>1/1000–1/2000 · f/2.8</td><td>1/2–1/1</td><td>HSS</td></tr>
+          <tr><td>Heure bleue</td><td>1/160 · f/2.8 · 400</td><td>1/32–1/16</td><td>X-Sync</td></tr>
+          <tr><td>Vent</td><td>—</td><td>—</td><td>pas d'octobox 110 ni parapluie</td></tr></table>
+        <p>En HSS, perte de 1,5 à 2 IL : octobox 90 à moins d'1 m, tête zoom 24/28 mm. À l'heure bleue, néons respirants + piles économisées.</p>
+<div class="encadré"><span class="t">Équilibrage ambiant / flash</span>Mesure d'abord la lumière de la rue <strong>sans flash</strong> et sous-expose le décor de <strong>-1 à -1,5 IL</strong>. Passe ensuite le L-308X en Flash sans cordon à la même vitesse HSS et aux mêmes ISO, puis presse TEST sur le YN622C-TX pour caler les groupes A et B au visage.</div>
+        <img class="illus" src="livre_05_rue.webp" alt="Scène nocturne de rue : mur de briques, 3 cobras, gobo ambre et contour cyan, heure bleue">
+        <p class="legende">Heure bleue : octobox 90 + 1/2 CTO, bol 7&quot; cyan, snoot + gobo ambre sur le mur.</p>
+        <h3>Snoot &amp; gélatines</h3>
+        <p>580EX II + snoot optique Bowens (gobo, bague de point nette) sur mur nu ; gélatines doublées (cyan, magenta, ambre) ; 1/2 CTO dans l'octobox 90 pour la carnation.</p>
+        <div class="numero d">9</div>
+      </div>
+      <div class="face verso">
+        <span class="tag">Chapitre 4 · 2/2</span><h2>Récit — scène nocturne</h2><div class="regle"></div>
+        <div class="recit"><span class="t">Exemple pédagogique · configuration réelle</span>Portrait de nuit devant un mur de briques à l'heure bleue, 5D Mark IV + 50 mm f/1.4.</div>
+        <p><strong>Installation :</strong> A = YN685 + octobox 90 + 1/2 CTO à 45° gauche ; B = YN685 + bol 7&quot; + grille + cyan à 135° arrière-droit ; C = 580EX II + snoot Bowens + gobo + ambre vers le mur.</p>
+        <p><strong>Réglage :</strong> 1/160 s · f/2.8 · 400 ISO pour garder le bleu du ciel ; au L-308X (400 ISO, 1/160 s), Groupe A réglé à f/2.8 au visage.</p>
+        <div class="recit"><span class="t">Incident</span>Motif ambre du snoot flou et pâle sous le lampadaire voisin.</div>
+        <p><strong>Correction :</strong> bague frontale du snoot tournée jusqu'à netteté des arêtes, seconde gélatine ambre, Groupe C de 1/16 à 1/4 sur le YN622C-TX. Motif net, modèle non contaminé grâce à la grille du Groupe B.</p>
+        <div class="numero g">10</div>
+      </div>
+    </div>
+
+    <!-- FEUILLET 6 : ch5 recto / ch5-bis verso -->
+    <div class="feuillet droit" data-f="5">
+      <div class="face recto">
+        <span class="tag">Chapitre 5 · 1/2</span><h2>Direction de modèle</h2><div class="regle"></div>
+        <p>Clé (octobox 90 ou bol beauté 30) légèrement <strong>au-dessus des yeux</strong>, inclinée <strong>30–45°</strong> vers le bas.</p>
+        <img class="illus portrait" src="livre_03_portrait.webp" alt="Portrait serré au 85 mm : catchlight dans le haut de l'iris et ombre du nez courte">
+        <p class="legende">Repère de hauteur de source : reflet haut dans l'iris, ombre du nez courte.</p>
+        <h3>Lecture des repères</h3>
+        <p><strong>Catchlight</strong> dans le tiers supérieur de l'iris (10 h ou 2 h) ; <strong>ombre du nez</strong> courte vers la commissure des lèvres (boucle ou Rembrandt), sans couper la lèvre supérieure ni barrer l'autre œil.</p>
+        <h3>Workflow de retouche</h3>
+        <p>Tri : clignements, micro-flou, ratés de synchro éliminés. <strong>Lightroom Classic / Capture One</strong> : 5500 K, hautes lumières de peau préservées, Texture et Clarté dosées avec retenue (pas de Clarté forte sur portrait féminin). <strong>Photoshop</strong> : netteté à 100 % sur l'œil directeur, correcteur sur calque vide, séparation de fréquences douce et Dodge &amp; Burn léger en gardant le grain naturel. Accélération locale optionnelle type <strong>Reblum / Retouch4me</strong> en mode naturel à faible opacité sur les séries ; finitions <strong>Nik Collection (Silver Efex / Viveza)</strong> et <strong>Topaz Photo AI</strong>. Aucun outil génératif payant, ni RawTherapee.</p>
+        <div class="numero d">11</div>
+      </div>
+      <div class="face verso">
+        <span class="tag">Chapitre 5 · 2/2</span><h2>Check-list &amp; dépannage</h2><div class="regle"></div>
+        <h3>Avant séance</h3>
+        <p><strong>Énergie :</strong> 2 LP-E6 chargées (grip du 5D), batterie du 600D, 12 AA NiMH pour les 3 cobras + 4 pour YN622C-TX/YN-622C + secours, piles du L-308X et du XPro-C. <strong>Optiques :</strong> aucune EF-S dans le sac du 5D, rotules Bowens verrouillées, pare-soleil montés. <strong>Sécurité :</strong> sacs de sable sur chaque pied, câble synchro PC / jack 3,5 mm de secours dans la poche latérale.</p>
+        <table><tr><th>Symptôme</th><th>Cause</th><th>Action</th></tr>
+          <tr><td>Bande noire</td><td>&gt; 1/200 s sans HSS</td><td>1/160 s ou HSS sur YN622C-TX (cobras)</td></tr>
+          <tr><td>Aucun flash studio</td><td>Empilement XPro-C + YN622C-TX ou canal</td><td>XPro-C seul, vérifier Canal/ID</td></tr>
+          <tr><td>Cobra muet en S1</td><td>S2 au lieu de S1, cellule masquée</td><td>M + S1, capteur vers les SK400II-V</td></tr>
+          <tr><td>580EX II muet en rue</td><td>YN-622C éteint ou canal diffèrent</td><td>Canal commun 1–7, sabot verrouillé</td></tr>
+          <tr><td>Recyclage lent</td><td>1/1 en HSS</td><td>200/400 ISO ou octobox à 1 m</td></tr>
+          <tr><td>Gobo flou</td><td>Distance changée sans refaire le point</td><td>Tourner la bague du snoot</td></tr></table>
+        <div class="numero g">12</div>
+      </div>
+    </div>
+
+    <!-- FEUILLET 7 : schémas 1-3 recto / schémas 4-7 verso -->
+    <div class="feuillet droit" data-f="6">
+      <div class="face recto">
+        <span class="tag">Illustrations · 1/2</span><h2>Schémas d'éclairage</h2><div class="regle"></div>
+        <h3>1 · Studio 3 sources (3,90 m porte → fenêtre)</h3>
+        <img class="illus" src="schema_01_studio_7m.webp" alt="Plan du studio : fond côté fenêtre à gauche, canapé en haut à gauche, table en haut à droite, porte à droite, pas de porte (accès bureau) en bas à gauche, 4 m en bas">
+        <p class="legende">Plan du studio : clé octobox 90 cm à 45°, contour stripbox 30×120 cm à 135°, réflecteur Selens 107 cm — 4 m de la fenêtre à la porte.</p>
+        <h3>2 · Mesure au Sekonic L-308X</h3>
+<pre>flowchart LR
+  P1["1 · 100 ISO, 1/160 s, Cordless, dôme sorti"] --> P2["2 · Sous le menton, vers l'axe optique"]
+  P2 --> A["3 · Groupe A seul : f/8"] --> B["4 · Groupe B seul : f/5.6 (-1 IL)"]
+  B --> C["5 · Groupe C/S1, dôme vers l'arrière : f/5.6 à f/8"]
+  C --> R["6 · Report 5D : M, 1/160 s, f/8, 100 ISO"]</pre>
+        <h3>3 · Échelle des ratios</h3>
+<pre>flowchart TD
+  R1["1:1 · 0 IL · f/8 / f/8 · très doux"] --> R2["2:1 · 1 IL · f/8 / f/5.6 · naturel"]
+  R2 --> R4["4:1 · 2 IL · f/8 / f/4 · relief"] --> R8["8:1 · 3 IL · f/8 / f/2.8 · clair-obscur"]</pre>
+        <div class="numero d">13</div>
+      </div>
+      <div class="face verso">
+        <span class="tag">Illustrations · 2/2</span><h2>Schémas 4 à 7</h2><div class="regle"></div>
+        <h3>4 · Strobisme 3 cobras (YN622C-TX)</h3>
+        <img class="illus" src="schema_strobisme_nocturne.webp" alt="Schéma de strobisme nocturne à 3 cobras : octobox 90 cm avec 1/2 CTO à 45°, bol 7 pouces cyan à 135°, snoot gobo ambre sur le mur de briques">
+        <p class="legende">Scène nocturne : A octobox 90 + 1/2 CTO à 45°, B bol 7&quot; + cyan à 135°, C snoot + gobo ambre sur le mur.</p>
+        <h3>5 · Double exposition (schéma visuel)</h3>
+        <svg viewBox="0 0 420 96" width="100%" height="78" role="img" aria-label="Ouverture agit sur flash et ambiant, vitesse sur ambiant seul, ISO sur les deux">
+          <rect x="2" y="2" width="416" height="92" rx="6" fill="#f4efe3" stroke="#c9a56a"/>
+          <g font-family="Segoe UI, sans-serif" font-size="10" fill="#1a2130">
+            <rect x="10" y="12" width="118" height="70" rx="4" fill="#eae2d0"/>
+            <text x="18" y="28" font-weight="700" fill="#9b7740">OUVERTURE f/</text>
+            <text x="18" y="45">Flash : ● oui</text><text x="18" y="60">Ambiant : ● oui</text><text x="18" y="75">ISO : neutre</text>
+            <rect x="148" y="12" width="118" height="70" rx="4" fill="#eae2d0"/>
+            <text x="156" y="28" font-weight="700" fill="#9b7740">VITESSE</text>
+            <text x="156" y="45">Flash : — non</text><text x="156" y="60">Ambiant : ● oui</text><text x="156" y="75">ISO : neutre</text>
+            <rect x="286" y="12" width="124" height="70" rx="4" fill="#eae2d0"/>
+            <text x="294" y="28" font-weight="700" fill="#9b7740">ISO</text>
+            <text x="294" y="45">Flash : ● oui</text><text x="294" y="60">Ambiant : ● oui</text><text x="294" y="75">Base : 100 ISO</text>
+          </g>
+        </svg>
+        <div class="schema-note">Référence studio : 1/160 s · f/8 · 100 ISO · 5500 K.</div>
+        <h3>6 · Catchlight &amp; ombre du nez</h3>
+        <svg viewBox="0 0 420 110" width="100%" height="84" role="img" aria-label="Reflet en haut de l'iris et ombre du nez courte vers la commissure">
+          <rect x="2" y="2" width="416" height="106" rx="6" fill="#f4efe3" stroke="#c9a56a"/>
+          <circle cx="210" cy="55" r="42" fill="#e7d6bd" stroke="#9b7740"/>
+          <circle cx="210" cy="55" r="18" fill="#5a7ba8"/><circle cx="210" cy="55" r="8" fill="#1a2130"/>
+          <circle cx="204" cy="46" r="4" fill="#ffffff"/>
+          <path d="M210 74 L232 80 L244 76" fill="none" stroke="#9b7740" stroke-width="2"/>
+          <g font-family="Segoe UI, sans-serif" font-size="10" fill="#1a2130">
+            <text x="12" y="22" font-weight="700" fill="#9b7740">Source 30–45° au-dessus des yeux</text>
+            <text x="12" y="98">Reflet à 10 h / 2 h dans l'iris</text>
+            <text x="232" y="98">Ombre du nez courte, vers la bouche</text>
+          </g>
+        </svg>
+        <h3>7 · Setup vent</h3>
+<pre>flowchart TD
+  V{"Vent en extérieur"}
+  V -- "Modéré à fort" --> X["PROSCRIRE : octobox 110, parapluies (voile)"]
+  V -- "Choix matériel" --> S["Softbox 60x60 ou bol 30 · rotule serrée"]
+  S --> L["LESTAGE : jambe alignée sur le modeleur, sac de sable sur les jambes"]</pre>
+        <h3>8 · Portrait en contre-jour (rue, HSS)</h3>
+<pre>flowchart TD
+  SOLEIL["Contre-jour / soleil arrière-latéral"]
+  B["580EX II + YN-622C (B) · coupe arrière · liseré cheveux/épaules"] -- "Contour" --> S(("MODÈLE 85/50 mm"))
+  A["YN685 (A) · face ombre · octobox 90 · pied lesté"] -- "Clé visage" --> S
+  SOLEIL --- S
+  S --- CAM["5D + YN622C-TX · HSS · décor sous-exposé de -1 à -1,5 IL"]</pre>
+        <div class="schema-note">Pare-soleil sur l'objectif pour éviter le voile du contre-jour.</div>
+        <div class="numero g">14</div>
+      </div>
+    </div>
+
+    <!-- FEUILLET 8 : modules recto / modules-bis verso -->
+    <div class="feuillet droit" data-f="7">
+      <div class="face recto">
+        <span class="tag">Modules terrain · 1/2</span><h2>Six modules complémentaires</h2><div class="regle"></div>
+        <p><strong>A — Balance des blancs :</strong> 5500 K verrouillé au lieu de l'AWB ; heure bleue 3800–4200 K + 1/2 CTO dans l'octobox 90 pour garder une peau chaude sur un fond froid.</p>
+        <p><strong>B — Piles :</strong> AA NiMH 2000–2500 mAh faible autodécharge ; jamais 1/1 en rue (recyclage 2,5–3 s) — monter à 200/400 ISO pour retomber à 1/4.</p>
+        <p><strong>C — Bande noire :</strong> SK400II-V sans HSS → reviens à 1/160 s ; cobras sous YN622C-TX → active l'icône éclair + H.</p>
+        <p><strong>D — Lestage :</strong> sac de sable à cheval sur les jambes du pied (jamais suspendu), une jambe alignée sur le porte-à-faux du modeleur ; octobox 110 sans assistant = à éviter.</p>
+<p><strong>D bis — Surfaces Selens 5-en-1 :</strong> le triangulaire 80 cm se glisse dans les angles serrés et la rue ; le rond 107 cm débouche largement un buste. Blanc = doux · argent = rebond vif · doré = chaleur · noir = creuser l'ombre · diffuseur = adoucir une source dure.</p>
+        <div class="numero d">15</div>
+      </div>
+      <div class="face verso">
+        <span class="tag">Modules terrain · 2/2</span><h2>Post-traitement &amp; modèle</h2><div class="regle"></div>
+        <p><strong>E — Transition plateau → retouche :</strong> exposition à droite maîtrisée au L-308X (hautes lumières de peau dans le tiers droit sans clignotement) ; développement RAW dans Lightroom Classic / Capture One ; netteté à 100 % sur l'œil directeur ; séparation de fréquences douce et Dodge &amp; Burn léger dans Photoshop, ou accélération locale optionnelle type Reblum / Retouch4me en mode naturel à faible opacité ; finitions Nik Collection (Silver Efex / Viveza) et Topaz Photo AI.</p>
+        <p><strong>F — Questions au modèle (60 s) :</strong> « La lampe pilote te gêne-t-elle ? » (allumer la lumière ambiante pour resserrer les pupilles) · « Regarde juste au-dessus de l'objectif et cligne avant mon décompte. » · « Sur quel pied es-tu le plus à l'aise ? »</p>
+        <div class="encadré"><span class="t">Rappel flux logiciel</span>Lightroom Classic / Capture One pour le développement RAW · Photoshop (séparation de fréquences + Dodge &amp; Burn), Nik Collection et Topaz Photo AI pour la finition · accélération locale optionnelle Reblum / Retouch4me. Aucun outil génératif payant ni RawTherapee.</div>
+        <div class="numero g">16</div>
+      </div>
+    </div>
+
+    <!-- FEUILLET 9 : mise à jour du document recto / inventaire verso -->
+    <div class="feuillet droit" data-f="8">
+      <div class="face recto">
+        <span class="tag">Mise à jour · 1/2</span><h2>Fonds, canapé &amp; boucle</h2><div class="regle"></div>
+        <h3>Fonds en tissu (axe 3,90 m, côté fenêtre)</h3>
+        <p><strong>Noir / bleu :</strong> le décollement de 1,5 à 2,5 m évite que la clé ne délave le bleu ou ne fasse virer le noir au gris ; une rim light (stripbox 30×120 grille ou bol 7&quot; nid d'abeille) détache épaules et cheveux. <strong>Blanc :</strong> contrôle au L-308X, le débordement vers le fond ne doit pas dépasser le niveau du sujet. <strong>Vert :</strong> tissu bien tendu, sujet à 2,5 m, deux sources homogènes + rim dorsale, aucun vêtement vert.</p>
+        <p><strong>Entretien :</strong> défroissage à la vapeur avant séance, textile bridé par pinces sur les montants.</p>
+        <div class="encadré"><span class="t">Canapé</span>Assise stable qui relâche les épaules ; pour un portrait épuré, le sujet se lève et avance de 1 m. Jamais de pied de flash sur les coussins — pied au sol + sac de sable. Un drapeau noir masque les rebonds colorés du tissu d'ameublement.</div>
+        <h3>Anatomie de l'éclairage boucle (85 mm)</h3>
+        <img class="illus" src="schema_boucle_85mm.webp" alt="Schéma technique d'éclairage boucle au 85 mm : source à 40° au-dessus des yeux, ombre courte sous la narine, vue de dessus et profil">
+        <p class="legende">Éclairage boucle au 85 mm : source à 30–45° et au-dessus des yeux, boucle d'ombre courte sous la narine.</p>
+        <p>Octobox 90 ou bol beauté 30 à <strong>30–45°</strong> de l'axe, base du diffuseur juste au-dessus des yeux, inclinaison <strong>30–40°</strong> vers le bas. Signature : petite boucle d'ombre sous la narine, oblique vers la commissure opposée — <strong>courte</strong>, elle ne doit jamais fusionner avec l'ombre de la joue (sinon c'est du Rembrandt). Catchlight à 10 h ou 2 h, réflecteur blanc sous le buste en clamshell atténué.</p>
+        <div class="numero d">17</div>
+      </div>
+      <div class="face verso">
+        <span class="tag">Mise à jour · 2/2</span><h2>Schémas de portrait &amp; inventaire</h2><div class="regle"></div>
+        <h3>Synthèse des 4 schémas</h3>
+        <table><tr><th>Schéma</th><th>Source</th><th>Signature</th><th>Usage</th></tr>
+          <tr><td>Papillon / Paramount</td><td>Centrée, haute, en plongée</td><td>Ombre symétrique en ailes sous le nez</td><td>Pommettes, mâchoire affinée</td></tr>
+          <tr><td>Boucle (Loop)</td><td>30–45°, juste au-dessus des yeux</td><td>Petite boucle sous la narine, courte</td><td>Portrait 85 mm polyvalent</td></tr>
+          <tr><td>Rembrandt</td><td>45–60°, plus haute</td><td>Triangle de lumière sous l'œil ombragé</td><td>Dramatique, pictural, texturé</td></tr>
+          <tr><td>Split / Fendu</td><td>90° sur le côté</td><td>Visage coupé en deux hémisphères</td><td>Graphique, mystérieux</td></tr></table>
+        <h3>Inventaire exhaustif (extraits)</h3>
+        <p><strong>Boîtiers :</strong> 5D Mark IV 30,4 Mpx (CF/SD, C1) + 600D 18 Mpx · grip DSTE BG-E20 double LP-E6. <strong>Optiques :</strong> 85 f/1.8 (piqu à f/4–f/8), 50 f/1.4, 17-40 f/4L (35–40 mm), 35-80, Sigma 70-300 DG Macro (70–100 mm en fond de studio), EF-S 24 pancake (600D). <strong>Flashs :</strong> 2 SK400II-V secteur, 2 YN685 (NG 60), 580EX II (NG 58) sur YN-622C. <strong>Modeleurs :</strong> octobox 90 et 110, stripbox 30×120 nid d'abeille, snoot optique + gobos, bol beauté 30, Selens 107/80, 4 fonds tissu bleu/noir/blanc/vert.</p>
+        <div class="encadré"><span class="t">Sources continues</span>135 W Bowens, panneaux LED bicolores, tube LED : mesure en mode continu au L-308X, vitesse ≥ 1/125 s à main levée, 400 à 1600+ ISO.</div>
+        <div class="numero g">18</div>
+      </div>
+    </div>
+
+    <!-- FEUILLET 10 : post-production Lightroom recto / Capture One verso -->
+    <div class="feuillet droit" data-f="9">
+      <div class="face recto">
+        <span class="tag">Post-production · 1/3</span><h2>Lightroom Classic — le flux complet</h2><div class="regle"></div>
+        <p>Socle d'organisation, de catalogage et de développement RAW non destructif. <strong>L'ordre des opérations garantit la cohérence colorimétrique</strong> sur toute une série.</p>
+        <h3>1 · Bibliothèque — tri (culling) en deux passages</h3>
+        <p>Aperçus standard ou 1:1 pour vérifier le point sur l'œil. Double passage au clavier, majuscule verrouillée : <strong>1er passage</strong> — touche <strong>X</strong> (rejeté) pour flous de bougé, yeux fermés, cadrages ratés, puis suppression du disque (Ctrl/Cmd + Retour arrière). <strong>2e passage</strong> — marqueur <strong>P</strong> (retenue) puis note de 1 à 5 étoiles : 3 = galerie client, 4 = portfolio, 5 = retouche haute précision.</p>
+        <p><strong>Collections dynamiques :</strong> règles automatiques (ex. Marqueur = Retenue + Note = 4 étoiles) pour isoler les images prêtes au développement sans dupliquer les fichiers.</p>
+        <h3>2 · Développement RAW — base tonale</h3>
+        <p>Établir la base sur la photo de référence puis synchroniser les vues prises sous le même éclairage :</p>
+        <ul>
+          <li><strong>Profil :</strong> Adobe Couleur / Adobe Portrait ou profil constructeur, avant tout curseur.</li>
+          <li><strong>Balance des blancs :</strong> pipette (touche W) sur chartite grise ou blanc de l'œil, puis affiner Kelvin et axe Vert/Magenta.</li>
+          <li><strong>Extrêmes :</strong> maintenir <strong>Alt/Option</strong> en déplaçant Blancs et Noirs pour voir l'écrêtage en temps réel.</li>
+          <li><strong>Courbe :</strong> léger S sur courbe paramétrique ou RVB, ou point noir relevé pour un rendu éditorial doux.</li>
+        </ul>
+        <div class="numero d">19</div>
+      </div>
+      <div class="face verso">
+        <span class="tag">Post-production · 2/3</span><h2>Lightroom — masques &amp; export</h2><div class="regle"></div>
+        <h3>3 · Masquage IA et retouche locale</h3>
+        <p><strong>Masque Sujet / Arrière-plan :</strong> isoler le modèle du décor, réduire l'arrière-plan de <strong>-0,20 à -0,40 IL</strong> pour renforcer la lisibilité du sujet. <strong>Masque Peau (Personnes) :</strong> Texture <strong>-10 à -20</strong>, Clarté proche de zéro — adoucit sans effet plastique. <strong>Iris et pupille :</strong> +0,15 IL et +10 de Clarté pour raviver le regard.</p>
+        <h3>4 · Colorimétrie TSL &amp; Color Grading</h3>
+        <p>Panneau <strong>TSL</strong> (Teinte, Saturation, Luminance) : décaler les rouges vers l'orange (+3 à +6) et monter la luminance de l'orange (+5 à +12) illumine les carnations. Compléter avec les trois roues du <strong>Color Grading</strong> (ombres légèrement froides, tons moyens chauds).</p>
+        <h3>5 · Profils d'exportation</h3>
+        <table><tr><th>Destination</th><th>Espace</th><th>Format &amp; compression</th><th>Dimension &amp; netteté</th></tr>
+          <tr><td>Web / réseaux</td><td>sRGB (obligatoire)</td><td>JPEG qualité 80–85 %</td><td>Bord long 2048 px · 72 ppp · netteté écran standard</td></tr>
+          <tr><td>Tirage / impression</td><td>AdobeRGB (1998) ou ProPhoto</td><td>TIFF 16 bits ou JPEG 100 %</td><td>Taille originale · 300 ppp · netteté papier mat/brillant</td></tr></table>
+        <div class="encadré"><span class="t">Règle</span>Développer en non destructif, synchroniser par série, n'exporter qu'en fin de chaîne.</div>
+        <div class="numero g">20</div>
+      </div>
+    </div>
+
+    <!-- FEUILLET 11 : Capture One recto / Photoshop verso -->
+    <div class="feuillet droit" data-f="10">
+      <div class="face recto">
+        <span class="tag">Post-production · 3/3</span><h2>Capture One Pro — studio connecté</h2><div class="regle"></div>
+        <p>Référence en studio commercial, mode et portrait éditorial : moteur de rendu des couleurs, prise de vue connectée stable, architecture en calques de réglage.</p>
+        <h3>1 · Session &amp; tethering</h3>
+        <p>Contrairement au catalogue unique, la <strong>Session</strong> crée une arborescence autonome et portable par shooting : <strong>Capture</strong> (RAW arrivent), <strong>Sélection</strong> (images validées), <strong>Corbeille</strong> (attente), <strong>Sorties</strong> (rendus finaux). En USB-C, les Paramètres de capture appliquent à la prise de vue la balance des blancs de référence, le cadrage et les métadonnées IPTC, avec alertes d'exposition (Zebras) sur écran calibré.</p>
+        <h3>2 · Éditeur de couleur — Teint de peau</h3>
+        <p>Pipette sur une peau saine (haut de joue ou front) → ajuster la plage chromatique sur la roue sans mordre sur les lèvres ni le fond → monter progressivement <strong>Uniformité</strong> : Teinte 35–65 %, Saturation 20–45 %, Luminosité 15–30 %. Résout rougeurs, cernes et reflets spéculaires du flash.</p>
+        <h3>3 · Calques &amp; export multi-formats</h3>
+        <p>Jusqu'à <strong>16 calques de réglage</strong> non destructifs par variante : un calque Clarté/Structure pour textiles et cheveux, un second avec <strong>Masque de luminance (Luma Range)</strong> ciblant uniquement les hautes lumières spéculaires. Le moteur de recettes génère en une passe : master TIFF 16 bits AdobeRGB pour Photoshop, JPEG haute résolution pour l'archive client, JPEG Web accentué pour validation immédiate.</p>
+        <div class="numero d">21</div>
+      </div>
+      <div class="face verso">
+        <span class="tag">Photoshop · finition</span><h2>Séparation de fréquences &amp; Dodge &amp; Burn</h2><div class="regle"></div>
+        <p>Pour un rendu éditorial irréprochable, le fichier part en <strong>16 bits</strong> vers Photoshop. Deux techniques complémentaires corrigent la peau sans détruire son grain.</p>
+        <h3>1 · Séparation de fréquences</h3>
+        <table><tr><th>Calque</th><th>Réglage technique (16 bits)</th><th>Fusion</th><th>Outils autorisés</th></tr>
+          <tr><td>Basse fréquence (couleurs &amp; dégradés)</td><td>Filtre &gt; Flou &gt; Flou gaussien, rayon 4–9 px jusqu'à disparition des pores</td><td>Normal</td><td>Pinceau mélangeur charge 10–15 % ou lasso contour progressif 15–25 px + flou gaussien</td></tr>
+          <tr><td>Haute fréquence (grain &amp; détails)</td><td>Image &gt; Appliquer une image sur Basse fréquence : Soustraction, opacité 100 %, échelle 2, décalage 128</td><td>Lumière linéaire</td><td>Tampon de duplication aligné, échantillonnage calque actif, dureté 75–85 %</td></tr></table>
+        <div class="encadré"><span class="t">Règle d'or</span>Jamais de flou sur la Haute fréquence, jamais de tampon sur la Basse fréquence. Ainsi les pores restent intacts et aucune tache chromatique n'apparaît.</div>
+        <h3>2 · Dodge &amp; Burn par courbes</h3>
+        <p>Deux calques Courbes : <strong>Dodge</strong> +0,5 à +0,7 IL, <strong>Burn</strong> -0,5 à -0,7 IL. Masques remplis de noir (Ctrl/Cmd + I), pinceau très doux (dureté 0 %) à flux 1–3 %. <strong>Dodge</strong> : arête du nez, centre du front, haut des pommettes, arc de Cupidon, menton. <strong>Burn</strong> : creux sous les pommettes, mâchoire, tempes, ailes du nez — en cohérence avec la direction de la clé studio.</p>
+        <p><strong>Calque de contrôle :</strong> Noir et blanc temporaire + courbe contrastée en tête de pile pour repérer les irrégularités de luminance. Finition : désactiver ce calque, contrôler à 25 % puis 100 %, enregistrer un PSD/TIFF multicouche avant toute export compressée.</p>
+        <div class="numero g">22</div>
+      </div>
+    </div>
+
+    <!-- FEUILLET 12 : vérifications recto / fin verso -->
+    <div class="feuillet droit" data-f="9">
+      <div class="face recto">
+        <span class="tag">Final</span><h2>À vérifier sur le terrain</h2><div class="regle"></div>
+        <ul>
+          <li><strong>Synchro max :</strong> tir test sur mur blanc — confirme que 1/160 s est homogène avec les SK400II-V ; à 1/200 s, la durée d'éclair à faible puissance peut vignetter le bas de l'image.</li>
+          <li><strong>Cellule S1 :</strong> puissance minimale sans raté des cobras (1/16 ou 1/32) lorsqu'ils sont derrière le fond.</li>
+          <li><strong>Octobox :</strong> position zoom 24/28 mm ou diffuseur grand-angle, répartition homogène sans point chaud.</li>
+          <li><strong>HSS :</strong> écart exact d'IL entre 1/200 s et 1/1000 s à 1 m avec l'octobox 90.</li>
+        </ul>
+        <div class="encadré"><span class="t">Avertissement</span>Ces points sont des hypothèses de réglage à confirmer par tes propres tests, pas des faits validés. Aucune validation de marque revendiquée.</div>
+        <div class="numero d">23</div>
+      </div>
+      <div class="face verso couverture">
+        <div class="logo">SP</div>
+        <div class="grand">Fin</div>
+        <div class="soustitre">Saysko Photographie<br>Studio &amp; Strobisme<br>Guide pratique d'éclairage</div>
+        <p style="text-align:center;color:var(--or2);margin-top:18px;letter-spacing:2px">— FIN DE L'OUVRAGE —</p>
+        <div class="pied">ÉDITION COMPLÈTE · CONTENU ORIGINAL</div>
+        <div class="numero g">24</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="controles">
+  <button id="prec" aria-label="Page précédente">‹ Précédent</button>
+  <span class="compteur">Feuillet <b id="num">1</b> / <span id="total">12</span></span>
+  <button id="suiv" class="primary" aria-label="Page suivante">Tourner la page ›</button>
+</div>
+<div class="aide">Clique sur « Tourner la page », sur le coin de la page, ou utilise les flèches ← →. Chaque feuillet tourne vraiment comme dans un livre.</div>
+
+<script>
+(function(){
+  const ouverture=document.querySelector('.couverture-pleine');
+  const feuillets=[...document.querySelectorAll('.feuillet')];
+  const n=feuillets.length;
+  let i=0, busy=false;
+  const num=document.getElementById('num'), prec=document.getElementById('prec'), suiv=document.getElementById('suiv');
+  document.getElementById('total').textContent=n;
+
+  function syncZ(){
+    feuillets.forEach((f,idx)=>{
+      f.style.zIndex = idx < i ? (idx + 1) : (n - idx + 1);
+    });
+  }
+  function update(){
+    num.textContent=Math.min(i+1,n);
+    prec.disabled=(i===0);
+    suiv.disabled=(i===n);
+    document.getElementById('pageGauche').classList.toggle('masquee', i>0);
+    syncZ();
+  }
+  function avant(){
+    if(busy||i<=0) return;
+    busy=true; i--;
+    feuillets[i].style.zIndex = n + 5;
+    feuillets[i].classList.remove('tourne');
+    setTimeout(()=>{busy=false;update();},870);
+  }
+  function apres(){
+    if(busy||i>=n) return;
+    busy=true;
+    feuillets[i].style.zIndex = n + 5;
+    feuillets[i].classList.add('tourne');
+    i++;
+    setTimeout(()=>{busy=false;update();},870);
+  }
+  prec.addEventListener('click',avant);
+  suiv.addEventListener('click',apres);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight') apres();
+    if(e.key==='ArrowLeft') avant();
+  });
+  document.querySelectorAll('.face').forEach(f=>{
+    f.addEventListener('click',e=>{
+      if(e.target.closest('a')) return;
+      if(window.getSelection().toString()) return;
+      apres();
+    });
+  });
+  update();
+})();
+</script>
+</body>
+</html>

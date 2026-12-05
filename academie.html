@@ -28,7 +28,7 @@ h1 em{font-style:italic;color:var(--or-clair)}
 .niveau-global{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;letter-spacing:.06em}
 .barre-prog{width:150px;height:3px;background:rgba(255,255,255,.08)}
 .barre-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--or-clair));transition:width .4s}
-.onglets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 34px}
+.onglets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:24px 0 34px}
 @media(max-width:700px){.onglets{grid-template-columns:1fr}}
 .onglets button{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;color:var(--txt);cursor:pointer;text-align:left;font:inherit;transition:.25s}
 .onglets button:hover{border-color:rgba(201,165,106,.5)}
@@ -123,11 +123,12 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.06e
     <button class="actif" onclick="afficher('lr',this)"><b>Lightroom Classic</b><small>Bibliothèque, catalogage, retouche, export</small></button>
     <button onclick="afficher('co',this)"><b>Capture One</b><small>RAW Canon, calques, couleurs, styles</small></button>
     <button onclick="afficher('ps',this)"><b>Photoshop</b><small>Détourage, masques, retouche avancée</small></button>
+    <button onclick="afficher('livres',this)"><b>Livres photo</b><small>Guides à consulter et à télécharger</small></button>
   </div>
 
   <section class="voie actif" id="lr">
     <h2 class="titre-voie"><span class="logo" style="background:#31a8ff">Lr</span> Lightroom Classic — du Rush au Pro</h2>
-    <p style="color:var(--dim)">Tes RAW sont dans <code>G:\STOKAGE IMAGES\Photo Saysko</code> et ton catalogue dans <code>catalogue Lightroom\Lightroom Catalog-4.lrcat</code>.</p>
+    <p style="color:var(--dim)">Dans Lightroom Classic, importe tes fichiers RAW depuis le dossier où tu les conserves et ouvre ton catalogue habituel.</p>
     <div class="grille" id="grille-lr"></div>
   </section>
 
@@ -143,6 +144,23 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.06e
     <div class="grille" id="grille-ps"></div>
   </section>
 
+  <section class="voie" id="livres">
+    <h2 class="titre-voie">Livres photo</h2>
+    <div class="grille">
+      <article class="niveau">
+        <h3>Guide Pratique de la Lumière</h3>
+        <p class="sous-titre">Guide interactif à feuilleter, avec sa version PDF à télécharger.</p>
+        <a class="memo-download" href="guide-lumiere.html" target="_blank" rel="noopener">Feuilleter le guide ↗</a>
+        <a class="memo-download" href="guide-lumiere.pdf" download>Télécharger le PDF</a>
+      </article>
+      <article class="niveau">
+        <h3>Studio &amp; Strobisme</h3>
+        <p class="sous-titre">Un livre illustré sur le matériel photo, la mesure de la lumière, le studio, le strobisme et le post-traitement.</p>
+        <a class="memo-download" href="livre-en-ligne/index.html" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet ↗</a>
+      </article>
+    </div>
+  </section>
+
   <section class="memo" aria-labelledby="memo-titre">
     <h2 id="memo-titre">Fiche mémo · Les 3 réglages clés</h2>
     <p>Ouverture, vitesse d'obturation, ISO : l'essentiel à garder sous les yeux quand tu règles ton boîtier. Imprime-la ou télécharge-la.</p>
@@ -155,7 +173,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.06e
 </div>
 <button class="corner" onclick="window.print()" title="Imprimer">⎙</button>
 <div class="toast" id="toast"></div>
-<footer>Saysko Photographie · Académie Photo · Fait pour Rodri</footer>
+<footer>Saysko Photographie · Académie Photo</footer>
 <script>
 const programmes={
  lr:[
