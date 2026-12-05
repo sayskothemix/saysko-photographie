@@ -165,7 +165,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.06e
       <button class="titre" onclick="basculer(this)"><span><span class="num">00</span>Préparation <span class="badge">avant de cliquer</span></span><span class="fleche">▶</span></button>
       <div class="contenu"><ol>
         <li><strong>Choisis le fichier source</strong> : travaille de préférence sur le RAW (<code>.CR2</code> de ton 600D / 5D Mark IV) — tu récupères bien plus d'infos dans les ombres et hautes lumières qu'avec un JPG.</li>
-        <li><strong>Localise tes RAW</strong> : <code>G:\STOKAGE IMAGES\Photo Saysko</code>.</li>
+        <li><strong>Localise tes RAW</strong> dans le dossier où tu conserves tes photos.</li>
         <li><strong>Ferme Capture One avant d'utiliser tes caméras Canon dans OBS</strong> (EOS Webcam Utility) : Capture One verrouille les connexions USB.</li>
         <li><strong>Ne supprime jamais un RAW</strong>, même après export — l'export est une copie.</li>
       </ol></div>
@@ -175,7 +175,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.06e
       <button class="titre" onclick="basculer(this)"><span><span class="num">01</span>Importer la photo</span><span class="fleche">▶</span></button>
       <div class="contenu"><ol>
         <li>Ouvre Capture One, clique sur <strong>Importer</strong> (en haut à gauche, ou <code>Ctrl+I</code>).</li>
-        <li>Va dans <code>G:\STOKAGE IMAGES\Photo Saysko</code>, sélectionne <strong>une seule photo</strong> pour commencer.</li>
+        <li>Ouvre le dossier où tu conserves tes fichiers RAW et sélectionne <strong>une seule photo</strong> pour commencer.</li>
         <li>Choisis <strong>Référencer</strong> (recommandé : Capture One lit le fichier sur place, pas de doublon) plutôt que <strong>Copier</strong>.</li>
         <li>Clique sur <strong>Importer</strong>.</li>
         <li>Dans la bibliothèque (icône dossier), double-clique sur la photo pour passer en mode <strong>Développement</strong> (onglet en haut à droite).</li>
@@ -306,7 +306,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.06e
 </div>
 <button class="corner" onclick="window.print()" title="Imprimer ou sauvegarder en PDF">⎙</button>
 <div class="toast" id="toast"></div>
-<footer>Saysko Photographie · Tuto Capture One interactif · Fait pour Rodri</footer>
+<footer>Saysko Photographie · Tuto Capture One interactif</footer>
 <script>
 const chapitres=[...document.querySelectorAll('.chapitre')];
 const liste=document.getElementById('listeChapitres');
