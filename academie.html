@@ -244,6 +244,8 @@ function toutValider(){Object.keys(programmes).forEach(v=>programmes[v].forEach(
 function reinitialiser(){if(confirm('Effacer toute la progression ?')){valides.clear();enregistrer();construire();toast('Progression réinitialisée')}}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('visible');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('visible'),2400)}
 construire();
+const livresOnglet=document.querySelector('.onglets button[onclick*="livres"]');
+if(location.hash==='#livres'&&livresOnglet)afficher('livres',livresOnglet);
 </script>
 </body>
 </html>
