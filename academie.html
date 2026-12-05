@@ -96,7 +96,42 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.06e
 .memo figcaption{color:var(--muted);font-size:.82rem;margin-top:10px}
 .memo-download{display:inline-block;margin-top:14px;padding:10px 18px;border:1px solid var(--or);border-radius:4px;color:var(--or-clair);text-decoration:none;font-size:.86rem}
 .memo-download:hover{background:rgba(201,165,106,.1)}
-@media print{.memo figure{max-width:100%}.memo-download{display:none}}</style>
+@media print{.memo figure{max-width:100%}.memo-download{display:none}}
+.hero{position:relative;overflow:hidden;padding:78px 24px 54px}
+.hero::before{content:"";position:absolute;inset:18px auto 18px 50%;width:min(980px,calc(100% - 36px));transform:translateX(-50%);border:1px solid rgba(201,165,106,.12);border-radius:18px;pointer-events:none}
+.hero>*{position:relative}
+.hero h1{max-width:900px;margin:0 auto}
+.hero p{max-width:600px}
+.stats{gap:12px;margin:28px auto 0;max-width:720px}
+.stat{min-width:132px;padding:12px 18px;border:1px solid rgba(201,165,106,.12);border-radius:8px;background:rgba(13,20,32,.56)}
+.wrap{max-width:1180px}
+.barre{gap:12px;padding:14px 16px;margin:0 0 18px;border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(12px)}
+.barre button{border-radius:999px}
+.niveau-global{min-width:260px}
+.onglets{gap:14px;margin:20px 0 38px}
+.onglets button{position:relative;min-height:110px;padding:20px 22px 18px 64px;border-radius:10px}
+.onglets button::before{content:"";position:absolute;left:22px;top:24px;width:25px;height:25px;border:1px solid var(--or);border-radius:7px;transform:rotate(45deg);opacity:.75}
+.onglets button.actif{box-shadow:inset 0 0 0 1px rgba(201,165,106,.14),0 12px 30px rgba(0,0,0,.2)}
+.onglets button:focus-visible,.memo-download:focus-visible,.livre-actions a:focus-visible{outline:2px solid var(--or-clair);outline-offset:3px}
+.grille-livres{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px}
+.livre-card{overflow:hidden;padding:0;border-radius:12px;background:linear-gradient(145deg,rgba(17,26,41,.96),rgba(9,14,24,.98));box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.livre-visuel{height:220px;position:relative;overflow:hidden;background:#0a0e16}
+.livre-visuel::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(7,10,18,.92),transparent)}
+.livre-visuel img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1);opacity:.88}
+.livre-card:hover .livre-visuel img{transform:scale(1.045)}
+.livre-visuel span{position:absolute;z-index:1;left:22px;bottom:18px;color:#fff;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase}
+.livre-contenu{padding:22px 24px 24px}
+.livre-contenu .niv{display:inline-block;margin-bottom:8px}
+.livre-contenu h3{margin:0 0 8px;font-size:1.55rem}
+.livre-contenu p{min-height:3.2em;margin:0;color:var(--muted);font-size:.9rem}
+.livre-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.livre-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:10px 16px;border:1px solid var(--or);border-radius:999px;color:var(--or-clair);text-decoration:none;font-size:.8rem;transition:background .2s,transform .2s}
+.livre-actions a:first-child{background:linear-gradient(120deg,var(--or),var(--or-clair));color:var(--bg);font-weight:600}
+.livre-actions a:hover{transform:translateY(-2px);background:rgba(201,165,106,.12)}
+.livre-actions a:first-child:hover{background:linear-gradient(120deg,var(--or-clair),#f2dfb7)}
+@media(max-width:700px){.hero{padding:66px 18px 38px}.hero::before{inset:12px auto;width:calc(100% - 24px)}.stats{gap:8px}.stat{min-width:calc(50% - 8px);padding:10px}.barre{position:relative;top:auto;padding:12px;flex-wrap:wrap}.niveau-global{width:100%;min-width:0;margin:4px 0 0}.barre-prog{flex:1}.onglets button{min-height:90px;padding:16px 18px 16px 58px}.onglets button::before{left:18px;top:22px}.livre-visuel{height:190px}.livre-contenu{padding:18px}.livre-contenu p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.livre-visuel img{transition:none}}
+</style>
 </head>
 <body>
 <a href="index.html" style="position:fixed;top:14px;left:14px;z-index:60;color:#e8c98f;text-decoration:none;font:600 12px/1 system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:9px 16px;border:1px solid rgba(201,165,106,.4);border-radius:999px;background:rgba(7,10,18,.85);backdrop-filter:blur(6px)">&#8592; Saysko</a>
@@ -146,17 +181,30 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.06e
 
   <section class="voie" id="livres">
     <h2 class="titre-voie">Livres photo</h2>
-    <div class="grille">
-      <article class="niveau">
-        <h3>Guide Pratique de la Lumière</h3>
-        <p class="sous-titre">Guide interactif à feuilleter, avec sa version PDF à télécharger.</p>
-        <a class="memo-download" href="guide-lumiere.html" target="_blank" rel="noopener">Feuilleter le guide ↗</a>
-        <a class="memo-download" href="guide-lumiere.pdf" download>Télécharger le PDF</a>
+    <p class="sous-titre">Des ressources pour comprendre la lumière et construire tes images, à lire en ligne ou à télécharger.</p>
+    <div class="grille grille-livres">
+      <article class="niveau livre-card">
+        <div class="livre-visuel"><img src="guide-eclairage-portrait-12.png" alt="Schémas illustrés de douze configurations d'éclairage portrait" loading="lazy"><span>Guide pratique · Éclairage</span></div>
+        <div class="livre-contenu">
+          <span class="niv">À feuilleter ou télécharger</span>
+          <h3>Guide pratique de la lumière</h3>
+          <p>Un guide interactif pour découvrir les schémas d’éclairage portrait, avec une version PDF à conserver.</p>
+          <div class="livre-actions">
+            <a href="guide-lumiere.html" target="_blank" rel="noopener">Feuilleter le guide <span aria-hidden="true">↗</span></a>
+            <a href="guide-lumiere.pdf" download>Télécharger le PDF</a>
+          </div>
+        </div>
       </article>
-      <article class="niveau">
-        <h3>Studio &amp; Strobisme</h3>
-        <p class="sous-titre">Un livre illustré sur le matériel photo, la mesure de la lumière, le studio, le strobisme et le post-traitement.</p>
-        <a class="memo-download" href="livre-en-ligne/index.html" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet ↗</a>
+      <article class="niveau livre-card">
+        <div class="livre-visuel"><img src="livre-en-ligne/livre_03_portrait.webp" alt="Portrait de studio illustrant le livre Studio et Strobisme" loading="lazy"><span>Studio · Strobisme</span></div>
+        <div class="livre-contenu">
+          <span class="niv">Livre illustré · Lecture en ligne</span>
+          <h3>Studio &amp; Strobisme</h3>
+          <p>Matériel photo, mesure de la lumière, studio, strobisme et post-traitement, illustrés par des exemples.</p>
+          <div class="livre-actions">
+            <a href="livre-en-ligne/index.html" target="_blank" rel="noopener">Ouvrir le livre <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </article>
     </div>
   </section>

@@ -68,6 +68,15 @@
   #portfolio .univers-intro { margin: 0; max-width: 620px; color: var(--muted); font-size: 0.9rem; line-height: 1.6; font-style: italic; text-align: center; }
   .about-wrap { padding-bottom: 10px; }
   #contact { padding-bottom: 90px; }
+  .learning-choices { margin: 30px auto 0; max-width: 1080px; }
+  .learning-choices h3 { margin: 0 0 14px; color: var(--accent-2); font: 500 .72rem/1.4 Montserrat,sans-serif; letter-spacing: 3px; text-align: center; text-transform: uppercase; }
+  .learning-choices-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(205px,1fr)); gap: 12px; }
+  .learning-choice { position: relative; display: flex; min-height: 126px; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 18px 18px 16px; overflow: hidden; border: 1px solid rgba(201,165,106,.2); border-radius: 8px; background: linear-gradient(145deg,rgba(17,26,41,.94),rgba(7,10,18,.88)); color: var(--text); text-decoration: none; transition: transform .25s,border-color .25s,box-shadow .25s; }
+  .learning-choice::before { content: attr(data-number); position: absolute; top: 4px; right: 12px; color: rgba(201,165,106,.13); font: 500 3.6rem/1 "Cormorant Garamond",Georgia,serif; }
+  .learning-choice:hover,.learning-choice:focus-visible { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 14px 32px rgba(0,0,0,.3); outline: none; }
+  .learning-choice strong { position: relative; color: var(--accent-2); font: 500 1.15rem/1.2 "Cormorant Garamond",Georgia,serif; }
+  .learning-choice span { position: relative; color: var(--muted); font-size: .72rem; line-height: 1.5; }
+  @media(max-width:600px) { .learning-choices { margin-top: 24px; } .learning-choices-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; } .learning-choice { min-height: 112px; padding: 14px 12px; } .learning-choice strong { font-size: 1rem; } .learning-choice span { font-size: .66rem; } }
   /* ---------- MENU MOBILE ---------- */
   .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid rgba(201,165,106,0.4); background: rgba(201,165,106,0.06); color: var(--accent); cursor: pointer; border-radius: 2px; font-size: 1.2rem; line-height: 1; }
   @media (max-width: 780px) {
@@ -713,6 +722,15 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
           <p>Des tutoriels pas à pas, en français, avec le matériel et les réglages que j'utilise en studio.</p>
           <a class="btn" href="cours.html">Accéder aux tutoriels</a>
           <a class="btn live-btn" href="https://discord.gg/DeJSVe7xM" target="_blank" rel="noopener">Rejoindre le live 🎧</a>
+        </div>
+      </div>
+      <div class="learning-choices reveal" role="region" aria-labelledby="learning-choices-title">
+        <h3 id="learning-choices-title">Par où commencer ?</h3>
+        <div class="learning-choices-grid">
+          <a class="learning-choice" data-number="01" href="academie.html"><strong>Débuter en retouche</strong><span>Choisis Lightroom, Capture One ou Photoshop.</span></a>
+          <a class="learning-choice" data-number="02" href="parcours-capture-one.html"><strong>Pratiquer Capture One</strong><span>Un parcours interactif, étape par étape.</span></a>
+          <a class="learning-choice" data-number="03" href="eclairage.html"><strong>Maîtriser la lumière</strong><span>Comprendre les sources et les schémas.</span></a>
+          <a class="learning-choice" data-number="04" href="academie.html#livres"><strong>Lire les livres photo</strong><span>Guides à feuilleter ou à télécharger.</span></a>
         </div>
       </div>
     </div>
