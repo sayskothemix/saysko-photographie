@@ -22,8 +22,8 @@
   header h1 span{color:var(--or2)}
   header .sous{color:#9aa7bb;font-size:12px;margin-top:3px;font-family:"Segoe UI",sans-serif}
 
-  .etal{position:relative;width:min(1040px,96vw);height:min(620px,64vh);margin:14px 0 6px;
-        perspective:1500px;perspective-origin:50% 42%;flex:1;display:flex;align-items:center;justify-content:center}
+  .etal{position:relative;width:min(840px,92vw,89.9vh);height:min(520px,58vh,59.35vw);margin:12px 0 4px;
+        perspective:1500px;perspective-origin:50% 42%;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
   .livre{position:relative;width:100%;height:100%;transform-style:preserve-3d;
          transform:rotateX(14deg) rotateY(-16deg);
          filter:drop-shadow(26px 34px 34px rgba(0,0,0,.72))}
@@ -127,7 +127,12 @@
   .numero.g{right:22px}.numero.d{left:22px}
   .couverture .numero.d{color:rgba(245,247,251,.7);z-index:1}
 
-  .controles{display:flex;align-items:center;gap:12px;padding:8px 12px 16px;flex-wrap:wrap;justify-content:center;font-family:"Segoe UI",sans-serif}
+  .controles{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;
+             width:min(560px,calc(100vw - 32px));margin:6px auto 0;padding:8px 0 12px;font-family:"Segoe UI",sans-serif}
+  .controles button{width:100%;min-width:0;white-space:nowrap}
+  .controles #prec{justify-self:start}
+  .controles #suiv{justify-self:end}
+  .libelle-court{display:none}
   button{font:inherit;cursor:pointer;border:1px solid var(--or);background:#13203a;color:var(--or);
          padding:9px 18px;border-radius:8px;font-weight:700;font-size:14px;transition:.15s}
   button:hover:not(:disabled){background:var(--or);color:#0b1018}
@@ -137,7 +142,15 @@
   .compteur{color:#9aa7bb;font-size:13px;min-width:80px;text-align:center}
   .compteur b{color:var(--or)}
   .aide{color:#7f8ca0;font-size:11px;text-align:center;padding-bottom:14px;font-family:"Segoe UI",sans-serif}
-  @media(max-width:640px){.etal{height:72vh}.face{padding:12px}button{padding:8px 12px;font-size:13px}}
+  @media(max-width:640px){
+    .etal{width:min(94vw,89.9vh);height:min(58vh,60.65vw);margin:10px 0 4px}
+    .face{padding:10px}
+    .controles{width:calc(100vw - 24px);gap:8px;padding:8px 0 10px}
+    .controles button{padding:8px 6px;font-size:12px}
+    .compteur{min-width:68px;font-size:12px}
+    .libelle-long{display:none}
+    .libelle-court{display:inline}
+  }
 </style>
 </head>
 <body>
@@ -551,9 +564,9 @@
 </div>
 
 <div class="controles">
-  <button id="prec" aria-label="Page précédente">‹ Précédent</button>
+  <button id="prec" aria-label="Page précédente"><span class="libelle-long">‹ Précédent</span><span class="libelle-court" aria-hidden="true">‹ Avant</span></button>
   <span class="compteur">Feuillet <b id="num">1</b> / <span id="total">12</span></span>
-  <button id="suiv" class="primary" aria-label="Page suivante">Tourner la page ›</button>
+  <button id="suiv" class="primary" aria-label="Page suivante"><span class="libelle-long">Tourner la page ›</span><span class="libelle-court" aria-hidden="true">Après ›</span></button>
 </div>
 <div class="aide">Clique sur « Tourner la page », sur le coin de la page, ou utilise les flèches ← →. Chaque feuillet tourne vraiment comme dans un livre.</div>
 
