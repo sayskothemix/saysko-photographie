@@ -505,7 +505,7 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
     <p class="hero-concept">De la prise de vue à l'export, tout le parcours d'une image.</p>
     <p>Des portraits travaillés au flash, une lumière maîtrisée et des images qui racontent une histoire. Bienvenue dans mon studio.</p>
     <div class="hero-actions">
-      <a class="btn btn-outline" id="visitBtn" href="portfolio.html?iris=1">Visite</a>
+      <a class="btn btn-outline" id="visitBtn" href="portfolio.html?iris=1&amp;entree=visite">Visite</a>
       <a class="btn btn-outline" href="#seance-test">Séance test gratuite</a>
     </div>
     <div class="scroll-indicator"><span class="mouse"></span>Défiler</div>
@@ -1096,61 +1096,7 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
   });
   if (intro && document.contains(intro)) intro.focus({ preventScroll: true });
 
-  // --- Transition iris synchronisée sur le bouton "Visite" ---
-  (function () {
-    var visitBtn = document.getElementById('visitBtn');
-    if (!visitBtn) return;
 
-    var visiting = false;
-    var shutterReady = prepareShutter();
-    var audioState = shutterReady.catch(function (error) {
-      return { error: error };
-    });
-
-    visitBtn.addEventListener('click', function (event) {
-      if (visiting || document.documentElement.classList.contains('intro-open')) return;
-      event.preventDefault();
-      visiting = true;
-
-      // L'iris apparaît déjà fermé, puis s'ouvre pour révéler le site
-      // progressivement à l'intérieur, avec le son du miroir. La voix-off
-      // arrive juste après, une fois le site entièrement visible.
-      renderIris(0);
-      overlay.classList.add('is-active', 'is-closed');
-      document.documentElement.classList.add('site-awakening');
-      var mirrorBack = playShutter(audioState, 0.35).catch(function (error) {
-        console.error('The reflex mirror return sound could not be played.', error);
-      });
-      overlay.classList.add('is-fading');
-      Promise.all([mirrorBack, animateIris(0, 1, 1100)]).catch(function () {}).then(function () {
-        overlay.classList.remove('is-active', 'is-closed', 'is-fading');
-        document.documentElement.classList.remove('site-awakening');
-        // On baisse la musique de fond le temps de la voix-off.
-        var bg = document.getElementById('bgMusic');
-        var oldVol = bg ? bg.volume : 0;
-        if (bg) bg.volume = Math.min(oldVol, 0.12);
-        var welcome = new Audio('bienvenue-saysko.wav');
-        welcome.volume = 1;
-        welcome.play().catch(function () {});
-        welcome.onended = function () { if (bg) bg.volume = oldVol; };
-        // La musique entre en fondu sous la voix-off.
-        var musique = new Audio('musique-saysko.mp3');
-        musique.volume = 0;
-        musique.play().catch(function () {});
-        var fadeIn = setInterval(function () {
-          if (musique.volume < 0.32) musique.volume = Math.min(0.32, musique.volume + 0.02);
-          else clearInterval(fadeIn);
-        }, 120);
-        // Le site s'anime après la voix : sections et cartes reprennent vie.
-        document.querySelectorAll('.reveal:not(.visible)').forEach(function (el) {
-          var r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight + 200 && r.bottom > -200) el.classList.add('visible');
-        });
-        // On atteint enfin le portfolio : le clic ne doit pas rester sans effet.
-        window.location.href = visitBtn.getAttribute('href');
-      });
-    });
-  })();
 })();
 </script>
 <script>

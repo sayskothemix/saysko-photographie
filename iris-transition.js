@@ -141,7 +141,7 @@
   }
 
   // Ouverture mécanique : les 9 lames s'escamotent et révèlent la page.
-  var start = null, duration = 900;
+  var start = null, duration = params.get('entree') === 'visite' ? 300 : 900;
   function frame(now) {
     if (start === null) start = now;
     var p = Math.min(1, (now - start) / duration);
