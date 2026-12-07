@@ -1979,7 +1979,7 @@ body { padding-bottom: 76px; }
   <div style="margin-top:10px;font-size:0.58rem;letter-spacing:1px;text-transform:none;opacity:0.75;">Musique : <a href="https://pixabay.com/fr/users/kulakovka-47183261/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=566503" style="color:inherit;">Alex Shulgin</a> — <a href="https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=566503" style="color:inherit;">Pixabay</a></div>
 </footer>
 
-<script src="site.js?v=13"></script>
+<script src="site.js?v=14"></script>
 
 <script>
 (function () {
@@ -1993,10 +1993,12 @@ body { padding-bottom: 76px; }
   var started = false;
 
   document.documentElement.classList.add('intro-open');
-  if (audio) { audio.loop = true; audio.volume = 0.55; audio.muted = false; startMusic(); updateSoundUI(); }
+  var savedMuted = true;
+  try { var saved = localStorage.getItem('saysko_sound_muted'); if (saved !== null) savedMuted = saved === '1'; } catch (e) {}
+  if (audio) { audio.loop = true; audio.volume = 0.55; audio.muted = savedMuted; updateSoundUI(); }
 
   function startMusic() {
-    if (!audio) return;
+    if (!audio || audio.muted) return;
     var p = audio.play();
     if (p && typeof p.catch === 'function') p.catch(function () {});
   }
@@ -2223,7 +2225,7 @@ body { padding-bottom: 76px; }
   })();
   </script>
 
-  <script src="site-music.js"></script>
+  <script src="site-music.js?v=5"></script>
   <script src="iris-transition.js"></script>
 </body>
 </html>

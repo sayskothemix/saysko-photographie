@@ -111,7 +111,7 @@
   /* Introduction photo et iris mecanique SVG */
   html.intro-open, html.intro-open body { overflow: hidden; }
   html.intro-seen .intro, html.intro-seen .iris-transition:not(.is-active) { display: none; }
-  html.intro-open .site-controls { display: none; }
+  /* Le controle sonore reste accessible pendant l?introduction. */
   .intro {
     position: fixed; inset: 0; z-index: 9000;
     display: grid; place-items: center; overflow: hidden;
@@ -781,7 +781,7 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
   <div style="margin-top:10px;font-size:0.58rem;letter-spacing:1px;text-transform:none;opacity:0.75;">Musique : <a href="https://pixabay.com/fr/users/atlasaudio-54514918/" style="color:inherit;">AtlasAudio</a> &nbsp;·&nbsp; Lo-fi retouche : <a href="https://pixabay.com/fr/users/bodleasons-28047609/" style="color:inherit;">BoDleasons</a> — <a href="https://pixabay.com/music/" style="color:inherit;">Pixabay</a></div>
 </footer>
 
-<script src="site.js?v=13"></script>
+<script src="site.js?v=14"></script>
 <script>
 (function () {
   'use strict';
@@ -808,6 +808,15 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
   var openAmount = 1;
   var busy = false;
   var audioContext = null;
+  function soundIsMuted() {
+    try { return localStorage.getItem('saysko_sound_muted') !== '0'; }
+    catch (e) { return true; }
+  }
+  window.addEventListener('sayskoSoundStateChange', function (e) {
+    if (!audioContext) return;
+    var change = e.detail && e.detail.muted ? audioContext.suspend() : audioContext.resume();
+    if (change && change.catch) change.catch(function () {});
+  });
 
   var introSeen = document.documentElement.classList.contains('intro-seen');
   var visitBtn = document.getElementById('visitBtn');
@@ -1012,6 +1021,7 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
   resizeIris();
 
   function prepareShutter() {
+    if (soundIsMuted()) return Promise.resolve({ muted: true });
     var AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) {
       return Promise.resolve({ error: new Error('Web Audio is not supported in this browser.') });
@@ -1039,12 +1049,14 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
   }
 
   function playShutter(audioState, volume) {
+    if (soundIsMuted()) return Promise.resolve();
     return audioState.then(function (result) {
+      if (result.muted) return;
       if (result.error) throw result.error;
       var source = audioContext.createBufferSource();
       source.buffer = result.buffer;
       var gain = audioContext.createGain();
-      gain.gain.value = volume == null ? 2 : volume;
+      gain.gain.value = volume == null ? 0.22 : volume;
       source.connect(gain);
       gain.connect(audioContext.destination);
       return new Promise(function (resolve, reject) {
@@ -1074,7 +1086,7 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
 
     intro.remove();
     overlay.classList.remove('is-closed');
-    var mirrorBack = playShutter(shutterReady, 0.35).catch(function (error) {
+    var mirrorBack = playShutter(shutterReady, 0.12).catch(function (error) {
       console.error('The reflex mirror return sound could not be played.', error);
     });
     await animateIris(0, 1, 1500);
@@ -1109,10 +1121,12 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
   var started = false;
   var blocked = false;
   var allTracks=[audio].concat([].slice.call(document.querySelectorAll('.amb-track'))).filter(Boolean);
-  if (audio) { audio.muted = false; startMusic(); updateSoundUI(); }
+  var savedMuted = true;
+  try { var saved = localStorage.getItem('saysko_sound_muted'); if (saved !== null) savedMuted = saved === '1'; } catch (e) {}
+  if (audio) { audio.muted = savedMuted; updateSoundUI(); }
 
   function startMusic() {
-    if (!audio) return;
+    if (!audio || audio.muted) return;
     // Ne lancer que la piste active ; les autres restent prêtes à jouer.
     var active=allTracks[window.__sayskoCurrentChapter||0]||audio;
     var p=active.play();
@@ -1426,6 +1440,6 @@ html.chapters-mode, html.chapters-mode body { overflow: hidden; height: 100%; }
 })();
 </script>
 
-<script src="site-music.js?v=3"></script>
+<script src="site-music.js?v=5"></script>
 </body>
 </html>

@@ -12,15 +12,29 @@
     if (e.target && e.target.tagName === 'IMG') e.preventDefault();
   });
 
-  /* ---------- Clic obturateur : la photo "clique" comme un appareil ---------- */
+  /* ---------- Discreet shutter sound, only when site sound is enabled ---------- */
   (function () {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var shutter = null;
+    function soundIsMuted() {
+      if (window.SayskoSound) return window.SayskoSound.isMuted();
+      try { var saved = localStorage.getItem('saysko_sound_muted'); return saved === null || saved === '1'; }
+      catch (e) { return true; }
+    }
     function clic() {
-      if (!shutter) shutter = new Audio('reflex-shutter.mp3');
-      shutter.volume = 0.55;
+      if (soundIsMuted()) return;
+      if (!shutter) {
+        shutter = document.createElement('audio');
+        shutter.id = 'sayskoShutterAudio';
+        shutter.src = 'reflex-shutter.mp3';
+        shutter.preload = 'none';
+        shutter.style.display = 'none';
+        document.body.appendChild(shutter);
+        if (window.SayskoSound && window.SayskoSound.registerAudio) window.SayskoSound.registerAudio(shutter);
+      }
+      shutter.volume = 0.22;
       shutter.currentTime = 0;
-      shutter.play().catch(function () {});
+      var play = shutter.play();
+      if (play && play.catch) play.catch(function () {});
     }
     document.addEventListener('click', function (e) {
       var t = e.target;
