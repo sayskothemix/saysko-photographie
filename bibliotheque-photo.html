@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a12">
+  <meta name="description" content="Bibliothèque photo Saysko : guides illustrés, livres en ligne et PDF sur l’éclairage, le Nikon D3300 et le Fujifilm X-T4.">
+  <title>Bibliothèque photo | Saysko Photographie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=33">
+  <style>
+    .skip-link{position:absolute;left:-9999px;top:8px;z-index:1000;padding:10px 14px;background:#f0d9a8;color:#070a12;font:600 .75rem Montserrat,sans-serif}
+    .skip-link:focus{left:16px;outline:2px solid #fff;outline-offset:2px}
+    .library-page{max-width:1260px;margin:0 auto;padding:112px 24px 76px}
+    .library-hero{padding:42px 0 34px;border-bottom:1px solid rgba(201,165,106,.2)}
+    .library-kicker{color:var(--accent);font:600 .66rem Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+    .library-hero h1{margin:14px 0 12px;color:var(--text);font:500 clamp(2.7rem,6vw,4.8rem)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em}
+    .library-hero h1 em{color:var(--accent);font-weight:400}
+    .library-hero p{max-width:720px;margin:0;color:var(--muted);font-size:.96rem;line-height:1.8}
+    .library-crumb{display:flex;gap:9px;align-items:center;margin-top:22px;color:var(--muted);font:500 .64rem Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+    .library-crumb a{color:#e4d4b8;text-decoration:none}
+    .library-crumb a:hover{text-decoration:underline}
+    .library-filters{display:flex;flex-wrap:wrap;gap:8px;margin:27px 0 10px}
+    .library-filters button{min-height:42px;padding:9px 14px;border:1px solid rgba(201,165,106,.25);border-radius:2px;background:rgba(255,255,255,.025);color:var(--muted);cursor:pointer;font:500 .66rem Montserrat,sans-serif;letter-spacing:.06em;transition:background .2s,border-color .2s,color .2s}
+    .library-filters button:hover,.library-filters button:focus-visible{border-color:var(--accent);color:var(--text);outline:none}
+    .library-filters button[aria-pressed="true"]{border-color:var(--accent);background:rgba(201,165,106,.14);color:#f0d9a8}
+    .library-count{min-height:1.5em;margin:0 0 28px;color:var(--muted);font-size:.75rem}
+    .collection{margin-top:42px}
+    .collection[hidden]{display:none}
+    .collection-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(201,165,106,.16)}
+    .collection-head h2{margin:0;color:var(--text);font:500 clamp(1.7rem,3vw,2.25rem)/1.1 "Cormorant Garamond",Georgia,serif}
+    .collection-head p{margin:0;color:var(--muted);font-size:.74rem}
+    .resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .resource-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid rgba(201,165,106,.18);background:linear-gradient(145deg,rgba(17,26,41,.96),rgba(7,10,18,.98));box-shadow:0 16px 38px rgba(0,0,0,.2);transition:transform .25s,border-color .25s,box-shadow .25s}
+    .resource-card:hover{transform:translateY(-3px);border-color:rgba(201,165,106,.48);box-shadow:0 20px 46px rgba(0,0,0,.3)}
+    .resource-card[hidden]{display:none}
+    .resource-cover{position:relative;overflow:hidden;aspect-ratio:4/5;background:#0b1019}
+    .resource-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:.94;transition:transform .45s}
+    .resource-card:hover .resource-cover img{transform:scale(1.025)}
+    .resource-cover::after{position:absolute;inset:50% 0 0;background:linear-gradient(0deg,rgba(7,10,18,.68),transparent);content:"";pointer-events:none}
+    .resource-format{position:absolute;z-index:1;bottom:12px;left:12px;padding:7px 10px;border:1px solid rgba(232,201,143,.55);background:rgba(7,10,18,.88);color:#f0d9a8;font:600 .58rem Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+    .resource-body{display:flex;flex:1;flex-direction:column;padding:19px}
+    .resource-type{margin:0 0 9px;color:var(--accent);font:600 .58rem Montserrat,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+    .resource-body h3{margin:0 0 9px;color:var(--text);font:500 1.55rem/1.1 "Cormorant Garamond",Georgia,serif}
+    .resource-body p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.7}
+    .resource-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:17px}
+    .resource-actions a{display:inline-flex;min-height:42px;align-items:center;justify-content:center;padding:9px 12px;border:1px solid rgba(201,165,106,.45);color:#e9d8b8;text-align:center;text-decoration:none;font:600 .62rem Montserrat,sans-serif;letter-spacing:.06em;transition:background .2s,border-color .2s,color .2s}
+    .resource-actions a:first-child{border-color:var(--accent);background:linear-gradient(120deg,var(--accent),#e8c98f);color:#080b12}
+    .resource-actions a:hover,.resource-actions a:focus-visible{border-color:#f0d9a8;background:rgba(201,165,106,.14);color:#fff;outline:2px solid transparent;outline-offset:3px}
+    .resource-actions a:first-child:hover,.resource-actions a:first-child:focus-visible{background:linear-gradient(120deg,#e8c98f,#f2dfb7);color:#080b12}
+    .library-footer{margin-top:54px;padding-top:20px;border-top:1px solid rgba(201,165,106,.17);color:var(--muted);font-size:.72rem;text-align:center}
+    .library-footer a{color:var(--accent);text-decoration:none}
+    @media(max-width:900px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.library-page{padding:96px 16px 56px}.library-hero{padding:35px 0 28px}.resource-grid{grid-template-columns:1fr;gap:14px}.resource-cover{aspect-ratio:5/4}.resource-cover img{object-fit:cover}.resource-body{padding:17px}.collection-head{align-items:flex-start;flex-direction:column;gap:4px}.library-filters{gap:6px}.library-filters button{min-height:40px;padding:8px 10px;font-size:.6rem}}
+    @media(prefers-reduced-motion:reduce){.resource-card,.resource-cover img,.library-filters button,.resource-actions a{transition:none}.resource-card:hover,.resource-card:hover .resource-cover img{transform:none}}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller à la bibliothèque</a>
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">SAYSKO <span>PHOTOGRAPHIE</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="portfolio.html">Galerie</a>
+      <a href="apprendre.html">Parcours photo</a>
+      <a href="bibliotheque-photo.html" class="active" aria-current="page">Bibliothèque</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button>
+  </div>
+</header>
+
+<main class="library-page" id="contenu">
+  <section class="library-hero" aria-labelledby="library-title">
+    <span class="library-kicker">Saysko Photographie · Ressources</span>
+    <h1 id="library-title">Bibliothèque <em>photo</em></h1>
+    <p>Livres en ligne et guides PDF réunis au même endroit. Parcours les couvertures, choisis un thème, puis lis le guide ou télécharge le document.</p>
+    <div class="library-crumb"><a href="apprendre.html">Parcours photo</a><span aria-hidden="true">/</span><span aria-current="page">Bibliothèque</span></div>
+  </section>
+
+  <div class="library-filters" role="group" aria-label="Filtrer les ressources par thème">
+    <button type="button" data-filter="all" aria-pressed="true">Tout voir <span>(10)</span></button>
+    <button type="button" data-filter="lumiere" aria-pressed="false">Lumière &amp; studio <span>(2)</span></button>
+    <button type="button" data-filter="nikon" aria-pressed="false">Nikon D3300 <span>(5)</span></button>
+    <button type="button" data-filter="fuji" aria-pressed="false">Fujifilm X-T4 <span>(3)</span></button>
+  </div>
+  <p class="library-count" id="library-count" aria-live="polite">10 ressources à consulter</p>
+
+  <section class="collection" data-collection="lumiere" aria-labelledby="collection-lumiere">
+    <div class="collection-head"><h2 id="collection-lumiere">Lumière &amp; strobisme</h2><p>Comprendre et façonner la lumière</p></div>
+    <div class="resource-grid">
+      <article class="resource-card" data-category="lumiere">
+        <div class="resource-cover"><img src="guide-eclairage-portrait-12.png" alt="Couverture illustrée du guide pratique de la lumière pour le portrait" loading="lazy"><span class="resource-format">Guide interactif · PDF</span></div>
+        <div class="resource-body"><p class="resource-type">Éclairage portrait</p><h3>Guide pratique de la lumière</h3><p>Découvre les schémas d’éclairage en ligne ou garde le guide au format PDF.</p><div class="resource-actions"><a href="guide-lumiere.html">Feuilleter</a><a href="guide-lumiere.pdf" download>Télécharger le PDF</a></div></div>
+      </article>
+      <article class="resource-card" data-category="lumiere">
+        <div class="resource-cover"><img src="livre-en-ligne/livre_03_portrait.webp" alt="Portrait de studio tiré du livre Studio et Strobisme" loading="lazy"><span class="resource-format">Livre en ligne</span></div>
+        <div class="resource-body"><p class="resource-type">Studio · Strobisme</p><h3>Studio &amp; Strobisme</h3><p>Matériel photo, mesure de la lumière, installation studio, flash et post-traitement.</p><div class="resource-actions"><a href="livre-en-ligne/index.html">Ouvrir le livre</a></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="collection" data-collection="nikon" aria-labelledby="collection-nikon">
+    <div class="collection-head"><h2 id="collection-nikon">Nikon D3300</h2><p>Réglages, netteté et portrait de mode</p></div>
+    <div class="resource-grid">
+      <article class="resource-card" data-category="nikon"><div class="resource-cover"><img src="bibliotheque-couvertures/nikon-d3300-pratique-original.jpg" alt="Couverture du guide pratique Nikon D3300" loading="lazy"><span class="resource-format">PDF · Guide pratique</span></div><div class="resource-body"><p class="resource-type">Nikon · Prise en main</p><h3>Maîtriser le Nikon D3300</h3><p>De la prise en main aux réglages avancés du reflex, avec exposition, autofocus et flux RAW.</p><div class="resource-actions"><a href="bibliotheque-pdf/nikon-d3300-pratique-original.pdf" download>Télécharger le PDF</a></div></div></article>
+      <article class="resource-card" data-category="nikon"><div class="resource-cover"><img src="bibliotheque-couvertures/nikon-d3300-pratique-v2.jpg" alt="Couverture de la deuxième version du manuel terrain Nikon D3300" loading="lazy"><span class="resource-format">PDF · Version v2</span></div><div class="resource-body"><p class="resource-type">Nikon · Manuel terrain</p><h3>Réglages du Nikon D3300 · v2</h3><p>Un manuel consacré aux réglages du boîtier, à l’exposition et à la netteté.</p><div class="resource-actions"><a href="bibliotheque-pdf/nikon-d3300-pratique-v2.pdf" download>Télécharger le PDF</a></div></div></article>
+      <article class="resource-card" data-category="nikon"><div class="resource-cover"><img src="bibliotheque-couvertures/nikon-d3300-pratique-v3-illustre.jpg" alt="Couverture illustrée de la version v3 du guide Nikon D3300" loading="lazy"><span class="resource-format">PDF · Version v3</span></div><div class="resource-body"><p class="resource-type">Nikon · Guide illustré</p><h3>Nikon D3300 · édition illustrée</h3><p>Conseils illustrés pour les réglages, l’exposition, le cadrage et la netteté.</p><div class="resource-actions"><a href="bibliotheque-pdf/nikon-d3300-pratique-v3-illustre.pdf" download>Télécharger le PDF</a></div></div></article>
+      <article class="resource-card" data-category="nikon"><div class="resource-cover"><img src="bibliotheque-couvertures/nikon-d3300-portrait-mode.jpg" alt="Couverture du guide portrait de mode pour Nikon D3300" loading="lazy"><span class="resource-format">PDF · Portrait</span></div><div class="resource-body"><p class="resource-type">Nikon · Portrait de mode</p><h3>Portrait de mode · Nikon D3300</h3><p>Réglages du boîtier et conseils pour obtenir des portraits de mode nets et soignés.</p><div class="resource-actions"><a href="bibliotheque-pdf/nikon-d3300-portrait-mode.pdf" download>Télécharger le PDF</a></div></div></article>
+      <article class="resource-card" data-category="nikon"><div class="resource-cover"><img src="bibliotheque-couvertures/nikon-d3300-portrait-mode-raw.jpg" alt="Couverture du guide portrait de mode et RAW pour Nikon D3300" loading="lazy"><span class="resource-format">PDF · RAW</span></div><div class="resource-body"><p class="resource-type">Nikon · Portrait &amp; RAW</p><h3>Netteté, composition &amp; RAW</h3><p>Un guide de terrain consacré au portrait de mode avec le Nikon D3300 et au flux RAW.</p><div class="resource-actions"><a href="bibliotheque-pdf/nikon-d3300-portrait-mode-raw.pdf" download>Télécharger le PDF</a></div></div></article>
+    </div>
+  </section>
+
+  <section class="collection" data-collection="fuji" aria-labelledby="collection-fuji">
+    <div class="collection-head"><h2 id="collection-fuji">Fujifilm X-T4</h2><p>Portrait, optiques et flash Godox</p></div>
+    <div class="resource-grid">
+      <article class="resource-card" data-category="fuji"><div class="resource-cover"><img src="bibliotheque-couvertures/fujifilm-xt4-portrait.jpg" alt="Couverture du guide portrait Fujifilm X-T4" loading="lazy"><span class="resource-format">PDF · Portrait</span></div><div class="resource-body"><p class="resource-type">Fujifilm · Portrait</p><h3>Maîtriser le portrait · X-T4</h3><p>Réglages du boîtier, autofocus, simulations de film et optiques Fujinon pour le portrait.</p><div class="resource-actions"><a href="bibliotheque-pdf/fujifilm-xt4-portrait.pdf" download>Télécharger le PDF</a></div></div></article>
+      <article class="resource-card" data-category="fuji"><div class="resource-cover"><img src="bibliotheque-couvertures/fujifilm-xt4-56mm-godox.jpg" alt="Couverture du guide Fujifilm X-T4, objectif 56 mm et flash Godox" loading="lazy"><span class="resource-format">PDF · 56 mm + Godox</span></div><div class="resource-body"><p class="resource-type">Fujifilm · Flash de studio</p><h3>X-T4 + 56 mm + Godox</h3><p>Configuration portrait avec le Fujifilm X-T4, le XF 56 mm f/1.2 et un flash Godox.</p><div class="resource-actions"><a href="bibliotheque-pdf/fujifilm-xt4-56mm-godox.pdf" download>Télécharger le PDF</a></div></div></article>
+      <article class="resource-card" data-category="fuji"><div class="resource-cover"><img src="bibliotheque-couvertures/fujifilm-xt4-56mm-godox-v1f.jpg" alt="Couverture du guide Fujifilm X-T4 et Godox V1-F" loading="lazy"><span class="resource-format">PDF · Godox V1-F</span></div><div class="resource-body"><p class="resource-type">Fujifilm · Flash Godox</p><h3>Portrait avec le Godox V1-F</h3><p>Guide de terrain pour le trio Fujifilm X-T4, XF 56 mm f/1.2 et Godox V1-F.</p><div class="resource-actions"><a href="bibliotheque-pdf/fujifilm-xt4-56mm-godox-v1f.pdf" download>Télécharger le PDF</a></div></div></article>
+    </div>
+  </section>
+
+  <p class="library-footer">SAYSKO PHOTOGRAPHIE · <a href="apprendre.html">Retour aux parcours photo</a></p>
+</main>
+<script>
+(() => {
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  const cards = [...document.querySelectorAll('.resource-card')];
+  const sections = [...document.querySelectorAll('.collection')];
+  const count = document.getElementById('library-count');
+  filters.forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    cards.forEach(card => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
+    sections.forEach(section => { section.hidden = !section.querySelector('.resource-card:not([hidden])'); });
+    const visible = cards.filter(card => !card.hidden).length;
+    count.textContent = visible + (visible > 1 ? ' ressources à consulter' : ' ressource à consulter');
+  }));
+})();
+</script>
+<script src="site.js?v=14"></script>
+<script src="site-music.js?v=5"></script>
+<script src="iris-transition.js"></script>
+</body>
+</html>
