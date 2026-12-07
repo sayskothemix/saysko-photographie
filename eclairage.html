@@ -63,6 +63,10 @@
 .lc-diagram svg { width: 100%; height: 100%; display: block; }
 /* Cartes photo : hauteur d'image fixe pour une grille alignée */
 .lc-grid > .lc-card .lc-diagram { aspect-ratio: 16/10; height: auto; }
+/* Les six portraits de studio réunissent le plan de lumière et son rendu photographique. */
+.lc-grid > .lc-card .lc-studio-illustration { aspect-ratio: 16/9; background: #0c0c10; }
+.lc-studio-illustration img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.lc-card:hover .lc-studio-illustration img { transform: scale(1.025); }
 /* Rubrique Poses : photos verticales affichées en entier, sans couper le visage */
 #grid-poses { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 #grid-poses .lc-card .lc-diagram { aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center; background: #111116; }
@@ -149,28 +153,7 @@
     <nav>
       <a href="index.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="house"><use href="#i-house"/></svg><span>Accueil</span></a>
       <a href="portfolio.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="images"><use href="#i-images"/></svg><span>Galerie</span></a>
-      <div class="nav-dropdown">
-        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="graduation"><use href="#i-graduation"/></svg><span class="nav-lbl">Apprendre</span> <span aria-hidden="true">&#9662;</span></button>
-        <div class="nav-drop-menu">
-          <a href="eclairage.html" class="active"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="lightbulb"><use href="#i-lightbulb"/></svg><span>Éclairage</span><span class="nav-count" data-count="eclairage"></span></a>
-          <a href="cours.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="bookopen"><use href="#i-bookopen"/></svg><span>Tutoriels</span><span class="nav-count" data-count="cours"></span></a>
-          <a href="glossaire.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="booktext"><use href="#i-booktext"/></svg><span>Glossaire</span><span class="nav-count" data-count="glossaire"></span></a>
-          <a href="guide-lumiere.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="bookopen"><use href="#i-bookopen"/></svg><span>Guide Lumière</span></a>
-          <a href="competences.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="award"><use href="#i-award"/></svg><span>Compétences</span></a>
-          <a href="academie.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="target"><use href="#i-target"/></svg><span>Académie photo</span></a>
-          <a href="academie.html#livres" target="_blank" rel="noopener"><span>Livres photo</span></a>
-          <div class="nav-group-label">Autres formations</div>
-          <a href="FORMATION_EXPRESS.html"><span>Formation Express</span></a>
-          <a href="FORMATION_SNAPSEED.html"><span>Formation Snapseed</span></a>
-          <div class="nav-group-label">Parcours et livres</div>
-          <a href="parcours-capture-one.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="gamepad-2"><use href="#i-gamepad"/></svg><span>Parcours Capture One</span></a>
-          <a href="quiz-boitier.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="camera"><use href="#i-camera"/></svg><span>Quiz Boîtier</span></a>
-          <a href="quiz-lightroom.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="bookopen"><use href="#i-bookopen"/></svg><span>Quiz Lightroom</span></a>
-          <a href="quiz-eclairage.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="lightbulb"><use href="#i-lightbulb"/></svg><span>Quiz Éclairage</span></a>
-          <a href="quiz-retouche.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="target"><use href="#i-target"/></svg><span>Quiz Retouche</span></a>
-          <a href="shorts.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="clapper"><use href="#i-clapper"/></svg><span>Shorts</span></a>
-        </div>
-      </div>
+      <a href="apprendre.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="graduation"><use href="#i-graduation"/></svg><span>Parcours photo</span></a>
       <a href="modeles.html"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="users"><use href="#i-users"/></svg><span>Modèles</span></a>
       <div class="nav-dropdown">
         <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="camera"><use href="#i-camera"/></svg><span class="nav-lbl">Qui suis-je</span> <span aria-hidden="true">&#9662;</span></button>
@@ -682,20 +665,23 @@
 
   function card(s, i) {
     var ex = s.img ? '<figure class="lc-example"><img src="' + s.img + '" alt="' + s.title + ' — exemple"><figcaption>Exemple réel</figcaption></figure>' : '';
+    var visual = s.illustration
+      ? '<div class="lc-diagram lc-studio-illustration"><img src="' + s.illustration + '" alt="' + s.alt + '" loading="lazy" decoding="async"></div>'
+      : '<div class="lc-diagram">' + diagram(s, 'd' + i) + '</div>';
     return '<article class="lc-card reveal">' +
-      '<div class="lc-diagram">' + diagram(s, 'd' + i) + '</div>' +
+      visual +
       '<div class="lc-body"><h4>' + s.title + '</h4><p>' + s.desc + '</p>' +
       '<span class="lc-spec">' + s.spec + '</span>' + ex + '</div></article>';
   }
 
   var SETUPS = {
     studio: [
-      { title: 'Un flash', desc: 'La key light seule, à 45° du sujet et légèrement au-dessus. Simple, efficace, le point de départ de tout.', spec: 'Softbox 60 cm · 45° · f/5.6 · 1/125', env: 'studio', lights: [{ t: 'softbox', x: 60, y: 105, spread: 60, k: 'K' }] },
-      { title: 'Rembrandt', desc: 'La lumière vient de haut et de côté : une ombre triangle apparaît sous le nez du côté opposé. Rendu pictural, dramatique.', spec: 'Softbox 60 cm · 45° haut · ratio 1:4', env: 'studio', lights: [{ t: 'softbox', x: 55, y: 75, spread: 50, k: 'K' }] },
-      { title: 'Loop', desc: 'Le flash forme une petite boucle d\'ombre du côté du nez, sans toucher la joue. La plus polyvalente des lumières de portrait.', spec: 'Softbox 90 cm · 45° · ratio 1:2', env: 'studio', lights: [{ t: 'softbox', x: 70, y: 125, spread: 65, k: 'K' }] },
-      { title: 'Butterfly', desc: 'Le flash est au-dessus et dans l\'axe : l\'ombre du nez forme un papillon sous la bouche. Idéal beauté et maquillage.', spec: 'Softbox 60 cm · au-dessus · ratio 1:3', env: 'studio', lights: [{ t: 'softbox', x: 205, y: 70, spread: 55, k: 'K' }] },
-      { title: 'Split', desc: 'Le flash est à 90° : une moitié du visage est éclairée, l\'autre plongée dans l\'ombre. Très cinématographique.', spec: 'Stripbox 30 cm · 90° · ratio 1:8', env: 'studio', lights: [{ t: 'flash', x: 345, y: 175, spread: 45, k: 'K' }] },
-      { title: 'Clamshell', desc: 'Deux softboxes de part et d\'autre de l\'appareil : la lumière enveloppe le visage, les ombres s\'effacent. Rendu doux et féminin.', spec: '2× softbox 60 cm · de face · ratio 1:1,5', env: 'studio', lights: [{ t: 'softbox', x: 60, y: 160, spread: 70, k: 'F' }, { t: 'softbox', x: 350, y: 160, spread: 70, k: 'K' }] }
+      { title: 'Un flash', desc: 'Une seule lumière principale placée à environ 45° et légèrement au-dessus du regard. Le point de départ pour apprendre à modeler un visage.', spec: 'Boîte à lumière 60 cm · 45° · f/5,6 · 1/125 s', illustration: 'schemas/studio/un-flash.webp', alt: 'Plan vu du dessus avec une boîte à lumière à 45° et portrait obtenu avec une seule source', env: 'studio', lights: [{ t: 'softbox', x: 60, y: 105, spread: 60, k: 'K' }] },
+      { title: 'Rembrandt', desc: 'La source haute et latérale crée un petit triangle lumineux sur la joue du côté ombré, juste sous l’œil. Un modelé contrasté, à ajuster selon le visage.', spec: 'Boîte à lumière 60 cm · 45° haut · rapport 1:4', illustration: 'schemas/studio/rembrandt.webp', alt: 'Plan vu du dessus et portrait Rembrandt avec triangle de lumière sur la joue ombrée', env: 'studio', lights: [{ t: 'softbox', x: 55, y: 75, spread: 50, k: 'K' }] },
+      { title: 'Éclairage en boucle', desc: 'La lumière dessine une petite ombre du nez sur la joue, sans la relier à l’ombre de l’autre côté du visage. Un rendu souple et polyvalent.', spec: 'Boîte à lumière 90 cm · 30–40° · rapport 1:2', illustration: 'schemas/studio/boucle.webp', alt: 'Plan vu du dessus et portrait avec petite ombre en boucle sous le nez', env: 'studio', lights: [{ t: 'softbox', x: 70, y: 125, spread: 65, k: 'K' }] },
+      { title: 'Papillon', desc: 'La source est centrée au-dessus de l’objectif et dirigée vers le bas. Elle dessine une petite ombre symétrique sous le nez : un classique du portrait beauté.', spec: 'Boîte à lumière 60 cm · dans l’axe · rapport 1:3', illustration: 'schemas/studio/papillon.webp', alt: 'Plan vu du dessus et portrait éclairé par une source centrée au-dessus de l’objectif', env: 'studio', lights: [{ t: 'softbox', x: 205, y: 70, spread: 55, k: 'K' }] },
+      { title: 'Éclairage divisé', desc: 'La source placée à 90° éclaire un côté du visage et laisse l’autre dans l’ombre. Un rendu graphique et contrasté, à doser selon l’ambiance recherchée.', spec: 'Boîte à lumière étroite · 90° · rapport 1:8', illustration: 'schemas/studio/divise.webp', alt: 'Plan vu du dessus et portrait partagé entre une moitié éclairée et une moitié dans l’ombre', env: 'studio', lights: [{ t: 'flash', x: 345, y: 175, spread: 45, k: 'K' }] },
+      { title: 'Éclairage coquille (clamshell)', desc: 'Une grande source au-dessus de l’objectif éclaire le visage ; un réflecteur blanc placé sous le menton renvoie une partie de la lumière. Les ombres restent douces et ouvertes.', spec: 'Boîte à lumière + réflecteur · axe caméra', illustration: 'schemas/studio/coquille.webp', alt: 'Plan vu du dessus et portrait en éclairage coquille avec source principale et réflecteur', env: 'studio', lights: [{ t: 'softbox', x: 60, y: 160, spread: 70, k: 'F' }, { t: 'softbox', x: 350, y: 160, spread: 70, k: 'K' }] }
     ],
     cobra: [
       { title: 'Un cobra déporté', desc: 'Le flash cobra déclenché à distance : on le place où on veut, comme un flash de studio miniature. Le secret du strobisme portable.', spec: 'Cobra + transmetteur · 1/128 → 1/1', env: 'studio', lights: [{ t: 'cobra', x: 55, y: 140, spread: 55, k: 'K' }] },

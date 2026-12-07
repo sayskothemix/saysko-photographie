@@ -138,11 +138,11 @@
       transition: color 0.3s, background 0.3s;
     }
     .nav-drop-btn:hover, .nav-dropdown.open .nav-drop-btn, .nav-dropdown.has-active .nav-drop-btn { color: var(--text); background: rgba(201,165,106,0.07); }
-    .nav-drop-btn span { font-size: 0.55rem; transition: transform 0.25s ease; }
-    .nav-dropdown.open .nav-drop-btn span { transform: rotate(180deg); }
+    .nav-drop-btn > span:last-child { font-size: 0.55rem; transition: transform 0.25s ease; }
+    .nav-dropdown.open .nav-drop-btn > span:last-child { transform: rotate(180deg); }
     @media (min-width: 781px) {
-      .nav-dropdown:hover .nav-drop-btn span,
-      .nav-dropdown:focus-within .nav-drop-btn span { transform: rotate(180deg); }
+      .nav-dropdown:hover .nav-drop-btn > span:last-child,
+      .nav-dropdown:focus-within .nav-drop-btn > span:last-child { transform: rotate(180deg); }
     }
     .nav-drop-menu {
       position: absolute; top: calc(100% + 8px); left: 0; min-width: 200px;
@@ -168,6 +168,19 @@
       white-space: nowrap;
     }
     .nav-drop-menu a:last-child { border-bottom: 0; }
+    /* Le menu Apprendre regroupe les liens par parcours pour être lisible d'un coup d'œil. */
+    .nav-dropdown.nav-learning .nav-drop-menu {
+      left: auto; right: 0; width: min(820px, calc(100vw - 32px)); min-width: 0;
+      display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      padding: 18px; border-color: rgba(201,165,106,0.3); border-radius: 6px;
+      background: linear-gradient(145deg, rgba(15,22,34,.99), rgba(7,10,18,.99));
+    }
+    .nav-dropdown.nav-learning.open .nav-drop-menu { display: grid; }
+    .nav-learning .nav-learning-group { min-width: 0; padding: 2px 8px 8px; }
+    .nav-learning .nav-learning-group a { display: flex; width: 100%; align-items: center; gap: 8px; }
+    .nav-learning .nav-group-label { margin: 0 0 8px; padding: 0 8px 8px; color: var(--accent); border-bottom: 1px solid rgba(201,165,106,.2); font-size: .68rem; letter-spacing: 1.4px; text-transform: uppercase; }
+    .nav-learning .nav-drop-menu a { white-space: normal; min-height: 40px; padding: 9px 8px; border: 0; border-radius: 3px; font-size: .78rem; line-height: 1.4; }
+    .nav-learning .nav-drop-menu a:hover { background: rgba(201,165,106,.1); }
     @media (max-width: 780px) {
       .nav-drop-menu {
         position: static; min-width: 0; margin: 4px 0 10px; padding: 0 0 8px;
@@ -176,6 +189,11 @@
       }
       .nav-drop-menu a { padding: 13px 4px; }
       .nav-drop-btn { width: 100%; justify-content: space-between; }
+      .nav-dropdown.nav-learning .nav-drop-menu { width: auto; display: none; grid-template-columns: 1fr; gap: 4px; max-height: min(62dvh, 560px); overflow-y: auto; margin: 4px -4px 12px; padding: 12px 4px; border: 1px solid rgba(201,165,106,.18); border-radius: 4px; background: rgba(13,20,32,.72); }
+      .nav-dropdown.nav-learning.open .nav-drop-menu { display: grid; }
+      .nav-learning .nav-learning-group { padding: 0 4px 8px; }
+      .nav-learning .nav-group-label { padding: 0 4px 7px; }
+      .nav-learning .nav-drop-menu a { min-height: 38px; padding: 8px 4px; }
     }
     /* Lien Tutoriels mis en avant */
     nav a[href="#cours"] {
@@ -1814,4 +1832,20 @@ body.has-cursor-halo::after { opacity: 1; }
   .site-controls { top: 72px !important; right: 12px; }
   .site-controls button { width: 38px; height: 38px; }
   .site-controls svg { width: 15px; height: 15px; }
+}
+
+/* R?f?rences compactes vers les fiches canoniques des pages sp?cialis?es */
+.course-reference { padding: 22px 28px; }
+.course-reference-heading { display: flex; align-items: center; gap: 20px; margin-bottom: 14px; }
+.course-reference-heading .cours-num { flex: 0 0 auto; font-size: 3.2rem; }
+.course-reference-heading h3 { font-size: 1.55rem; line-height: 1.2; }
+.course-reference .cours-lead { margin: 0 0 16px; max-width: 72ch; }
+.course-reference-link { position: relative; z-index: 5; display: inline-flex; align-items: center; gap: 10px; padding: 10px 15px; border: 1px solid rgba(201,165,106,.48); color: var(--accent); font: 600 .68rem Montserrat, sans-serif; letter-spacing: 1.4px; text-decoration: none; text-transform: uppercase; transition: background .25s, color .25s, border-color .25s; }
+.course-reference-link:hover, .course-reference-link:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--bg); outline: none; }
+.course-reference-link span { font-size: 1rem; }
+@media (max-width: 640px) {
+  .course-reference { padding: 20px 18px; }
+  .course-reference-heading { align-items: flex-start; gap: 14px; }
+  .course-reference-heading .cours-num { font-size: 2.45rem; }
+  .course-reference-heading h3 { font-size: 1.25rem; }
 }

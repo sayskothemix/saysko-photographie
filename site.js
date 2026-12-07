@@ -122,6 +122,39 @@
   });
 
   /* ---------- Menu déroulant de navigation ---------- */
+  document.querySelectorAll('.nav-dropdown').forEach(function (drop) {
+    var label = drop.querySelector('.nav-lbl');
+    var menu = drop.querySelector('.nav-drop-menu');
+    if (!label || !menu || label.textContent.trim().toLocaleLowerCase('fr') !== 'apprendre') return;
+    drop.classList.add('nav-learning');
+    var categories = [
+      { title: 'Lumi\u00e8re', test: function (href) { return /eclairage|glossaire|guide-lumiere|competences/.test(href); } },
+      { title: 'Retouche & tutoriels', test: function (href) { return /cours\.html|tutoriel/.test(href); } },
+      { title: 'Quiz & exercices', test: function (href) { return /quiz-/.test(href); } },
+      { title: 'Parcours & livres', test: function (href) { return /parcours-capture-one|academie\.html/.test(href); } },
+      { title: 'Formations', test: function (href) { return /formation_/.test(href); } },
+      { title: 'Vid\u00e9os courtes', test: function (href) { return /shorts\.html/.test(href); } }
+    ];
+    var buckets = categories.map(function (category) { return { category: category, links: [] }; });
+    Array.prototype.slice.call(menu.querySelectorAll('a')).forEach(function (link) {
+      var href = (link.getAttribute('href') || '').toLocaleLowerCase('fr');
+      var bucket = buckets.find(function (item) { return item.category.test(href); }) || buckets[3];
+      bucket.links.push(link);
+    });
+    var fragment = document.createDocumentFragment();
+    buckets.forEach(function (bucket) {
+      if (!bucket.links.length) return;
+      var section = document.createElement('section');
+      section.className = 'nav-learning-group';
+      var heading = document.createElement('div');
+      heading.className = 'nav-group-label';
+      heading.textContent = bucket.category.title;
+      section.appendChild(heading);
+      bucket.links.forEach(function (link) { section.appendChild(link); });
+      fragment.appendChild(section);
+    });
+    menu.replaceChildren(fragment);
+  });
   function closeNavDropdowns(except) {
     document.querySelectorAll('.nav-dropdown.open').forEach(function (drop) {
       if (drop === except) return;
