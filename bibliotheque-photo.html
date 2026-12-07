@@ -55,6 +55,7 @@
     @media(max-width:900px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){.library-page{padding:96px 16px 56px}.library-hero{padding:35px 0 28px}.resource-grid{grid-template-columns:1fr;gap:14px}.resource-cover{aspect-ratio:5/4}.resource-cover img{object-fit:cover}.resource-body{padding:17px}.collection-head{align-items:flex-start;flex-direction:column;gap:4px}.library-filters{gap:6px}.library-filters button{min-height:40px;padding:8px 10px;font-size:.6rem}}
     .resource-cover.resource-cover-studio{aspect-ratio:4/5!important}.resource-cover.resource-cover-studio img{object-fit:contain!important;object-position:center}.resource-cover.resource-cover-studio::after{display:none}
+    .resource-cover.resource-cover-canon{aspect-ratio:4/5!important}.resource-cover.resource-cover-canon img{object-fit:contain!important;object-position:center}.resource-cover.resource-cover-canon::after{display:none}
     @media(prefers-reduced-motion:reduce){.resource-card,.resource-cover img,.library-filters button,.resource-actions a{transition:none}.resource-card:hover,.resource-card:hover .resource-cover img{transform:none}}
   </style>
 </head>
@@ -82,13 +83,14 @@
   </section>
 
   <div class="library-filters" role="group" aria-label="Filtrer les ressources par thème">
-    <button type="button" data-filter="all" aria-pressed="true">Tout voir <span>(11)</span></button>
+    <button type="button" data-filter="all" aria-pressed="true">Tout voir <span>(12)</span></button>
     <button type="button" data-filter="lumiere" aria-pressed="false">Lumière &amp; studio <span>(2)</span></button>
     <button type="button" data-filter="nikon" aria-pressed="false">Nikon D3300 <span>(5)</span></button>
     <button type="button" data-filter="fuji" aria-pressed="false">Fujifilm X-T4 <span>(3)</span></button>
     <button type="button" data-filter="canon" aria-pressed="false">Canon EOS 5D Mark IV <span>(1)</span></button>
+    <button type="button" data-filter="premium" aria-pressed="false">SAYSKO Photographie <span>(1)</span></button>
   </div>
-  <p class="library-count" id="library-count" aria-live="polite">11 ressources &agrave; consulter</p>
+  <p class="library-count" id="library-count" aria-live="polite">12 ressources &agrave; consulter</p>
 
   <section class="collection" data-collection="lumiere" aria-labelledby="collection-lumiere">
     <div class="collection-head"><h2 id="collection-lumiere">Lumière &amp; strobisme</h2><p>Comprendre et façonner la lumière</p></div>
@@ -127,7 +129,14 @@
   <section class="collection" data-collection="canon" aria-labelledby="collection-canon">
     <div class="collection-head"><h2 id="collection-canon">Canon EOS 5D Mark IV</h2><p>Prise en main, autofocus et photo au quotidien</p></div>
     <div class="resource-grid">
-      <article class="resource-card" data-category="canon"><div class="resource-cover"><img src="bibliotheque-couvertures/canon-5d-mark-iv.jpg" alt="Couverture originale du guide terrain Canon EOS 5D Mark IV" loading="lazy"><span class="resource-format">PDF &middot; Guide pratique</span></div><div class="resource-body"><p class="resource-type">Canon &middot; Reflex plein format</p><h3>Guide terrain Canon EOS 5D Mark IV</h3><p>Exposition, autofocus, portrait, flash, cartes et vid&eacute;o : des rep&egrave;res clairs pour photographier sur le terrain.</p><div class="resource-actions"><a href="bibliotheque-pdf/canon-5d-mark-iv-guide-pratique.pdf" download>T&eacute;l&eacute;charger le PDF</a></div></div></article>
+                  <article class="resource-card" data-category="canon"><div class="resource-cover resource-cover-canon"><img src="bibliotheque-couvertures/canon-5d-mark-iv.jpg" alt="Couverture Saysko du guide complet Canon EOS 5D Mark IV" loading="lazy"><span class="resource-format">PDF &middot; 14 pages</span></div><div class="resource-body"><p class="resource-type">Canon &middot; Reflex plein format</p><h3>Guide complet Canon EOS 5D Mark IV</h3><p>Portrait, studio, strobist, Capture One et Photoshop autour du 5D Mark IV.</p><div class="resource-actions"><a href="bibliotheque-pdf/canon-5d-mark-iv-guide-complet.pdf" download>T&eacute;l&eacute;charger le PDF</a></div></div></article>
+    </div>
+  </section>
+
+  <section class="collection" data-collection="premium" aria-labelledby="collection-premium">
+    <div class="collection-head"><h2 id="collection-premium">SAYSKO Photographie</h2><p>Un parcours du bo&icirc;tier au workflow de retouche</p></div>
+    <div class="resource-grid">
+      <article class="resource-card" data-category="premium"><div class="resource-cover resource-cover-studio"><img src="bibliotheque-couvertures/studio-strobisme-saysko.jpg" alt="Couverture du livre interactif SAYSKO Photographie" loading="lazy"><span class="resource-format">Livre en ligne &middot; 83 pages</span></div><div class="resource-body"><p class="resource-type">Photographie &middot; Workflow complet</p><h3>Saysko Photographie</h3><p>Bo&icirc;tier, lumi&egrave;re, portrait, Capture One, Lightroom et Photoshop.</p><div class="resource-actions"><a href="livre-premium.html" target="_blank" rel="noopener">Ouvrir le livre</a></div></div></article>
     </div>
   </section>
 
