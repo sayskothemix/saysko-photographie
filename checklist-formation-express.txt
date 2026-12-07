@@ -1,0 +1,12 @@
+CHECKLIST — FORMATION EXPRESS SAYSKO
+
+[ ] Choisir une photo nette, avec les yeux nets si c'est un portrait
+[ ] Conserver le RAW et travailler sur une copie ou dans le catalogue
+[ ] Corriger la balance des blancs puis l'exposition
+[ ] Récupérer les hautes lumières avant d'augmenter la saturation
+[ ] Vérifier les ombres, le contraste et les tons chair
+[ ] Utiliser un masque léger sur le sujet ou l'arrière-plan
+[ ] Contrôler les détails à 100 % puis comparer avant/après
+[ ] Recadrer en dernier
+[ ] Exporter une copie JPEG sRGB, qualité 85, bord long 1800 px
+[ ] Vérifier le fichier exporté avant de l'envoyer ou de le publier

@@ -188,6 +188,20 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--line);color:var
     </div>
   </section>
 
+  <section class="module" id="capture-one">
+    <h2 class="module-titre">Module Capture One &mdash; du RAW au rendu final</h2>
+    <p class="module-intro">Un flux court pour traiter une photo Canon sans doublon : session ou catalogue, r&eacute;glages de base, masque local et export final.</p>
+    <ol class="snap-etapes">
+      <li><strong>Importer</strong> : ouvre une session ou ton catalogue habituel et r&eacute;f&eacute;rence le dossier RAW sans d&eacute;placer les originaux.</li>
+      <li><strong>Exposition</strong> : commence par l'exposition, la plage dynamique et la balance des blancs avant de toucher aux couleurs.</li>
+      <li><strong>Couleur</strong> : utilise l'&eacute;diteur de couleurs avec une correction l&eacute;g&egrave;re sur les tons chair ; compare toujours avec l'image d'origine.</li>
+      <li><strong>Masque</strong> : cr&eacute;e un calque local pour le sujet ou le fond. Travaille doucement sur les yeux et laisse les pores de la peau visibles.</li>
+      <li><strong>Finition</strong> : corrige l'objectif, recadre en dernier, puis v&eacute;rifie la nettet&eacute; &agrave; 100 %.</li>
+      <li><strong>Exporter</strong> : recette web en JPEG sRGB, qualit&eacute; 85, bord long 1800 px ; garde le RAW et la session intacts.</li>
+    </ol>
+    <div class="astuce"><b>R&eacute;flexe Capture One :</b> traite d'abord une photo repr&eacute;sentative, puis copie seulement les r&eacute;glages adapt&eacute;s aux photos prises dans la m&ecirc;me lumi&egrave;re.</div>
+  </section>
+
   <section class="module" id="snapseed">
     <h2 class="module-titre">Module smartphone — Snapseed</h2>
     <p class="module-intro">Retouche express directement sur ton Huawei P30 ou Redmi Note 15 Pro 5G. Snapseed est gratuit, sans publicité et travaille en non destructif : tes modifications restent réversibles.</p>
@@ -200,6 +214,10 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--line);color:var
       <li><strong>Sélectif</strong> : outil « Sélectif » → pose un point sur le visage, pince pour étendre la zone, puis ajuste luminosité et saturation. Parfait pour une retouche locale sans affecter le reste.</li>
       <li><strong>Enregistrer</strong> : « Exporter » → JPG qualité 90, ou « Enregistrer une copie » pour garder l'original intact dans la galerie.</li>
     </ol>
+    <figure style="margin:20px 0 0;text-align:center;">
+      <img src="avant-apres.jpg" alt="Exemple avant et apr&egrave;s une retouche photo" loading="lazy" style="max-width:100%;border-radius:12px;border:1px solid var(--line2);">
+      <figcaption style="margin-top:8px;color:var(--dim);font-size:.85rem;">Compare toujours l'avant et l'apr&egrave;s pour garder une retouche naturelle.</figcaption>
+    </figure>
     <div class="astuce"><b>Astuce smartphone :</b> travaille toujours sur une copie et pince à deux doigts pour zoomer avant les retouches fines. Sur le Redmi Note 15 Pro 5G, le grand écran rend le dégradé radial plus précis.</div>
     <div class="snap-ouverture">
       <h3>Ouvrir Snapseed</h3>
@@ -221,6 +239,7 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--line);color:var
       <li><strong>Export</strong> : garde le RAW ou le catalogue intact et exporte une copie en JPEG sRGB, qualit&eacute; 85, bord long 1800 px.</li>
     </ol>
     <div class="astuce"><b>Validation finale :</b> photo nette, sujet bien expos&eacute;, peau naturelle, aucune zone blanche sans d&eacute;tail et fichier original conserv&eacute;.</div>
+    <p style="margin-top:16px;"><a class="btn" href="checklist-formation-express.txt" download>T&eacute;l&eacute;charger la fiche m&eacute;mo</a></p>
   </section>
 
   <div class="quiz" id="quiz">
@@ -280,6 +299,9 @@ const quiz = [
   { q:"Quel réglage corriger en premier si la photo paraît grise ?", r:["La saturation","La balance des blancs","Le flou"], b:1 },
   { q:"Quel format garder comme source intacte ?", r:["Le JPG exporté","Le RAW d'origine","Le PNG"], b:1 },
   { q:"Quelle largeur pour un export web rapide ?", r:["2048 px","8000 px","100 px"], b:0 }
+  ,{ q:"Dans quel ordre commencer un RAW ?", r:["Saturation puis recadrage","Balance des blancs puis exposition","Nettet&eacute; puis grain"], b:1 }
+  ,{ q:"Pourquoi utiliser un masque local ?", r:["Pour limiter un r&eacute;glage &agrave; une zone","Pour supprimer le RAW","Pour augmenter le poids du fichier"], b:0 }
+  ,{ q:"Que faut-il conserver apr&egrave;s l'export ?", r:["Seulement le JPEG","Le RAW ou le catalogue et le fichier de travail","Une capture d'&eacute;cran"], b:1 }
 ];
 
 const chap = document.getElementById("chapitres");
