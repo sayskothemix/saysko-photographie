@@ -2,7 +2,7 @@
   "title": "Saysko Photographie",
   "subtitle": "De la prise de vue au workflow professionnel",
   "author": "Saysko",
-  "expectedPages": 83,
+  "expectedPages": 43,
   "coverImage": "livre-premium-cover.png",
   "chapters": [
     {"title":"Introduction à la photographie","intro":"Comprendre la lumière, le sujet et l'intention avant de toucher aux réglages.","points":["Observer la direction et la qualité de la lumière.","Choisir un sujet lisible et un arrière-plan utile.","Décider si l'image doit raconter, vendre ou transmettre une émotion."],"practice":"Photographie le même sujet à trois heures différentes et note ce qui change.","check":"L'image a-t-elle une intention claire ?","image":"livre-en-ligne/livre_01_plateau.webp"},
