@@ -54,6 +54,7 @@
     .library-footer a{color:var(--accent);text-decoration:none}
     @media(max-width:900px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){.library-page{padding:96px 16px 56px}.library-hero{padding:35px 0 28px}.resource-grid{grid-template-columns:1fr;gap:14px}.resource-cover{aspect-ratio:5/4}.resource-cover img{object-fit:cover}.resource-body{padding:17px}.collection-head{align-items:flex-start;flex-direction:column;gap:4px}.library-filters{gap:6px}.library-filters button{min-height:40px;padding:8px 10px;font-size:.6rem}}
+    .resource-cover.resource-cover-studio{aspect-ratio:4/5!important}.resource-cover.resource-cover-studio img{object-fit:contain!important;object-position:center}.resource-cover.resource-cover-studio::after{display:none}
     @media(prefers-reduced-motion:reduce){.resource-card,.resource-cover img,.library-filters button,.resource-actions a{transition:none}.resource-card:hover,.resource-card:hover .resource-cover img{transform:none}}
   </style>
 </head>
@@ -97,7 +98,7 @@
         <div class="resource-body"><p class="resource-type">Éclairage portrait</p><h3>Guide pratique de la lumière</h3><p>Découvre les schémas d’éclairage en ligne ou garde le guide au format PDF.</p><div class="resource-actions"><a href="guide-lumiere.html">Feuilleter</a><a href="guide-lumiere.pdf" download>Télécharger le PDF</a></div></div>
       </article>
       <article class="resource-card" data-category="lumiere">
-        <div class="resource-cover"><img src="livre-en-ligne/livre_03_portrait.webp" alt="Portrait de studio tiré du livre Studio et Strobisme" loading="lazy"><span class="resource-format">Livre en ligne</span></div>
+        <div class="resource-cover resource-cover-studio"><img src="bibliotheque-couvertures/studio-strobisme-saysko.jpg" alt="Couverture du livre SAYSKO Photographie sur le portrait, le strobisme et le studio" loading="lazy"><span class="resource-format">Livre en ligne</span></div>
         <div class="resource-body"><p class="resource-type">Studio · Strobisme</p><h3>Studio &amp; Strobisme</h3><p>Matériel photo, mesure de la lumière, installation studio, flash et post-traitement.</p><div class="resource-actions"><a href="livre-en-ligne/index.html">Ouvrir le livre</a></div></div>
       </article>
     </div>
