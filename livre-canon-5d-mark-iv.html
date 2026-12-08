@@ -19,7 +19,7 @@
 </head>
 <body>
   <header class="top"><a class="brand" href="index.html">SAYSKO <span>PHOTOGRAPHIE</span><small>GUIDE CANON EOS 5D MARK IV</small></a><a class="back" href="bibliotheque-photo.html#collection-canon">Retour à la bibliothèque</a></header>
-  <section class="hero"><div><h1>Canon EOS 5D Mark IV</h1><p>Le guide pratique illustré du portrait, du studio et du flash déporté.</p></div><div class="counter" id="counter">PAGE 1 / 25</div></section>
+  <section class="hero"><div><h1>Canon EOS 5D Mark IV</h1><p>Le guide complet de 30 pages sur l’ergonomie, l’exposition, l’autofocus et le flash.</p></div><div class="counter" id="counter">PAGE 1 / 30</div></section>
   <main class="stage" aria-label="Livre à feuilleter : guide pratique Canon EOS 5D Mark IV">
     <div class="book-wrap"><div id="book" class="book"></div></div>
     <div class="controls"><button id="prev" type="button" disabled>← PRÉCÉDENTE</button><button id="next" type="button">SUIVANTE →</button><a class="download" href="bibliotheque-pdf/canon-5d-mark-iv-guide-illustre.pdf" download>Télécharger le PDF</a></div>
@@ -29,8 +29,8 @@
   <script>
   (()=>{
     const root=document.getElementById('book'),counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');
-    const pages=Array.from({length:25},(_,i)=>'livre-canon-5d-mark-iv/pages/page-'+String(i+1).padStart(2,'0')+'.webp');
-    pages.forEach((src,i)=>{const page=document.createElement('div');page.className='page'+(i===0?' cover':'');if(i===0)page.dataset.density='hard';const img=document.createElement('img');img.src=src;img.alt='Canon EOS 5D Mark IV, page '+(i+1)+' sur 25';img.decoding='async';img.loading=i<3?'eager':'lazy';page.appendChild(img);root.appendChild(page)});
+    const pages=Array.from({length:30},(_,i)=>'livre-canon-5d-mark-iv/pages/page-'+String(i+1).padStart(2,'0')+'.webp');
+    pages.forEach((src,i)=>{const page=document.createElement('div');page.className='page'+(i===0?' cover':'');if(i===0)page.dataset.density='hard';const img=document.createElement('img');img.src=src;img.alt='Canon EOS 5D Mark IV, page '+(i+1)+' sur 30';img.decoding='async';img.loading=i<3?'eager':'lazy';page.appendChild(img);root.appendChild(page)});
     const flip=new St.PageFlip(root,{width:595,height:842,size:'stretch',minWidth:280,maxWidth:900,minHeight:396,maxHeight:1100,maxShadowOpacity:.55,showCover:true,usePortrait:true,mobileScrollSupport:false,swipeDistance:30,clickEventForward:true,useMouseEvents:true,flippingTime:800});
     flip.loadFromHTML(root.querySelectorAll('.page'));
     const update=()=>{const n=flip.getCurrentPageIndex()+1;counter.textContent='PAGE '+n+' / '+flip.getPageCount();prev.disabled=n<=1;next.disabled=n>=flip.getPageCount()};
