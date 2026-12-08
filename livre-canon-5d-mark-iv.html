@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Feuilletez le guide illustré du Canon EOS 5D Mark IV de Saysko Photographie.">
+  <meta name="theme-color" content="#090909">
+  <title>Canon EOS 5D Mark IV — Guide à feuilleter | Saysko Photographie</title>
+  <style>
+    :root{color-scheme:dark;--black:#090909;--panel:#131313;--white:#f7f4ef;--muted:#aaa39b;--orange:#f26a21;--line:rgba(242,106,33,.35)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 0,#24201d 0,#090909 52%);color:var(--white);font-family:Montserrat,Arial,sans-serif}body{overflow-x:hidden}
+    .top{max-width:1480px;margin:auto;padding:20px 28px 8px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--white);text-decoration:none}.brand small{display:block;color:#ff9b55;font:500 10px 'DM Mono',monospace;letter-spacing:.22em;margin-top:5px}.back,.download{color:#ff9b55;text-decoration:none;font-size:12px;border:1px solid var(--line);padding:10px 13px;border-radius:4px}.back:hover,.download:hover{background:rgba(242,106,33,.14)}
+    .hero{max-width:1480px;margin:auto;padding:10px 28px 18px;display:flex;align-items:end;justify-content:space-between;gap:20px}.hero h1{font-size:clamp(1.5rem,3vw,2.7rem);margin:0;letter-spacing:-.04em}.hero p{margin:8px 0 0;color:var(--muted);max-width:780px;font-size:.92rem;line-height:1.55}.counter{font:500 12px 'DM Mono',monospace;color:#ff9b55;white-space:nowrap}
+    .stage{width:min(94vw,1420px);margin:0 auto 15px;position:relative;padding:18px 0 20px;filter:drop-shadow(0 26px 35px rgba(0,0,0,.45))}.book-wrap{position:relative;margin:auto;width:min(100%,1180px);height:min(76vh,920px);min-height:420px;z-index:1}.book{width:100%;height:100%;margin:auto}.page{background:#fff;overflow:hidden}.page img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;user-select:none;-webkit-user-drag:none}.page.cover{background:#050505}.page.cover img{background:#050505}.page[data-density="hard"]{background:#080808}
+    .controls{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:2}.controls button{appearance:none;background:var(--panel);color:var(--white);border:1px solid var(--line);border-radius:4px;padding:10px 14px;cursor:pointer;font:500 11px 'DM Mono',monospace}.controls button:hover{background:rgba(242,106,33,.2);border-color:#ff9b55}.controls button:disabled{opacity:.35;cursor:not-allowed}.hint{text-align:center;color:#aaa39b;font-size:11px;margin:12px 0 26px;padding:0 16px;line-height:1.6}
+    @media(max-width:700px){.top,.hero{padding-left:16px;padding-right:16px}.hero{display:block}.counter{margin-top:12px}.stage{width:96vw;padding-top:5px}.book-wrap{height:74vh;min-height:440px}.controls button{padding:9px 10px;font-size:10px}}
+    @media(prefers-reduced-motion:reduce){.controls button{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="top"><a class="brand" href="index.html">SAYSKO <span>PHOTOGRAPHIE</span><small>GUIDE CANON EOS 5D MARK IV</small></a><a class="back" href="bibliotheque-photo.html#collection-canon">Retour à la bibliothèque</a></header>
+  <section class="hero"><div><h1>Canon EOS 5D Mark IV</h1><p>Le guide pratique illustré du portrait, du studio et du flash déporté.</p></div><div class="counter" id="counter">PAGE 1 / 25</div></section>
+  <main class="stage" aria-label="Livre à feuilleter : guide pratique Canon EOS 5D Mark IV">
+    <div class="book-wrap"><div id="book" class="book"></div></div>
+    <div class="controls"><button id="prev" type="button" disabled>← PRÉCÉDENTE</button><button id="next" type="button">SUIVANTE →</button><a class="download" href="bibliotheque-pdf/canon-5d-mark-iv-guide-illustre.pdf" download>Télécharger le PDF</a></div>
+  </main>
+  <p class="hint">Clique sur un coin ou glisse une page pour la tourner. Les flèches du clavier et les boutons permettent aussi de feuilleter.</p>
+  <script src="page-flip.browser.js"></script>
+  <script>
+  (()=>{
+    const root=document.getElementById('book'),counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');
+    const pages=Array.from({length:25},(_,i)=>'livre-canon-5d-mark-iv/pages/page-'+String(i+1).padStart(2,'0')+'.webp');
+    pages.forEach((src,i)=>{const page=document.createElement('div');page.className='page'+(i===0?' cover':'');if(i===0)page.dataset.density='hard';const img=document.createElement('img');img.src=src;img.alt='Canon EOS 5D Mark IV, page '+(i+1)+' sur 25';img.decoding='async';img.loading=i<3?'eager':'lazy';page.appendChild(img);root.appendChild(page)});
+    const flip=new St.PageFlip(root,{width:595,height:842,size:'stretch',minWidth:280,maxWidth:900,minHeight:396,maxHeight:1100,maxShadowOpacity:.55,showCover:true,usePortrait:true,mobileScrollSupport:false,swipeDistance:30,clickEventForward:true,useMouseEvents:true,flippingTime:800});
+    flip.loadFromHTML(root.querySelectorAll('.page'));
+    const update=()=>{const n=flip.getCurrentPageIndex()+1;counter.textContent='PAGE '+n+' / '+flip.getPageCount();prev.disabled=n<=1;next.disabled=n>=flip.getPageCount()};
+    flip.on('flip',update);flip.on('init',update);prev.addEventListener('click',()=>flip.flipPrev());next.addEventListener('click',()=>flip.flipNext());
+    document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')flip.flipPrev();if(e.key==='ArrowRight')flip.flipNext()});update();
+  })();
+  </script>
+</body>
+</html>
