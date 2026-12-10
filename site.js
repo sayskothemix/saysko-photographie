@@ -561,10 +561,11 @@
   var btn = document.querySelector('.menu-toggle');
   var nav = document.querySelector('header nav') || document.querySelector('nav');
   if (!btn || !nav) return;
-  btn.addEventListener('click', function (e) { e.stopPropagation(); nav.classList.toggle('open'); });
-  nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); }); });
-  document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target) && !e.target.closest('.menu-toggle')) nav.classList.remove('open'); });
-  window.addEventListener('resize', function () { if (window.innerWidth > 780) nav.classList.remove('open'); });
+  function syncMenuBtn() { var open = nav.classList.contains('open'); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu'); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); nav.classList.toggle('open'); syncMenuBtn(); });
+  nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); syncMenuBtn(); }); });
+  document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target) && !e.target.closest('.menu-toggle')) { nav.classList.remove('open'); syncMenuBtn(); } });
+  window.addEventListener('resize', function () { if (window.innerWidth > 780) { nav.classList.remove('open'); syncMenuBtn(); } });
 })();
 
 /* ---------- Halo studio : suit la souris (softbox virtuelle) ---------- */
